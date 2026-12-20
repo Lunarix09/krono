@@ -1,0 +1,1 @@
+ALTER TABLE "avatar" ALTER COLUMN "space_id" DROP NOT NULL;

@@ -1,0 +1,1 @@
+ALTER TABLE "profils" DROP COLUMN "is_available";

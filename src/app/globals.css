@@ -1,0 +1,869 @@
+@import "./styles/font.css";
+@import "tailwindcss";
+@import "./themes.css";
+
+
+@theme inline {
+     --color-krono-1000: var(--krono-1000);
+     --color-krono-950: var(--krono-950);
+     --color-krono-925: var(--krono-925);
+     --color-krono-900: var(--krono-900);
+     --color-krono-800: var(--krono-800);
+     --color-krono-750: var(--krono-750);
+     --color-krono-700: var(--krono-700);
+     --color-krono-600: var(--krono-600);
+     --color-krono-500: var(--krono-500);
+     --color-krono-400: var(--krono-400);
+     --color-krono-350: var(--krono-350);
+     --color-krono-300: var(--krono-300);
+     --color-krono-250: var(--krono-250);
+     --color-krono-220: var(--krono-220);
+     --color-krono-210: var(--krono-210);
+     --color-krono-200: var(--krono-200);
+     --color-krono-110: var(--krono-110);
+     --color-krono-100: var(--krono-100);
+     --color-krono-50: var(--krono-50);
+     --color-krono-10: var(--krono-10);
+     --color-krono-0: var(--krono-0);
+
+     --font-dm_sans: var(--font-dm_sans);
+     --font-bricolage_grotesque: var(--font-bricolage_grotesque);
+     --font-exo: var(--font-exo);
+     --font-red_rose: var(--font-red_rose);
+     --font-montserrat: var(--font-montserrat);
+     --font-roboto: var(--font-roboto);
+     --font-plus_jakarta_sans: var(--font-plus_jakarta_sans);
+}
+
+:root {
+     --krono-1000: hsl(240, 88%, 6%);
+     --krono-950: hsl(244, 88%, 5%);
+     --krono-925: hsl(243, 28%, 13%);
+     --krono-900: hsl(242, 53%, 13%);
+     --krono-800: oklch(0.439 0 0);
+     --krono-750: hsl(242, 52%, 11%);
+     --krono-700: hsl(244, 23%, 24%);
+     --krono-600: oklch(0.708 0 0);
+     --krono-500: oklch(0.396 0.141 25.723);
+     --krono-400: oklch(0.637 0.237 25.331);
+     --krono-350: oklch(63.008% 0.22416 13.131);
+     --krono-300: oklch(0.488 0.243 264.376);
+     --krono-250: oklch(56.117% 0.1626 254.932);
+     --krono-220: oklch(35.929% 0.0762 162.878);
+     --krono-210: oklch(53.648% 0.14899 148.892);
+     --krono-200: oklch(0.696 0.17 162.48);
+     --krono-110: oklch(71.983% 0.1768 53.076);
+     --krono-100: oklch(0.769 0.188 70.08);
+     --krono-50: oklch(60.565% 0.26388 304.366);
+     --krono-10: oklch(87.917% 0.0001 271.152);
+     --krono-0: oklch(96.416% 0.00011 271.152);
+     --font-dm_sans: "DM Sans", sans-serif;
+     --font-roboto: "Roboto", sans-serif;
+     --font-bricolage_grotesque: "Bricolage Grotesque", sans-serif;
+     --font-exo: "Exo", sans-serif;
+     --font-red_rose: "Red Rose", serif;
+     /* color-slate */
+
+}
+
+@theme {
+     --ease-cubic-bezier: cubic-bezier(0.22, 0.06, 0.795, 1.26);
+     --radius-squircle: 30% 30% 30% 30% / 30% 30% 30% 30%;
+}
+
+/* --font-size: 16px;
+  --background: #ffffff;
+  --foreground: oklch(0.145 0 0);
+  --card: #ffffff;
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: #030213;
+  --primary-foreground: oklch(1 0 0);
+  --secondary: oklch(0.95 0.0058 264.53);
+  --secondary-foreground: #030213;
+  --muted: #ececf0;
+  --muted-foreground: #717182;
+  --accent: #e9ebef;
+  --accent-foreground: #030213;
+  --destructive: #d4183d;
+  --destructive-foreground: #ffffff;
+  --border: rgba(0, 0, 0, 0.1);
+  --input: transparent;
+  --input-background: #f3f3f5;
+  --switch-background: #cbced4;
+  --font-weight-medium: 500;
+  --font-weight-normal: 400;
+  --ring: oklch(0.708 0 0);
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+  --radius: 0.625rem;
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: #030213;
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0); */
+
+
+.dark {
+     --background: oklch(0.145 0 0);
+     --foreground: oklch(0.985 0 0);
+     --card: oklch(0.145 0 0);
+     --card-foreground: oklch(0.985 0 0);
+     --popover: oklch(0.145 0 0);
+     --popover-foreground: oklch(0.985 0 0);
+     --primary: oklch(0.985 0 0);
+     --primary-foreground: oklch(0.205 0 0);
+     --secondary: oklch(0.269 0 0);
+     --secondary-foreground: oklch(0.985 0 0);
+     --muted: oklch(0.269 0 0);
+     --muted-foreground: oklch(0.708 0 0);
+     --accent: oklch(0.269 0 0);
+     --accent-foreground: oklch(0.985 0 0);
+     --destructive: oklch(0.396 0.141 25.723);
+     --destructive-foreground: oklch(0.637 0.237 25.331);
+     --border: oklch(0.269 0 0);
+     --input: oklch(0.269 0 0);
+     --ring: oklch(0.439 0 0);
+     --font-weight-medium: 500;
+     --font-weight-normal: 400;
+     --chart-1: oklch(0.488 0.243 264.376);
+     --chart-2: oklch(0.696 0.17 162.48);
+     --chart-3: oklch(0.769 0.188 70.08);
+     --chart-4: oklch(0.627 0.265 303.9);
+     --chart-5: oklch(0.645 0.246 16.439);
+     --sidebar: oklch(0.205 0 0);
+     --sidebar-foreground: oklch(0.985 0 0);
+     --sidebar-primary: oklch(0.488 0.243 264.376);
+     --sidebar-primary-foreground: oklch(0.985 0 0);
+     --sidebar-accent: oklch(0.269 0 0);
+     --sidebar-accent-foreground: oklch(0.985 0 0);
+     --sidebar-border: oklch(0.269 0 0);
+     --sidebar-ring: oklch(0.439 0 0);
+}
+
+.a {
+     text-decoration: none;
+     position: relative;
+     display: inline-block;
+}
+
+.a::after {
+     content: '';
+     position: absolute;
+     width: 100%;
+     height: 2px;
+     bottom: -4%;
+     left: 0;
+     background-color: currentColor;
+     transform-origin: right;
+     transform: scaleX(0);
+     transition: transform 0.2s ease-in-out;
+}
+
+.a:hover::after {
+     height: 2px;
+     bottom: -4%;
+     transform-origin: left;
+     transform: scaleX(1);
+}
+
+.lineThrough {
+     text-decoration: line-through oklch(70.216% 0.18922 22.207 / 0.751);
+}
+
+.button {
+     box-shadow: 0 4px 6px -1px #00000035;
+}
+
+@keyframes get_started {
+     0% {
+          background: linear-gradient(90deg, var(--krono-220) 5%, #b2d6b3 100%);
+          background-size: 200% 100%;
+          background-position: 200% 100%;
+          opacity: 0.6;
+     }
+
+     100% {
+          background-position: 0% 0%;
+          opacity: 1;
+     }
+}
+
+.get-started {
+     background: linear-gradient(90deg, var(--krono-220) 5%, #b2d6b3 100%);
+     background-size: 200% 100%;
+     animation: get_started 4s infinite ease;
+}
+
+.button:active {
+     transform: translateY(4px);
+     box-shadow: none;
+}
+
+
+/* Grid */
+
+.background-grid {
+     position: absolute;
+     top: 0;
+     left: 0;
+     width: 100%;
+     height: max-content;
+     z-index: -1000;
+
+     /* Crée la grille avec des dégradés linéaires */
+     background-image:
+          linear-gradient(rgba(255, 255, 255, 0.114) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255, 255, 255, 0.114) 1px, transparent 1px);
+
+     /* Taille de la grille - ajuste selon tes besoins */
+     background-size: 70px 70px;
+
+     /* Position de départ */
+     background-position: center center;
+}
+
+/* HTML: <div class="grid-lines"></div> */
+.grid-lines {
+     --s: 80px;
+     /* control the size of the grid */
+     --n: 4;
+     /* control the granularity */
+     --t: 1.7px;
+     /* the thickness */
+     --g: 10px;
+     /* the gap between dashes */
+
+     --c: #55627034 25%, #0000 0;
+     background:
+          conic-gradient(at var(--g) var(--t), var(--c)) calc((var(--s)/var(--n) - var(--g) + var(--t))/2) 0/ calc(var(--s)/var(--n)) var(--s),
+          conic-gradient(from 180deg at var(--t) var(--g), var(--c)) 0 calc((var(--s)/var(--n) - var(--g) + var(--t))/2)/ var(--s) calc(var(--s)/var(--n));
+     /* you probably don't need to set any size in your case */
+     width: 100%;
+     height: max-content;
+     z-index: -1000;
+}
+
+/* HTML: <div class="grid-lines"></div> */
+.grid-lines-1 {
+     --s: 80px;
+     /* control the size of the grid */
+     --t: 0.5px;
+     /* the thickness */
+
+     background:
+          conic-gradient(from 90deg at var(--t) var(--t), #0000 25%, #55627034 0) 0 0/var(--s) var(--s);
+     /* you probably don't need to set any size in your case */
+     /* width:100%; */
+     /* height:  max-content; */
+     inset: 0;
+     z-index: -1000;
+}
+
+.grid-lines-2 {
+     background-color: rgba(13, 34, 93, 1);
+     opacity: 0.8;
+     background-image: repeating-linear-gradient(0deg, transparent, transparent 35px, #bbbbbb 35px, #bbbbbb 36px, transparent 36px, transparent 71px, #bbbbbb 71px, #bbbbbb 72px), repeating-linear-gradient(90deg, transparent, transparent 35px, #bbbbbb 35px, #bbbbbb 36px, transparent 36px, transparent 71px, #bbbbbb 71px, #bbbbbb 72px), radial-gradient(circle at 36px 36px, #bbbbbb 2.88px, transparent 3.38px), radial-gradient(circle at 0px 0px, #bbbbbb 2.16px, transparent 2.66px), radial-gradient(circle at 72px 0px, #bbbbbb 2.16px, transparent 2.66px), radial-gradient(circle at 0px 72px, #bbbbbb 2.16px, transparent 2.66px), radial-gradient(circle at 72px 72px, #bbbbbb 2.16px, transparent 2.66px);
+     background-size: 72px 72px;
+}
+
+.grid-lines-3 {
+     background-color: rgba(13, 34, 93, 1);
+     opacity: 0.8;
+     background-image: repeating-linear-gradient(to right, transparent 0, transparent 3px, rgba(13, 34, 93, 1) 3px, rgba(13, 34, 93, 1) 9px, transparent 9px, transparent 12px), repeating-linear-gradient(to bottom, transparent 0, transparent 3px, rgba(13, 34, 93, 1) 3px, rgba(13, 34, 93, 1) 9px, transparent 9px, transparent 12px), linear-gradient(to bottom, #bbbbbb 1.08px, transparent 1.08px), linear-gradient(to right, #bbbbbb 1.08px, transparent 1.08px);
+     background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+     background-position: 0 0, 0 0, 0 -0.36px, -0.36px 0;
+}
+
+.grid-lines-4 {
+     background-color: rgba(13, 34, 93, 1);
+     opacity: 0.8;
+     background-image: linear-gradient(#bbbbbb 1.8px, transparent 1.8px), linear-gradient(90deg, #bbbbbb 1.8px, transparent 1.8px), linear-gradient(#bbbbbb 0.9px, transparent 0.9px), linear-gradient(90deg, #bbbbbb 0.9px, rgba(13, 34, 93, 1) 0.9px);
+     background-size: 90px 90px, 90px 90px, 18px 18px, 18px 18px;
+     background-position: -1.8px -1.8px, -1.8px -1.8px, -0.9px -0.9px, -0.9px -0.9px;
+}
+
+.alveol-grid-1 {
+     background-color: var(--krono-1000);
+     opacity: 0.8;
+     background-image: radial-gradient(circle farthest-side at 0% 50%, var(--krono-1000) 23.5%, transparent 0), radial-gradient(circle farthest-side at 0% 50%, #55627034 24%, transparent 0), linear-gradient(var(--krono-1000) 14%, transparent 0, transparent 85%, var(--krono-1000) 0), linear-gradient(150deg, var(--krono-1000) 24%, #55627034 0 26%, transparent 0 74%, #55627034 0 76%, var(--krono-1000) 0), linear-gradient(30deg, var(--krono-1000) 24%, #55627034 0 26%, transparent 0 74%, #55627034 0 76%, var(--krono-1000) 0), linear-gradient(90deg, #55627034 1.6%, var(--krono-1000) 0 98.4%, #55627034 0);
+     background-position: 28px 41px, 26px 41px, 0 0, 0 0, 0 0, 0 0;
+     background-size: 54px 81px;
+}
+
+.alveol-grid-2 {
+     background-color: var(--krono-1000);
+     opacity: 0.8;
+     background-image: radial-gradient(circle farthest-side at 0% 50%, var(--krono-1000) 23.5%, transparent 0), radial-gradient(circle farthest-side at 0% 50%, #bbbbbb 24%, transparent 0), linear-gradient(var(--krono-1000) 14%, transparent 0, transparent 85%, var(--krono-1000) 0), linear-gradient(150deg, var(--krono-1000) 24%, #bbbbbb 0 26%, transparent 0 74%, #bbbbbb 0 76%, var(--krono-1000) 0), linear-gradient(30deg, var(--krono-1000) 24%, #bbbbbb 0 26%, transparent 0 74%, #bbbbbb 0 76%, var(--krono-1000) 0), linear-gradient(90deg, #bbbbbb 1.6%, var(--krono-1000) 0 98.4%, #bbbbbb 0);
+     background-position: 28px 41px, 26px 41px, 0 0, 0 0, 0 0, 0 0;
+     background-size: 54px 81px;
+     mask-image: radial-gradient(ellipse at center, #55627034 0%, rgba(0, 0, 0, 0) 75%);
+     -webkit-mask-image: radial-gradient(ellipse at center, #55627034 0%, rgba(0, 0, 0, 0) 75%);
+     mask-size: 100% 100%;
+     -webkit-mask-size: 100% 100%;
+     mask-repeat: no-repeat;
+     -webkit-mask-repeat: no-repeat;
+}
+
+/* slide animation */
+
+.slide-bottom {
+     opacity: 0;
+     transform-origin: top;
+     animation: slideBottom 0.6s ease forwards;
+}
+
+@keyframes slideBottom {
+     from {
+          opacity: 0;
+          transform: translateY(-25px);
+     }
+
+     to {
+          opacity: 1;
+          transform: translateY(0%);
+     }
+}
+
+.nav-slide-bottom {
+     transform-origin: top;
+     animation: navSlideBottom 0.6s ease forwards;
+}
+
+@keyframes navSlideBottom {
+     from {
+          opacity: 0;
+          transform: translateY(-95px);
+     }
+
+     to {
+          opacity: 1;
+          transform: translateY(0%);
+     }
+}
+
+.slide-top {
+     opacity: 0;
+     transform-origin: top;
+     animation: slideTop 0.6s ease forwards;
+}
+
+@keyframes slideTop {
+     from {
+          opacity: 0;
+          transform: translateY(35px);
+     }
+
+     to {
+          opacity: 1;
+          transform: translateY(0%);
+     }
+}
+
+.slide-left {
+     transform-origin: right;
+     animation: slideLeft 0.6s ease forwards;
+}
+
+@keyframes slideLeft {
+     from {
+          opacity: 0;
+          transform: translateX(105px);
+     }
+
+     to {
+          opacity: 1;
+          transform: translateX(0%);
+     }
+}
+
+.slide-right {
+     opacity: 0;
+     transform-origin: left;
+     animation: slideRight 0.6s ease forwards;
+}
+
+@keyframes slideRight {
+     from {
+          opacity: 0;
+          transform: translateX(0%);
+     }
+
+     to {
+          opacity: 1;
+          transform: translateX(105%);
+     }
+}
+
+.slide-into-right {
+     transform-origin: left;
+     animation: slideIntoRight 0.6s ease forwards;
+}
+
+@keyframes slideIntoRight {
+     from {
+          opacity: 0;
+          transform: translateX(-100px);
+     }
+
+     to {
+          opacity: 1;
+          transform: translateX(0%);
+     }
+}
+
+
+.reveale-scale-x {
+     opacity: 0;
+     transform-origin: center;
+     animation: revealeScaleX 0.6s ease forwards;
+}
+
+@keyframes revealeScaleX {
+     from {
+          opacity: 0;
+          transform: scaleX(0.5);
+     }
+
+     to {
+          opacity: 1;
+          transform: scaleX(1);
+     }
+}
+
+.halo-reveale-scale {
+     opacity: 0;
+     transform-origin: center;
+     animation: halorevealeScale 0.6s ease forwards;
+}
+
+@keyframes halorevealeScale {
+     from {
+          opacity: 0;
+          transform: scale(0.3);
+     }
+
+     to {
+          opacity: 0.35;
+          transform: scale(1);
+     }
+}
+
+
+/* ── 1. CONTENEUR DU TITRE ─────────────────────────────────────
+   overflow: hidden est CRITIQUE — il cache les lettres avant
+   qu'elles montent, sinon elles sont visibles en dessous        */
+.text-reveal {
+     overflow: hidden;
+     display: block;
+}
+
+/* ── 2. CHAQUE LETTRE / MOT ────────────────────────────────────
+   display: inline-block obligatoire — transform ne fonctionne
+   pas sur les éléments inline purs (span, etc.)                 */
+.text-reveal span {
+     display: inline-block;
+     opacity: 0;
+     transform-origin: bottom;
+     transform: translateY(100%);
+
+     /* Transition fluide — cubic-bezier donne un effet "rebond doux" */
+     transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s ease;
+}
+
+/* ── 3. ÉTAT FINAL — déclenché via JS quand visible ────────────
+   On ajoute la classe .visible sur le conteneur,
+   toutes les lettres remontent à leur position naturelle       */
+.text-reveal.visible span {
+     opacity: 1;
+     transform: translateY(0);
+}
+
+.text-reveal-x {
+     overflow: hidden;
+     display: block;
+}
+
+.text-reveal-x span {
+     display: inline-block;
+     opacity: 0;
+     transform-origin: right;
+     transform: translateX(100%);
+
+     /* Transition fluide — cubic-bezier donne un effet "rebond doux" */
+     transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s ease;
+}
+
+.text-reveal-x.visible span {
+     opacity: 1;
+     transform: translateX(0);
+}
+
+.scroll-hihding {
+     /* 1. Déclare que cet élément a sa propre timeline de visibilité */
+     view-timeline-name: --mon-element;
+     view-timeline-axis: block;
+     /* block = axe vertical (scroll normal) */
+
+     /* 2. Branche l'animation sur cette timeline */
+     animation: desapear 0.6s linear both;
+     animation-timeline: --mon-element;
+
+     /* 3. Définit à quel moment de la visibilité l'animation joue
+  entry 0%  = l'élément commence à entrer dans le viewport
+  entry 100% = l'élément est entièrement visible              */
+     animation-range: exit 20% exit 65%;
+}
+
+@keyframes desapear {
+     from {
+          opacity: 1;
+     }
+
+     to {
+          opacity: 0;
+     }
+}
+
+/* 
+/ Syntaxe /
+animation-range: [phase-début] [%] [phase-fin] [%];
+
+/ Les phases disponibles /
+entry   / l'élément entre dans le viewport / 
+exit    / l'élément sort du viewport         /
+cover   / l'élément couvre le viewport       /
+contain / l'élément est contenu dans le viewport /
+
+Exemples couran
+animation-range: entry 0% entry 100%;   / pendant toute l'entrée /
+animation-range: entry 20% cover 50%;   / de 20% d'entrée à mi-couverture /
+animation-range: cover 0% exit 100%;    / du début de couverture jusqu'à la sortie /
+
+tS style={{
+    viewTimelineName: "--mon-element",
+    viewTimelineAxis: "block",
+    animationName: "apparition",
+    animationTimingFunction: "linear",
+    animationFillMode: "both",
+    animationTimeline: "--mon-element",
+    animationRange: "entry 0% entry 80%",
+  } as React.CSSProperties}
+ */
+
+/* ──── DASHBOARD SCROLLBAR PERSONNALISÉ ──── */
+::-webkit-scrollbar {
+     width: 6px;
+     height: 6px;
+}
+
+::-webkit-scrollbar-track {
+     background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+     background: linear-gradient(180deg, rgba(88, 98, 112, 0.5), rgba(88, 98, 112, 0.3));
+     border-radius: 3px;
+     transition: background 0.3s ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+     background: linear-gradient(180deg, rgba(88, 98, 112, 0.8), rgba(88, 98, 112, 0.6));
+}
+
+/* Firefox scrollbar */
+* {
+     scrollbar-width: thin;
+     scrollbar-color: rgba(88, 98, 112, 0.5) transparent;
+}
+
+/* ──── DASHBOARD ANIMATIONS ──── */
+@keyframes cardSlideUp {
+     from {
+          opacity: 0;
+          transform: translateY(20px);
+     }
+
+     to {
+          opacity: 1;
+          transform: translateY(0);
+     }
+}
+
+@keyframes fadeIn {
+     from {
+          opacity: 0;
+     }
+
+     to {
+          opacity: 1;
+     }
+}
+
+/* Apply animations class */
+.dashboard-card {
+     animation: cardSlideUp 0.5s ease forwards;
+}
+
+.dashboard-fade {
+     animation: fadeIn 0.6s ease forwards;
+}
+
+/* Stagger animation for multiple elements */
+.dashboard-card:nth-child(1) {
+     animation-delay: 0.1s;
+}
+
+.dashboard-card:nth-child(2) {
+     animation-delay: 0.2s;
+}
+
+.dashboard-card:nth-child(3) {
+     animation-delay: 0.3s;
+}
+
+.dashboard-card:nth-child(4) {
+     animation-delay: 0.4s;
+}
+
+.dashboard-card:nth-child(5) {
+     animation-delay: 0.5s;
+}
+
+/* ──── GRADIENT ANIMATIONS ──── */
+.gradient-shimmer {
+     background: linear-gradient(90deg, rgba(88, 98, 112, 0.3), transparent);
+     animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+     0% {
+          background-position: -1000px 0;
+     }
+
+     100% {
+          background-position: 1000px 0;
+     }
+}
+
+/* ──── HOVER/FOCUS STATES ──── */
+.dashboard-btn:focus-visible {
+     outline: 2px solid var(--krono-300);
+     outline-offset: 2px;
+}
+
+/* ──── RESPONSIVE ADJUSTMENTS ──── */
+@media (max-width: 768px) {
+     ::-webkit-scrollbar {
+          width: 3px;
+     }
+}
+
+
+@keyframes rcSlideFromRight {
+     from {
+          transform: translateX(28px);
+          opacity: 0
+     }
+
+     to {
+          transform: translateX(0);
+          opacity: 1
+     }
+}
+
+@keyframes rcSlideFromLeft {
+     from {
+          transform: translateX(-28px);
+          opacity: 0
+     }
+
+     to {
+          transform: translateX(0);
+          opacity: 1
+     }
+}
+
+@keyframes rcFadeIn {
+     from {
+          opacity: 0;
+          transform: translateY(-4px)
+     }
+
+     to {
+          opacity: 1;
+          transform: translateY(0)
+     }
+}
+
+.rc-year-input::-webkit-inner-spin-button,
+.rc-year-input::-webkit-outer-spin-button {
+     -webkit-appearance: none;
+     margin: 0
+}
+
+.rc-year-input {
+     -moz-appearance: textfield
+}
+
+
+/* ============================================================
+  AURA — halo de bordure animé, en CSS pur
+  Toutes les valeurs sont pilotables via variables CSS inline :
+  <div className="aura-1" style={{ '--aura-color': '#f4a658' }} />
+  <div className="aura-2" style={{ '--aura-color-1': '#f4a658', '--aura-color-2': '#22d3ee' }} />
+  ============================================================ */
+
+
+/* ------------------------------------------------------------
+  Base commune (mutualisée) : structure, padding, radius, halo
+  ------------------------------------------------------------ */
+
+@utility aura-color-* {
+     --alpha: calc(--modifier(integer) * 1%);
+     --aura-color: --alpha(--value(--color-*, [color]) / var(--alpha, 100%));
+}
+
+@utility aura-color-1-* {
+     --alpha-1: calc(--modifier(integer) * 1%);
+     --aura-color-1: --alpha(--value(--color-*, [color]) / var(--alpha-1, 100%));
+}
+
+@utility aura-color-2-* {
+     --alpha-2: calc(--modifier(integer) * 1%);
+     --aura-color-2: --alpha(--value(--color-*, [color]) / var(--alpha-2, 100%));
+}
+
+@utility aura-padding-* {
+     --aura-padding: --spacing(--value(integer, number));
+     --aura-padding: --value([length]);
+}
+
+@utility aura-radius-* {
+     --aura-radius: --value(--radius-*);
+     --aura-radius: --value([length]);
+     --aura-radius: --value([percentage]);
+}
+
+@utility aura-opacity-before-* {
+     --aura-opacity-before: calc(--value(integer) / 100);
+}
+
+@utility aura-opacity-after-* {
+     --aura-opacity-after: calc(--value(integer) / 100);
+}
+
+@utility aura-blur-before-* {
+     --aura-blur-before: --value(--blur-*);
+     --aura-blur-before: --value([length]);
+}
+
+@utility aura-blur-after-* {
+     --aura-blur-after: --value(--blur-*);
+     --aura-blur-after: --value([length]);
+}
+
+@utility aura-speed-* {
+/* --value(number) retourne un nombre nu (ex: 6) ; sans unité, le raccourci
+     "animation" l'interprète comme animation-iteration-count, pas comme la
+     durée — l'animation ne joue alors jamais (duration retombe à 0s). */
+     --aura-speed: calc(--value(number) * 1s);
+}
+
+@utility aura-direction-* {
+     --aura-direction: --value([angle]);
+}
+
+/* propriété animable partagée par les deux variantes */
+@property --aura-angle {
+     syntax: '<angle>';
+     inherits: false;
+     initial-value: 0deg;
+}
+
+@keyframes aura-spin {
+     to {
+          --aura-angle: var(--aura-direction, 360deg);
+     }
+}
+
+.aura-1,
+.aura-2 {
+     /* --- variables surchargeables --- */
+     /* rayon des angles */
+     /* --aura-speed: 6s; */
+     /* durée d'un tour complet */
+     /* --aura-direction: 360deg; */
+     /* 360deg = horaire, -360deg = antihoraire */
+     /* --aura-blur-sm: 0.25rem; */
+     /* flou de la couche proche */
+     /* --aura-blur-lg: 1rem; */
+
+     padding: var(--aura-padding);
+     border-radius: var(--aura-radius);
+     /* border-radius: calc(var(--aura-padding) + var(--aura-radius)); */
+     display: inline-block;
+     position: relative;
+     animation: aura-spin var(--aura-speed) linear infinite;
+}
+
+.aura-1::before, .aura-1::after,
+.aura-2::before, .aura-2::after {
+     content: '';
+     position: absolute;
+     inset: 0;
+     border-radius: inherit;
+     background-image: inherit;
+     background-color: inherit;
+     animation: inherit;
+     z-index: -1;
+}
+
+.aura-1::before,
+.aura-2::before {
+     filter: blur(var(--aura-blur-before));
+     opacity: var(--aura-opacity-before);
+}
+
+.aura-1::after,
+.aura-2::after {
+     filter: blur(var(--aura-blur-after));
+     opacity: var(--aura-opacity-after);
+}
+
+/* ------------------------------------------------------------
+  Variante 1 couleur
+  --aura-color contrôle la teinte du halo
+  ------------------------------------------------------------ */
+.aura-1 {
+     /* --aura-color: currentColor; */
+     background-image: conic-gradient(from var(--aura-angle), transparent 225deg, var(--aura-color));
+}
+
+/* ------------------------------------------------------------
+  Variante 2 couleurs — traînée bicolore répartie sur le halo
+  --aura-color-1 / --aura-color-2 contrôlent les teintes
+  ------------------------------------------------------------ */
+.aura-2 {
+     --aura-color-1: currentColor;
+     --aura-color-2: currentColor;
+     background-image: conic-gradient(from var(--aura-angle), transparent 225deg, var(--aura-color-1), var(--aura-color-2));
+}
+
+/* rotate */
+@keyframes rotate {
+     0% {
+          transform: rotate(0deg);
+     }
+
+     100% {
+          transform: rotate(360deg);
+     }
+}

@@ -1,0 +1,1 @@
+ALTER TABLE "skills" ADD COLUMN "type" text DEFAULT 'hard' NOT NULL;

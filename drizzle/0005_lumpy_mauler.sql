@@ -1,0 +1,1 @@
+ALTER TABLE "educations" ALTER COLUMN "obtaining_year" SET DATA TYPE timestamp;

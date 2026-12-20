@@ -1,0 +1,108 @@
+/* ============================================================
+   theme.css — système de thèmes partagé Resume + Portfolio
+   ============================================================
+   Vocabulaire fixe de variables, réutilisé par TOUS les templates
+   (ModernResume, MinimalResume, ExecutiveResume, ModernPortfolio,
+   MinimalPortfolio...). Seule la valeur change selon le thème actif,
+   jamais le nom de la variable.
+
+   Application : <div data-color-theme={data.colorTheme}> ... </div>
+   ============================================================ */
+
+/* ── Valeurs par défaut (fallback si colorTheme est inconnu/absent) ── */
+@theme inline {
+     --color-bg:               var(--doc-color-bg);
+     --color-surface:          var(--doc-color-surface);
+     --color-text:             var(--doc-color-text);
+     --color-text-muted:       var(--doc-color-text-muted);
+     --color-heading:          var(--doc-color-heading);
+     --color-primary:          var(--doc-color-primary);
+     --color-primary-contrast: var(--doc-color-primary-contrast);
+     --color-border:           var(--doc-color-border);
+     --color-link:             var(--doc-color-link);
+
+     --font-heading: var(--doc-font-heading);
+     --font-body:    var(--doc-font-body);
+}
+
+:root {
+     --doc-color-bg:               #ffffff;
+     --doc-color-surface:          #f5f5f5;
+     --doc-color-text:             #18181b;
+     --doc-color-text-muted:       #6b7280;
+     --doc-color-heading:          #0a0a0a;
+     --doc-color-primary:          #2563eb;
+     --doc-color-primary-contrast: #ffffff;
+     --doc-color-border:           #e5e7eb;
+     --doc-color-link:             #2563eb;
+
+     --doc-font-heading: "Roboto", sans-serif;
+     --doc-font-body:    'Inter', sans-serif;
+}
+
+/* ── Thème : ocean-blue ── */
+[data-color-theme="ocean-blue"] {
+     --doc-color-bg:               #f3f4f6;
+     --doc-color-surface:          #f5f8fc;
+     --doc-color-text:             #1a2233;
+     --doc-color-text-muted:       #4c5e76;
+     --doc-color-heading:          #0f1b2d;
+     --doc-color-primary:          #3b5a78;
+     --doc-color-primary-contrast: #e5e7eb;
+     --doc-color-border:           #7c90ac;
+     --doc-color-link:             #2659c9;
+}
+
+
+
+/* ── Thème : sunset ── */
+[data-color-theme="sunset"] {
+     --doc-color-bg:               #fffaf5;
+     --doc-color-surface:          #fff1e6;
+     --doc-color-text:             #3a2418;
+     --doc-color-text-muted:       #8a6a52;
+     --doc-color-heading:          #7c2d12;
+     --doc-color-primary:          #ea580c;
+     --doc-color-primary-contrast: #ffffff;
+     --doc-color-border:           #fcd9b8;
+     --doc-color-link:             #c2410c;
+}
+
+/* ── Thème : monochrome ── */
+[data-color-theme="monochrome"] {
+     --doc-color-bg:               #ffffff;
+     --doc-color-surface:          #f4f4f5;
+     --doc-color-text:             #18181b;
+     --doc-color-text-muted:       #71717a;
+     --doc-color-heading:          #09090b;
+     --doc-color-primary:          #18181b;
+     --doc-color-primary-contrast: #ffffff;
+     --doc-color-border:           #e4e4e7;
+     --doc-color-link:             #18181b;
+}
+
+/* ── Thème : forest ── */
+[data-color-theme="forest"] {
+  --doc-color-bg:               #fbfdfb;
+  --doc-color-surface:          #eef5ee;
+  --doc-color-text:             #1c2b1e;
+  --doc-color-text-muted:       #52664f;
+  --doc-color-heading:          #14251a;
+  --doc-color-primary:          #16a34a;
+  --doc-color-primary-contrast: #ffffff;
+  --doc-color-border:           #d6e8d6;
+  --doc-color-link:             #15803d;
+}
+
+/* ── Polices : surchargées indépendamment de la couleur, si besoin ──
+   Ex: un thème "editorial" peut combiner n'importe quelle couleur
+   ci-dessus avec une police serif, via une classe additionnelle. ── */
+[data-font-theme="editorial-serif"] {
+     --doc-font-heading: 'Playfair Display', serif;
+     --doc-font-body:    'Source Serif Pro', serif;
+}
+
+[data-font-theme="mono-technical"] {
+     --doc-font-heading: 'JetBrains Mono', monospace;
+     --doc-font-body:    'Inter', sans-serif;
+}

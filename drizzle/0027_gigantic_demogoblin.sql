@@ -1,0 +1,1 @@
+ALTER TABLE "spaces" ADD COLUMN "last_opening" timestamp with time zone DEFAULT now() NOT NULL;

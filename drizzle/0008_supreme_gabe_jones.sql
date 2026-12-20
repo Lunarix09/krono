@@ -1,0 +1,1 @@
+ALTER TABLE "profils" ADD COLUMN "availability" text;
