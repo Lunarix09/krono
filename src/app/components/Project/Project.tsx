@@ -450,7 +450,7 @@ const Project:React.FC<ProjectsProps> = ({
                          )
                          :(
                               <button 
-                                   className=' flex justify-center items-center gap-1 text-[14px] text-center font-medium text-krono-200/70 hover:text-krono-200/80 bg-krono-200/20 hover:bg-krono-200/25 rounded-lg border-[1.3px] border-transparent hover:border-krono-200/85 px-3 py-1.5 cursor-pointer active:translate-y-0.5 transition-all '
+                                   className=' flex justify-center items-center gap-1 text-[14px] text-center font-medium text-krono-emerald-500/70 hover:text-krono-emerald-500/80 bg-krono-emerald-500/20 hover:bg-krono-emerald-500/25 rounded-lg border-[1.3px] border-transparent hover:border-krono-emerald-500/85 px-3 py-1.5 cursor-pointer active:translate-y-0.5 transition-all '
                                    onClick={()=>{
                                         const newProjectId = crypto.randomUUID(); // Générer un ID unique pour le projet temporaire
                                         setNewProjects({"keyId": newProjectId, title:`Projet`, description:"", coverImage:[], gallery:[], link:"", skills:[], participants:[], start_date:null, end_date:null, is_current:false, docsSup:[]});
@@ -465,7 +465,7 @@ const Project:React.FC<ProjectsProps> = ({
                     isOpen={openCreateModal}
                     setIsOpen={setOpenCreateModal}
                >
-               <div className=' w-[65vw] h-[75vh] max-md:w-[90vw] max-md:h-[70vh] flex flex-col justify-start items-center gap-3 p-4 bg-krono-950/10 backdrop-blur-sm text-krono-10 border-[1.5px] border-krono-700/90 rounded-2xl overflow-auto snap-y snap-mandatory'
+               <div className=' w-[65vw] h-[75vh] max-md:w-[90vw] max-md:h-[70vh] flex flex-col justify-start items-center gap-3 p-4 bg-krono-navy-1000/10 backdrop-blur-sm text-krono-gray-200 border-[1.5px] border-krono-navy-700/90 rounded-2xl overflow-auto snap-y snap-mandatory'
                     // style={{scrollbarWidth: "none"}}
                >
                     <div className=' text-center text-[16px] text-amber-500/90 w-full font-medium '>Créer un nouveau projet 👋</div>
@@ -486,7 +486,7 @@ const Project:React.FC<ProjectsProps> = ({
                                    type='text' 
                                    id='projectName' 
                                    placeholder='Projet 402...'
-                                   className=' w-full text-[15px] font-medium focus:border-krono-700/95 focus:outline-0 border-[1.8px] border-krono-700/80 p-1.5 rounded-xl placeholder:font-normal placeholder:text-[15px] '
+                                   className=' w-full text-[15px] font-medium focus:border-krono-navy-700/95 focus:outline-0 border-[1.8px] border-krono-navy-700/80 p-1.5 rounded-xl placeholder:font-normal placeholder:text-[15px] '
                                    value={newProjects.title || ""}
                                    onChange={(e) => {
                                    const instNewPrj = {...newProjects};
@@ -507,7 +507,7 @@ const Project:React.FC<ProjectsProps> = ({
                               <textarea 
                                    id='projectDescription' 
                                    placeholder='Décrivez le projet...'
-                                   className=' w-full text-[15px] font-medium focus:border-krono-700/95 focus:outline-0 border-[1.8px] border-krono-700/80 p-1.5 rounded-xl placeholder:font-normal placeholder:text-[15px] '
+                                   className=' w-full text-[15px] font-medium focus:border-krono-navy-700/95 focus:outline-0 border-[1.8px] border-krono-navy-700/80 p-1.5 rounded-xl placeholder:font-normal placeholder:text-[15px] '
                                    // rows={5} 
                                    value={newProjects.description || ""}
                                    onChange={(e) => {
@@ -524,7 +524,7 @@ const Project:React.FC<ProjectsProps> = ({
                          </label>                    
 
                          <DragAndDrop
-                              className=' md:col-span-2 md:col-start-1 text-[13px] font-medium w[15vw] h-[10rem] flex flex-col items-center justify-center gap-4 border-[1.5px] border-dashed border-krono-600/10 rounded-xl p-2 cursor-pointer hover:border-krono-600/30 transition-all duration-300 ease '
+                              className=' md:col-span-2 md:col-start-1 text-[13px] font-medium w[15vw] h-[10rem] flex flex-col items-center justify-center gap-4 border-[1.5px] border-dashed border-krono-gray-500/10 rounded-xl p-2 cursor-pointer hover:border-krono-gray-500/30 transition-all duration-300 ease '
                               id='setCoverImage'
                               multiple={true}
                               accept="image/*"
@@ -552,7 +552,7 @@ const Project:React.FC<ProjectsProps> = ({
                                                                  />
                                                             </div>
                                                             
-                                                            <button type='button' className=' absolute -top-1.5 -right-1.5 text-red-300/90 hover:text-red-400 bg-krono-925/60 red-500/40 rounded-full cursor-pointer hover:scale-108 hover:rotate-90 transition-all duration-250 ease '
+                                                            <button type='button' className=' absolute -top-1.5 -right-1.5 text-red-300/90 hover:text-red-400 bg-krono-navy-900/60 red-500/40 rounded-full cursor-pointer hover:scale-108 hover:rotate-90 transition-all duration-250 ease '
                                                                  onClick={(e)=>{
                                                                       setNewProjects(prev=> ({...prev, ["coverImage"]: Array.isArray(prev.coverImage) ? [...prev.coverImage.filter((c_file: File) => c_file !== file )] : []}));
                                                                       
@@ -569,7 +569,7 @@ const Project:React.FC<ProjectsProps> = ({
                                                   </div>
                                              )
                                              :(
-                                                  <div className=' w-full flex flex-row justify-center items-center text-krono-0/60 textamber-400/75 ' >
+                                                  <div className=' w-full flex flex-row justify-center items-center text-krono-white/60 textamber-400/75 ' >
                                                        <ImageIcon size={24} strokeWidth={1.5} />
                                                   </div>
                                              )
@@ -587,7 +587,7 @@ const Project:React.FC<ProjectsProps> = ({
                          />
 
                          <DragAndDrop
-                              className=' md:col-span-2 md:col-start-1 text-[13px] font-medium w[15vw] h-[10rem] flex flex-col items-center justify-center gap-4 border-[1.5px] border-dashed border-krono-600/10 rounded-xl p-2 cursor-pointer hover:border-krono-600/30 transition-all duration-300 ease '
+                              className=' md:col-span-2 md:col-start-1 text-[13px] font-medium w[15vw] h-[10rem] flex flex-col items-center justify-center gap-4 border-[1.5px] border-dashed border-krono-gray-500/10 rounded-xl p-2 cursor-pointer hover:border-krono-gray-500/30 transition-all duration-300 ease '
                               id='setGallery'
                               multiple={true}
                               accept="image/*"
@@ -616,7 +616,7 @@ const Project:React.FC<ProjectsProps> = ({
                                                             />
                                                        </div>
                                                             
-                                                       <button type='button' className=' absolute -top-1.5 -right-1.5 text-red-300 hover:text-red-400 bg-krono-925/60 red-500/60 rounded-full cursor-pointer hover:scale-108 hover:rotate-90 transition-all duration-250 ease '
+                                                       <button type='button' className=' absolute -top-1.5 -right-1.5 text-red-300 hover:text-red-400 bg-krono-navy-900/60 red-500/60 rounded-full cursor-pointer hover:scale-108 hover:rotate-90 transition-all duration-250 ease '
                                                             onClick={(e)=>{
                                                                  setNewProjects(prev=> ({...prev, ["gallery"]: Array.isArray(prev.gallery) ? [...prev.gallery.filter((c_file: File) => c_file !== file )] : []}));
                                                             }} 
@@ -632,7 +632,7 @@ const Project:React.FC<ProjectsProps> = ({
                                                   </div>                          
                                              )
                                              :(
-                                                  <div className=' w-full flex flex-row justify-center items-center text-krono-0/60 textamber-400/75 ' >
+                                                  <div className=' w-full flex flex-row justify-center items-center text-krono-white/60 textamber-400/75 ' >
                                                        <GalleryHorizontal size={24} strokeWidth={1.5} />
                                                   </div>
                                              )
@@ -654,7 +654,7 @@ const Project:React.FC<ProjectsProps> = ({
                               <input 
                                    type="text" 
                                    id="projectLink"
-                                   className=' w-full focus:border-krono-700/95 focus:outline-0 border-[1.8px] border-krono-700/80 p-1.5 rounded-xl font-medium placeholder:font-normal placeholder:text-[15px] '
+                                   className=' w-full focus:border-krono-navy-700/95 focus:outline-0 border-[1.8px] border-krono-navy-700/80 p-1.5 rounded-xl font-medium placeholder:font-normal placeholder:text-[15px] '
                                    value={newProjects.link}
                                    onChange={(e) => {
                                         const newlink = e.target.value;
@@ -674,7 +674,7 @@ const Project:React.FC<ProjectsProps> = ({
                          
                          <RangeMonthsDropDown
                               triggerContent={
-                                   <div className=' flex justify-between items-center gap-4 font-medium w-full text-[15px] focus:border-krono-600/30 border-[1.5px] border-krono-600/10 p-1.5 rounded-xl button cursor-pointer '
+                                   <div className=' flex justify-between items-center gap-4 font-medium w-full text-[15px] focus:border-krono-gray-500/30 border-[1.5px] border-krono-gray-500/10 p-1.5 rounded-xl button cursor-pointer '
                                    >                                                       
                                         <div className=' shrink-0 w-3/4 flex justify-around items-center gap-1.5 ' >
                                              <div>
@@ -711,11 +711,11 @@ const Project:React.FC<ProjectsProps> = ({
                          >
                               <div className=' pl-1 mb-0.5 text-[13px] '>Compétences Utilisées/obtenues</div>
 
-                              <div className={` w-full border-[1.8px] ${newProjects.skills?.length > 0? "border-krono-700/80" : "border-krono-700/55"} p-3 rounded-2xl `}>
+                              <div className={` w-full border-[1.8px] ${newProjects.skills?.length > 0? "border-krono-navy-700/80" : "border-krono-navy-700/55"} p-3 rounded-2xl `}>
                                    <div className={` w-full flex flex-row flex-wrap justify-start items-start gap-2.5 `}>
                                         {newProjects.skills?.length > 0 && newProjects.skills?.map((s:string, index:number) => (
                                         <div key={`${s}_${index}`} 
-                                             className=" flex flex-row justify-center items-center gap-1.5 text-[12px] bg-krono-700/50 border-[1.3px] border-krono-700 rounded-full px-2 py-1 "
+                                             className=" flex flex-row justify-center items-center gap-1.5 text-[12px] bg-krono-navy-700/50 border-[1.3px] border-krono-navy-700 rounded-full px-2 py-1 "
                                         >
                                              <div>{s}</div>
                                              <X size={16} strokeWidth={2}
@@ -737,7 +737,7 @@ const Project:React.FC<ProjectsProps> = ({
                                              type="text" 
                                              id="projectSkills"
                                              placeholder='Canva...'
-                                             className=' w-62 max-md:w-42 text-[15px] focus:border-krono-700/95 focus:outline-0 border-[1.8px] border-krono-700/80 p-1.5 rounded-xl placeholder:font-normal placeholder:text-[15px] '
+                                             className=' w-62 max-md:w-42 text-[15px] focus:border-krono-navy-700/95 focus:outline-0 border-[1.8px] border-krono-navy-700/80 p-1.5 rounded-xl placeholder:font-normal placeholder:text-[15px] '
                                              value={currentSkill}
                                              onChange={(e) => setCurrentSkill(e.target.value)} 
                                              onKeyPress={(e) => {
@@ -774,10 +774,10 @@ const Project:React.FC<ProjectsProps> = ({
                          >
                               <div className=' w-full pl-1 mb-0.5 text-center text-[13px] '>Personnes ayant participé au projet</div>
                               
-                              <div className={` w-full border-[1.8px] ${newProjects.participants?.length > 0 ? "border-krono-700/80" : "border-krono-700/50"} p-3 rounded-2xl `}>
+                              <div className={` w-full border-[1.8px] ${newProjects.participants?.length > 0 ? "border-krono-navy-700/80" : "border-krono-navy-700/50"} p-3 rounded-2xl `}>
                                    <div className={` w-full flex flex-row flex-wrap justify-start items-start gap-2.5 `}>
                                    {newProjects.participants?.length > 0 && newProjects.participants?.map((ptp:string, index:number) => (
-                                        <div key={`${ptp}_${index}`} className=" flex flex-row justify-center items-center gap-1.5 text-[12px] bg-krono-700/50 border-[1.3px] border-krono-700 rounded-full px-2 py-1 ">
+                                        <div key={`${ptp}_${index}`} className=" flex flex-row justify-center items-center gap-1.5 text-[12px] bg-krono-navy-700/50 border-[1.3px] border-krono-navy-700 rounded-full px-2 py-1 ">
                                              <div>{ptp.trim()}</div>
                                              <X size={16} strokeWidth={2}
                                                   className=' text-red-400/65 bg-none hover:text-red-400/95 hover:shadow hover:shadow-red-500/75 cursor-pointer button '
@@ -799,7 +799,7 @@ const Project:React.FC<ProjectsProps> = ({
                                              type="text" 
                                              id="projectParticipants"
                                              placeholder='Klaus Mikaelson...'
-                                             className=' w-62 max-md:w-42 text-[15px] focus:border-krono-700/95 focus:outline-0 border-[1.8px] border-krono-700/80 p-1.5 rounded-xl placeholder:font-normal placeholder:text-[15px] '
+                                             className=' w-62 max-md:w-42 text-[15px] focus:border-krono-navy-700/95 focus:outline-0 border-[1.8px] border-krono-navy-700/80 p-1.5 rounded-xl placeholder:font-normal placeholder:text-[15px] '
                                              value={currentParticipant}
                                              onChange={(e) => setCurrentParticipant(e.target.value)}  
                                              onKeyPress={(e) => {
@@ -832,7 +832,7 @@ const Project:React.FC<ProjectsProps> = ({
                          </label>                    
 
                          <DragAndDrop
-                              className=' md:col-span-2 md:col-start-1 text-[13px] font-medium w[15vw] h-[10rem] flex flex-col items-center justify-center gap-4 border-[1.5px] border-dashed border-krono-600/10 rounded-xl p-2 cursor-pointer hover:border-krono-600/30 transition-all duration-300 ease '
+                              className=' md:col-span-2 md:col-start-1 text-[13px] font-medium w[15vw] h-[10rem] flex flex-col items-center justify-center gap-4 border-[1.5px] border-dashed border-krono-gray-500/10 rounded-xl p-2 cursor-pointer hover:border-krono-gray-500/30 transition-all duration-300 ease '
                               id='setDocsSup'
                               multiple={true}
                               // pdf, doc, docx, xls, xlsx, ppt, pptx
@@ -848,10 +848,10 @@ const Project:React.FC<ProjectsProps> = ({
                                              ?(                          
                                                   <div className=" w-full flex flex-row flex-wrap justify-center items-center gap-2 ">
                                                        {newProjects.docsSup?.map((file: File, index: number) => (
-                                                       <div key={`${file.name}_${index}`} className=" flex flex-row justify-center items-center gap-1.5 text-start text-[12px] bg-krono-700/50 border-[1.3px] border-krono-700 rounded-full px-2 py-1 ">
+                                                       <div key={`${file.name}_${index}`} className=" flex flex-row justify-center items-center gap-1.5 text-start text-[12px] bg-krono-navy-700/50 border-[1.3px] border-krono-navy-700 rounded-full px-2 py-1 ">
                                                             <div>{file.name.length > 18 ? `${file.name.slice(0, 12)}...` : file.name}</div>
                                                             
-                                                            <button type='button' className=' text-red-300/90 hover:text-red-400 bg-krono-925/60 red-500/40 rounded-full cursor-pointer hover:scale-108 hover:rotate-90 transition-all duration-250 ease '
+                                                            <button type='button' className=' text-red-300/90 hover:text-red-400 bg-krono-navy-900/60 red-500/40 rounded-full cursor-pointer hover:scale-108 hover:rotate-90 transition-all duration-250 ease '
                                                                  onClick={(e)=>{
                                                                       setNewProjects(prev=> ({...prev, ["docsSup"]: Array.isArray(prev.docsSup) ? [...prev.docsSup.filter((doc: File) => doc.name !== file.name )] : []}));
                                                                  }} 
@@ -885,7 +885,7 @@ const Project:React.FC<ProjectsProps> = ({
                          />
 
                          <div className=' md:col-span-2 md:col-start-1 flex flex-row justify-end items-center gap-4 text-[13px] '>
-                              <button type='button' className=' bg-red-500/15 hover:bg-red-500/20 border-[1.3px] border-transparent hover:border-red-500/75 hover:text-krono-10/90 text-red-400/60 font-semibold py-2 px-4 rounded-xl cursor-pointer button ' 
+                              <button type='button' className=' bg-red-500/15 hover:bg-red-500/20 border-[1.3px] border-transparent hover:border-red-500/75 hover:text-krono-gray-200/90 text-red-400/60 font-semibold py-2 px-4 rounded-xl cursor-pointer button ' 
                                    onClick={()=>{
                                         handleClose();
                                    }}
@@ -949,7 +949,7 @@ const Project:React.FC<ProjectsProps> = ({
                          :(
                               <button 
                                    type='button'
-                                   className=' rounded-lg p-1.5 bg-krono-700/35 cursor-pointer hover:border-amber-400/75 border-krono-700/90 border-[1.3px] hover:text-amber-400/75 hover:scale-105 button ' 
+                                   className=' rounded-lg p-1.5 bg-krono-navy-700/35 cursor-pointer hover:border-amber-400/75 border-krono-navy-700/90 border-[1.3px] hover:text-amber-400/75 hover:scale-105 button ' 
                                    onClick={async ()=>{
                                         const instNewPrj = {...project};
                                         const coverImageFile = prjCoverImage?.asset_url  
@@ -981,7 +981,7 @@ const Project:React.FC<ProjectsProps> = ({
                          setOpenUpdateModal(isOpen);
                     }}
                >
-                    <div className=' w-[65vw] h-[75vh] max-md:w-[90vw] max-md:h-[70vh] flex flex-col justify-start items-center gap-3 p-4 bg-krono-950/10 backdrop-blur-sm text-krono-10 border-[1.5px] border-krono-700/90 rounded-2xl overflow-auto snap-y snap-mandatory'
+                    <div className=' w-[65vw] h-[75vh] max-md:w-[90vw] max-md:h-[70vh] flex flex-col justify-start items-center gap-3 p-4 bg-krono-navy-1000/10 backdrop-blur-sm text-krono-gray-200 border-[1.5px] border-krono-navy-700/90 rounded-2xl overflow-auto snap-y snap-mandatory'
                          // style={{scrollbarWidth: "none"}}
                     >
                          <div className=' text-center text-[16px] text-amber-500/90 w-full font-medium '>Modifier le projet ✏️</div>
@@ -1001,7 +1001,7 @@ const Project:React.FC<ProjectsProps> = ({
                               type='text' 
                               id='projectName' 
                               placeholder='Projet 402...'
-                              className=' w-full text-[15px] font-medium focus:border-krono-700/95 focus:outline-0 border-[1.8px] border-krono-700/80 p-1.5 rounded-xl placeholder:font-normal placeholder:text-[15px] '
+                              className=' w-full text-[15px] font-medium focus:border-krono-navy-700/95 focus:outline-0 border-[1.8px] border-krono-navy-700/80 p-1.5 rounded-xl placeholder:font-normal placeholder:text-[15px] '
                               value={newProjects?.title || ""}
                               onChange={(e) => {
                                    const instNewPrj = {...newProjects};
@@ -1022,7 +1022,7 @@ const Project:React.FC<ProjectsProps> = ({
                               <textarea 
                                    id='projectDescription' 
                                    placeholder='Décrivez le projet...'
-                                   className=' w-full text-[15px] font-medium focus:border-krono-700/95 focus:outline-0 border-[1.8px] border-krono-700/80 p-1.5 rounded-xl placeholder:font-normal placeholder:text-[15px] '
+                                   className=' w-full text-[15px] font-medium focus:border-krono-navy-700/95 focus:outline-0 border-[1.8px] border-krono-navy-700/80 p-1.5 rounded-xl placeholder:font-normal placeholder:text-[15px] '
                                    // rows={5} 
                                    value={newProjects?.description || ""}
                                    onChange={(e) => {
@@ -1039,7 +1039,7 @@ const Project:React.FC<ProjectsProps> = ({
                               </label>                    
 
                               <DragAndDrop
-                              className=' md:col-span-2 md:col-start-1 text-[13px] font-medium w[15vw] h-[10rem] flex flex-col items-center justify-center gap-4 border-[1.5px] border-dashed border-krono-600/10 rounded-xl p-2 cursor-pointer hover:border-krono-600/30 transition-all duration-300 ease '
+                              className=' md:col-span-2 md:col-start-1 text-[13px] font-medium w[15vw] h-[10rem] flex flex-col items-center justify-center gap-4 border-[1.5px] border-dashed border-krono-gray-500/10 rounded-xl p-2 cursor-pointer hover:border-krono-gray-500/30 transition-all duration-300 ease '
                               id='setCoverImage'
                               multiple={true}
                               accept="image/*"
@@ -1069,7 +1069,7 @@ const Project:React.FC<ProjectsProps> = ({
                                                   />
                                              </div>
                                              
-                                             <button type='button' className=' absolute -top-1.5 -right-1.5 text-red-300 hover:text-red-400 bg-krono-925/60 red-500/60 rounded-full cursor-pointer hover:scale-108 hover:rotate-90 transition-all duration-250 ease '
+                                             <button type='button' className=' absolute -top-1.5 -right-1.5 text-red-300 hover:text-red-400 bg-krono-navy-900/60 red-500/60 rounded-full cursor-pointer hover:scale-108 hover:rotate-90 transition-all duration-250 ease '
                                                   onClick={(e)=>{
                                                   const newcoverImage = newProjects.coverImage?.filter((c_file: File) => c_file !== file );
                                                   const instNewPrj = {...newProjects};
@@ -1085,7 +1085,7 @@ const Project:React.FC<ProjectsProps> = ({
                                         </div>
                                         )
                                         :(
-                                        <div className=' w-full flex flex-row justify-center items-center text-krono-0/60 textamber-400/75 ' >
+                                        <div className=' w-full flex flex-row justify-center items-center text-krono-white/60 textamber-400/75 ' >
                                         <ImageIcon size={22} strokeWidth={1.3} />
                                         </div>
                                         )
@@ -1101,7 +1101,7 @@ const Project:React.FC<ProjectsProps> = ({
                               }
                               disabled={loading}                    
                               />
-                              {/* <div className={` md:col-span-1 md:col-start-2 flex flex-col justify-start items-center gap-2 ${newProjects.coverImage?.length > 0 ? "border-krono-700/95" : "border-krono-700/55"} border-[1.3px] rounded-2xl p-1.5 `}>
+                              {/* <div className={` md:col-span-1 md:col-start-2 flex flex-col justify-start items-center gap-2 ${newProjects.coverImage?.length > 0 ? "border-krono-navy-700/95" : "border-krono-navy-700/55"} border-[1.3px] rounded-2xl p-1.5 `}>
                               <div className=" w-full ">
                                    <div className={` w-full text-start ${newProjects.coverImage?.length > 0 ? "text-amber-400/90" : "text-amber-400/50"} text-[10px] font-medium uppercase `}>Image sélectionnée</div>
                                    
@@ -1109,7 +1109,7 @@ const Project:React.FC<ProjectsProps> = ({
                               </div>                     */}
 
                               <DragAndDrop
-                              className=' md:col-span-2 md:col-start-1 text-[13px] font-medium w[15vw] h-[10rem] flex flex-col items-center justify-center gap-4 border-[1.5px] border-dashed border-krono-600/10 rounded-xl p-2 cursor-pointer hover:border-krono-600/30 transition-all duration-300 ease '
+                              className=' md:col-span-2 md:col-start-1 text-[13px] font-medium w[15vw] h-[10rem] flex flex-col items-center justify-center gap-4 border-[1.5px] border-dashed border-krono-gray-500/10 rounded-xl p-2 cursor-pointer hover:border-krono-gray-500/30 transition-all duration-300 ease '
                               id='setGallery'
                               multiple={true}
                               accept="image/*"
@@ -1140,7 +1140,7 @@ const Project:React.FC<ProjectsProps> = ({
                                              />
                                              </div>
                                              
-                                             <button className=' absolute -top-1.5 -right-1.5 text-red-300 hover:text-red-400 bg-krono-925/60 red-500/60 rounded-full cursor-pointer hover:scale-108 hover:rotate-90 transition-all duration-250 ease '
+                                             <button className=' absolute -top-1.5 -right-1.5 text-red-300 hover:text-red-400 bg-krono-navy-900/60 red-500/60 rounded-full cursor-pointer hover:scale-108 hover:rotate-90 transition-all duration-250 ease '
                                              onClick={(e)=>{
                                                   const newGallery = newProjects.gallery?.filter((c_file: File) => c_file !== file );
                                                   const instNewPrj = {...newProjects};
@@ -1156,7 +1156,7 @@ const Project:React.FC<ProjectsProps> = ({
                                         </div>                          
                                         )
                                         :(
-                                        <div className=' w-full flex flex-row justify-center items-center text-krono-0/60 textamber-400/75 ' >
+                                        <div className=' w-full flex flex-row justify-center items-center text-krono-white/60 textamber-400/75 ' >
                                         <GalleryHorizontal size={22} strokeWidth={1.3} />
                                         </div>
                                         )
@@ -1172,7 +1172,7 @@ const Project:React.FC<ProjectsProps> = ({
                               }
                               disabled={loading}                        
                               />
-                              {/* <div className={` md:col-span-1 md:col-start-2 flex flex-col justify-start items-center gap-2 ${newProjects.gallery?.length > 0 ? "border-krono-700/95" : "border-krono-700/55"} border-[1.3px] rounded-2xl p-1.5 `}>
+                              {/* <div className={` md:col-span-1 md:col-start-2 flex flex-col justify-start items-center gap-2 ${newProjects.gallery?.length > 0 ? "border-krono-navy-700/95" : "border-krono-navy-700/55"} border-[1.3px] rounded-2xl p-1.5 `}>
                               <div className=" w-full flex flex-col justify-center gap-3">
                                    <div className={` w-full text-start ${newProjects.gallery?.length > 0 ? "text-amber-400/90" : "text-amber-400/50"} text-[10px] font-medium uppercase `}>Images sélectionnées</div>
                                    
@@ -1184,7 +1184,7 @@ const Project:React.FC<ProjectsProps> = ({
                               <input 
                                    type="text" 
                                    id="projectLink"
-                                   className=' w-full focus:border-krono-700/95 focus:outline-0 border-[1.8px] border-krono-700/80 p-1.5 rounded-xl font-medium font-medium placeholder:font-normal placeholder:text-[15px] '
+                                   className=' w-full focus:border-krono-navy-700/95 focus:outline-0 border-[1.8px] border-krono-navy-700/80 p-1.5 rounded-xl font-medium font-medium placeholder:font-normal placeholder:text-[15px] '
                                    value={newProjects?.link || ""}
                                    onChange={(e) => {
                                    const newlink = e.target.value;
@@ -1202,7 +1202,7 @@ const Project:React.FC<ProjectsProps> = ({
                               <div className='relative rangeMonthsContainer ' >
                               <div className=' flex pl-1 mb-0.5 text-[13px] uppercase '><span>Période</span><p className=' text-red-400 font-bold'>&nbsp; *</p></div>
                                    
-                              {/* <div className=' flex justify-between items-center gap-4 font-medium w-full text-[15px] focus:border-krono-700/95 border-[1.8px] border-krono-700/60 p-1.5 rounded-xl button cursor-pointer '
+                              {/* <div className=' flex justify-between items-center gap-4 font-medium w-full text-[15px] focus:border-krono-navy-700/95 border-[1.8px] border-krono-navy-700/60 p-1.5 rounded-xl button cursor-pointer '
                                    onClick={()=>{
                                    setIsOpenRM(prev => ({...prev, [newProjects.id]: prev[newProjects.id] !== undefined ? !prev[newProjects.id] : true}));
                                    }}                                                                                                         
@@ -1239,7 +1239,7 @@ const Project:React.FC<ProjectsProps> = ({
 
                               <RangeMonthsDropDown
                                    triggerContent={
-                                   <div className=' flex justify-between items-center gap-4 font-medium w-full text-[15px] focus:border-krono-600/30 border-[1.5px] border-krono-600/10 p-1.5 rounded-xl button cursor-pointer '
+                                   <div className=' flex justify-between items-center gap-4 font-medium w-full text-[15px] focus:border-krono-gray-500/30 border-[1.5px] border-krono-gray-500/10 p-1.5 rounded-xl button cursor-pointer '
                                         // onClick={(e)=>{
                                         //      e.preventDefault();
                                         //      const content1 = e.currentTarget.lastChild as HTMLDivElement;
@@ -1290,10 +1290,10 @@ const Project:React.FC<ProjectsProps> = ({
                               >
                               <div className=' pl-1 mb-0.5 text-[13px] '>Compétences Utilisées/obtenues</div>
 
-                              <div className={` w-full border-[1.8px] ${newProjects?.skills?.length > 0? "border-krono-700/80" : "border-krono-700/55"} p-3 rounded-2xl `}>
+                              <div className={` w-full border-[1.8px] ${newProjects?.skills?.length > 0? "border-krono-navy-700/80" : "border-krono-navy-700/55"} p-3 rounded-2xl `}>
                                    <div className={` w-full flex flex-row flex-wrap justify-start items-start gap-2.5 `}>
                                    {newProjects?.skills?.length > 0 && newProjects?.skills?.map((s:string, index:number) => (
-                                   <div key={`${s}_${index}`} className=" flex flex-row justify-center items-center gap-1.5 text-[12px] bg-krono-700/50 border-[1.3px] border-krono-700 rounded-full px-2 py-1 ">
+                                   <div key={`${s}_${index}`} className=" flex flex-row justify-center items-center gap-1.5 text-[12px] bg-krono-navy-700/50 border-[1.3px] border-krono-navy-700 rounded-full px-2 py-1 ">
                                         <div>{s}</div>
                                         <X size={16} strokeWidth={2}
                                         className=' text-red-400/65 bg-none hover:text-red-400/95 hover:shadow hover:shadow-red-500/75 cursor-pointer button '
@@ -1317,7 +1317,7 @@ const Project:React.FC<ProjectsProps> = ({
                                         type="text" 
                                         id="projectSkills"
                                         placeholder='Canva...'
-                                        className=' w-62 max-md:w-42 text-[15px] font-medium focus:border-krono-700/95 focus:outline-0 border-[1.8px] border-krono-700/80 p-1.5 rounded-xl placeholder:font-normal placeholder:text-[15px] '
+                                        className=' w-62 max-md:w-42 text-[15px] font-medium focus:border-krono-navy-700/95 focus:outline-0 border-[1.8px] border-krono-navy-700/80 p-1.5 rounded-xl placeholder:font-normal placeholder:text-[15px] '
                                         value={currentSkill}
                                         onChange={(e) => setCurrentSkill(e.target.value)} 
                                         onKeyPress={(e) => {
@@ -1360,10 +1360,10 @@ const Project:React.FC<ProjectsProps> = ({
                               >
                               <div className=' w-full pl-1 mb-0.5 text-center text-[13px] '>Personnes ayant participé au projet</div>
                                    
-                              <div className={` w-full border-[1.8px] ${newProjects?.participants?.length > 0 ? "border-krono-700/80" : "border-krono-700/50"} p-3 rounded-2xl `}>
+                              <div className={` w-full border-[1.8px] ${newProjects?.participants?.length > 0 ? "border-krono-navy-700/80" : "border-krono-navy-700/50"} p-3 rounded-2xl `}>
                                    <div className={` w-full flex flex-row flex-wrap justify-start items-start gap-2.5 `}>
                                    {newProjects?.participants?.length > 0 && newProjects?.participants?.map((ptp:string, index:number) => (
-                                        <div key={`${ptp}_${index}`} className=" flex flex-row justify-center items-center gap-1.5 text-[12px] bg-krono-700/50 border-[1.3px] border-krono-700 rounded-full px-2 py-1 ">
+                                        <div key={`${ptp}_${index}`} className=" flex flex-row justify-center items-center gap-1.5 text-[12px] bg-krono-navy-700/50 border-[1.3px] border-krono-navy-700 rounded-full px-2 py-1 ">
                                         <div>{ptp.trim()}</div>
                                         <X size={16} strokeWidth={2}
                                         className=' text-red-400/65 bg-none hover:text-red-400/95 hover:shadow hover:shadow-red-500/75 cursor-pointer button '
@@ -1387,7 +1387,7 @@ const Project:React.FC<ProjectsProps> = ({
                                         type="text" 
                                         id="projectParticipants"
                                         placeholder='Klaus Mikaelson...'
-                                        className=' w-62 max-md:w-42 text-[15px] font-medium focus:border-krono-700/95 focus:outline-0 border-[1.8px] border-krono-700/80 p-1.5 rounded-xl placeholder:font-normal placeholder:text-[15px] '
+                                        className=' w-62 max-md:w-42 text-[15px] font-medium focus:border-krono-navy-700/95 focus:outline-0 border-[1.8px] border-krono-navy-700/80 p-1.5 rounded-xl placeholder:font-normal placeholder:text-[15px] '
                                         value={currentParticipant}
                                         onChange={(e) => setCurrentParticipant(e.target.value)}  
                                         onKeyPress={(e) => {
@@ -1426,7 +1426,7 @@ const Project:React.FC<ProjectsProps> = ({
                               </label>                    
 
                               <DragAndDrop
-                              className=' md:col-span-2 md:col-start-1 text-[13px] font-medium w[15vw] h-[10rem] flex flex-col items-center justify-center gap-4 border-[1.5px] border-dashed border-krono-600/10 rounded-xl p-2 cursor-pointer hover:border-krono-600/30 transition-all duration-300 ease '
+                              className=' md:col-span-2 md:col-start-1 text-[13px] font-medium w[15vw] h-[10rem] flex flex-col items-center justify-center gap-4 border-[1.5px] border-dashed border-krono-gray-500/10 rounded-xl p-2 cursor-pointer hover:border-krono-gray-500/30 transition-all duration-300 ease '
                               id='setDocsSup'
                               multiple={true}
                               // pdf, doc, docx, xls, xlsx, ppt, pptx
@@ -1446,7 +1446,7 @@ const Project:React.FC<ProjectsProps> = ({
                                         {newProjects?.docsSup?.map((file: File, index: number) => {
                                              const fileName = (file.name.includes("௹") ? file.name.split("௹").pop() : file.name) || file.name;
                                              return(
-                                             <div key={`${file.name}_${index}`} className=" flex flex-row justify-center items-center gap-1.5 text-start text-[12px] bg-krono-700/50 border-[1.3px] border-krono-700 rounded-full px-2 py-1 ">
+                                             <div key={`${file.name}_${index}`} className=" flex flex-row justify-center items-center gap-1.5 text-start text-[12px] bg-krono-navy-700/50 border-[1.3px] border-krono-navy-700 rounded-full px-2 py-1 ">
                                                   <div>{fileName.length > 18 ? `${fileName.slice(0, 12)}...` : fileName}</div>
                                                   
                                                   <button className=' text-red-300/90 hover:text-red-400 bg-red-500/40 rounded-full cursor-pointer hover:scale-108 hover:rotate-90 transition-all duration-250 ease '
@@ -1482,7 +1482,7 @@ const Project:React.FC<ProjectsProps> = ({
                               }    
                               disabled={loading}                  
                               />
-                              {/* <div className={` md:col-span-1 md:col-start-2 flex flex-col justify-start items-center gap-2 ${newProjects.docsSup?.length > 0 ? "border-krono-700/95" : "border-krono-700/55"} border-[1.3px] rounded-2xl p-1.5 `}>
+                              {/* <div className={` md:col-span-1 md:col-start-2 flex flex-col justify-start items-center gap-2 ${newProjects.docsSup?.length > 0 ? "border-krono-navy-700/95" : "border-krono-navy-700/55"} border-[1.3px] rounded-2xl p-1.5 `}>
                               <div className='w-full' >
                                    <div className={` w-full text-start ${newProjects.docsSup?.length > 0 ? "text-amber-400/90" : "text-amber-400/50"} text-[10px] font-medium uppercase `}>Documents sélectionnés</div>
                                    
@@ -1549,7 +1549,7 @@ const Project:React.FC<ProjectsProps> = ({
                          </div>
 
                          <div className=' w-full flex flex-row justify-center items-center gap-6 ' >
-                              <button type='button' className='bg-red-500/15 hover:bg-red-500/20 border-[1.3px] border-transparent hover:border-red-500/75 hover:text-krono-10/90 text-red-400/60 font-semibold p-2 rounded-xl cursor-pointer button '
+                              <button type='button' className='bg-red-500/15 hover:bg-red-500/20 border-[1.3px] border-transparent hover:border-red-500/75 hover:text-krono-gray-200/90 text-red-400/60 font-semibold p-2 rounded-xl cursor-pointer button '
                                    onClick={(e)=>{
                                         e.preventDefault();
                                         deleteProject(project.id);

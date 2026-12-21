@@ -189,10 +189,10 @@ const page = () => {
 
      const resetBorder = (ref: React.RefObject<HTMLInputElement | HTMLTextAreaElement | null>) => {
           ref.current?.classList.remove('border-red-400/65')
-          ref.current?.classList.add("border-krono-700/60")
+          ref.current?.classList.add("border-krono-navy-700/60")
      };     
      const setErrorBorder = (ref: React.RefObject<HTMLInputElement | HTMLTextAreaElement | null>) => {
-          ref.current?.classList.remove("border-krono-700/60")
+          ref.current?.classList.remove("border-krono-navy-700/60")
           ref.current?.classList.add('border-red-400/65')
      };
 
@@ -864,7 +864,7 @@ const page = () => {
      if (loading || isLoading) {
           return (
                <div className=' w-full h-[100vh] flex justify-center items-center p-2 ' >
-                    <Loader2 size={36} strokeWidth={2} className=' text-krono-100/90 animate-spin transition-all duration-300 ease ' />
+                    <Loader2 size={36} strokeWidth={2} className=' text-krono-amber-400/90 animate-spin transition-all duration-300 ease ' />
                </div>
           )
      }
@@ -904,15 +904,15 @@ const page = () => {
                                         e.preventDefault();
                                         setNavIndex(prev=> prev > 0 ? prev - 1 : 6);
                                    }}
-                                   className={`md:hidden w-10 flex justify-center items-center absolute-left-4active:-left-7 active:-translate-x-1.5 bg-krono-700/70 p-1.5 border[1.5px] borderkrono-700/90 rounded-xl z-10 transition-all duration-300 ease `}
+                                   className={`md:hidden w-10 flex justify-center items-center absolute-left-4active:-left-7 active:-translate-x-1.5 bg-krono-navy-700/70 p-1.5 border[1.5px] borderkrono-700/90 rounded-xl z-10 transition-all duration-300 ease `}
                               >
                                    <ChevronLeft size={26} strokeWidth={3} />
                               </button>
                          
-                              <div ref={navIndexRef} className=' w-full max-md:w-3/4 flex flex-row justify-start items-center gap-3 p-1 rounded-xl border-[1.3px] border-krono-700/90 bg-krono-700/50 overflow-x-auto scroll-auto snap-x snap-mandatory ' 
+                              <div ref={navIndexRef} className=' w-full max-md:w-3/4 flex flex-row justify-start items-center gap-3 p-1 rounded-xl border-[1.3px] border-krono-navy-700/90 bg-krono-navy-700/50 overflow-x-auto scroll-auto snap-x snap-mandatory ' 
                                    style={{scrollbarWidth: "none"}}
                               >
-                                   <button type='button' className={` text-center text-[14px] p-1.5 bg-krono-700/50 ${pfSection === "infos" ? "border-cyan-400/75 text-cyan-400/75" : " border-transparent"} border-[1.3px] rounded-lg cursor-pointer button transition-all duration-200 ease-cubic-bezier `} 
+                                   <button type='button' className={` text-center text-[14px] p-1.5 bg-krono-navy-700/50 ${pfSection === "infos" ? "border-cyan-400/75 text-cyan-400/75" : " border-transparent"} border-[1.3px] rounded-lg cursor-pointer button transition-all duration-200 ease-cubic-bezier `} 
                                         onClick={(e)=>{
                                              if (loading) return;
                                              setPfSection("infos");
@@ -921,7 +921,7 @@ const page = () => {
                                    >
                                         Infos
                                    </button>
-                                   <button type='button' className={` text-center text-[14px] p-1.5 bg-krono-700/50 border-[1.3px] ${pfSection === "skills" ? "border-cyan-400/75 text-cyan-400/75" : " border-transparent"} rounded-lg cursor-pointer button transition-all duration-200 ease-cubic-bezier `} 
+                                   <button type='button' className={` text-center text-[14px] p-1.5 bg-krono-navy-700/50 border-[1.3px] ${pfSection === "skills" ? "border-cyan-400/75 text-cyan-400/75" : " border-transparent"} rounded-lg cursor-pointer button transition-all duration-200 ease-cubic-bezier `} 
                                         onClick={(e)=>{
                                              if (loading) return;
                                              setPfSection("skills");
@@ -930,7 +930,7 @@ const page = () => {
                                    >
                                         Compétences
                                    </button>
-                                   <button type='button' className={` text-center text-[14px] p-1.5 bg-krono-700/50 border-[1.3px] ${pfSection === "education" ? "border-cyan-400/75 text-cyan-400/75" : " border-transparent"} rounded-lg cursor-pointer button transition-all duration-200 ease-cubic-bezier `} 
+                                   <button type='button' className={` text-center text-[14px] p-1.5 bg-krono-navy-700/50 border-[1.3px] ${pfSection === "education" ? "border-cyan-400/75 text-cyan-400/75" : " border-transparent"} rounded-lg cursor-pointer button transition-all duration-200 ease-cubic-bezier `} 
                                         onClick={(e)=>{
                                              if (loading) return;
                                              setPfSection("education");
@@ -939,7 +939,7 @@ const page = () => {
                                    >
                                         Formations
                                    </button>
-                                   <button type='button' className={` text-center text-[14px] p-1.5 bg-krono-700/50 border-[1.3px] ${pfSection === "projects" ? "border-cyan-400/75 text-cyan-400/75" : " border-transparent"} rounded-lg cursor-pointer button transition-all duration-200 ease-cubic-bezier `} 
+                                   <button type='button' className={` text-center text-[14px] p-1.5 bg-krono-navy-700/50 border-[1.3px] ${pfSection === "projects" ? "border-cyan-400/75 text-cyan-400/75" : " border-transparent"} rounded-lg cursor-pointer button transition-all duration-200 ease-cubic-bezier `} 
                                         onClick={(e)=>{
                                              if (loading) return;
                                              setPfSection("projects");
@@ -948,7 +948,7 @@ const page = () => {
                                    >
                                         Projets
                                    </button>
-                                   <button type='button' className={` text-center text-[14px] p-1.5 bg-krono-700/50 border-[1.3px] ${pfSection === "style" ? "border-cyan-400/75 text-cyan-400/75" : " border-transparent"} rounded-lg cursor-pointer button transition-all duration-200 ease-cubic-bezier `} 
+                                   <button type='button' className={` text-center text-[14px] p-1.5 bg-krono-navy-700/50 border-[1.3px] ${pfSection === "style" ? "border-cyan-400/75 text-cyan-400/75" : " border-transparent"} rounded-lg cursor-pointer button transition-all duration-200 ease-cubic-bezier `} 
                                         onClick={(e)=>{
                                              if (loading) return;
                                              setPfSection("style");
@@ -957,7 +957,7 @@ const page = () => {
                                    >
                                         style
                                    </button>                                              
-                                   <button type='button' className={` text-center text-[14px] p-1.5 bg-krono-700/50 border-[1.3px] ${pfSection === "status" ? "border-cyan-400/75 text-cyan-400/75" : " border-transparent"} rounded-lg cursor-pointer button transition-all duration-200 ease-cubic-bezier `} 
+                                   <button type='button' className={` text-center text-[14px] p-1.5 bg-krono-navy-700/50 border-[1.3px] ${pfSection === "status" ? "border-cyan-400/75 text-cyan-400/75" : " border-transparent"} rounded-lg cursor-pointer button transition-all duration-200 ease-cubic-bezier `} 
                                         onClick={(e)=>{
                                              if (loading) return;
                                              setPfSection("status");
@@ -966,7 +966,7 @@ const page = () => {
                                    >
                                         Statut
                                    </button>
-                                   <button type='button' className={` text-center text-[14px] p-1.25 bg-krono-700/50 border-[1.3px] ${pfSection === "preview" ? "border-cyan-400/85 text-cyan-400/85" : "border-transparent"} rounded-lg cursor-pointer button transition-all duration-200 ease-cubic-bezier `} 
+                                   <button type='button' className={` text-center text-[14px] p-1.25 bg-krono-navy-700/50 border-[1.3px] ${pfSection === "preview" ? "border-cyan-400/85 text-cyan-400/85" : "border-transparent"} rounded-lg cursor-pointer button transition-all duration-200 ease-cubic-bezier `} 
                                         onClick={(e)=>{
                                              if (loading) return;
                                              setPfSection("preview");
@@ -984,7 +984,7 @@ const page = () => {
                                         e.preventDefault();
                                         setNavIndex(prev=> prev < 5 ? prev + 1 : 6);
                                    }}
-                                   className={`md:hidden w-10 flex justify-center items-center absolute-right-4active:-right-7 active:translate-x-1.5 z-10 bg-krono-700/70 p-1.5 border[1.5px] borderkrono-700/90 rounded-xl transition-all duration-300 ease `}
+                                   className={`md:hidden w-10 flex justify-center items-center absolute-right-4active:-right-7 active:translate-x-1.5 z-10 bg-krono-navy-700/70 p-1.5 border[1.5px] borderkrono-700/90 rounded-xl transition-all duration-300 ease `}
                               >
                                    <ChevronRight size={26} strokeWidth={3} />
                               </button>  
@@ -1001,7 +1001,7 @@ const page = () => {
                               <div className=' shrink-0 w-full h-[75vh] max-md:h-[80vh] p-1 bgkrono-750/65 rounded2xl scroll-auto overflow-auto snap-y snap-mandatory ' >
                                    {pfSection === "infos" && (
                                         <div className=' flex flex-col gap-4 p-1.5 justify-start items-start ' >
-                                             <div className=' w-full grid md:grid-cols-2 max-md:grid-cols-1 gap-4 justify-start items-start bg-krono-700/62 backdrop-blur-[1px] border-[1.3px] border-krono-700/90 rounded-2xl p-3' >
+                                             <div className=' w-full grid md:grid-cols-2 max-md:grid-cols-1 gap-4 justify-start items-start bg-krono-navy-700/62 backdrop-blur-[1px] border-[1.3px] border-krono-navy-700/90 rounded-2xl p-3' >
                                                   <div className=' flex flex-row md:col-span-2 justify-start items-center gap-1.5 ' >
                                                        <FileText size={18} strokeWidth={2} className=' text-cyan-400/85 ' />
                                                        <div className=' text-[16px] font-medium '>Informations du Portfolio</div>
@@ -1015,26 +1015,26 @@ const page = () => {
                                                             id='docTitle' 
                                                             // ref={docTitleRef_edit}
                                                             placeholder='Portfolio Ingénieur'
-                                                            className=' w-full focus:border-krono-700/95 focus:outline-0 border-[1.8px] border-krono-700/60 p-1.5 rounded-xl text-[15px] font-medium placeholder:font-normal '
+                                                            className=' w-full focus:border-krono-navy-700/95 focus:outline-0 border-[1.8px] border-krono-navy-700/60 p-1.5 rounded-xl text-[15px] font-medium placeholder:font-normal '
                                                             value={infos.docTitle || ""}
                                                             onChange={(e) => {
                                                                  setInfos({...infos, ["docTitle"]:e.target.value});
                                                                  // resetBorder(titleRef);
-                                                                 e.currentTarget.classList.remove("border-krono-400/65");
-                                                                 e.currentTarget.classList.add("border-krono-700/60");
+                                                                 e.currentTarget.classList.remove("border-krono-red-500/65");
+                                                                 e.currentTarget.classList.add("border-krono-navy-700/60");
 
                                                                  const input = e.currentTarget as HTMLInputElement;
                                                                  const slug = generateSlug(e.target.value);
                                                                  checkSlugExists(slug).then(exists => {
                                                                       if (exists) {
                                                                            // setErrorBorder(docTitleRef);
-                                                                           input.classList.add("border-krono-400/65");
-                                                                           input.classList.remove("border-krono-700/60");
+                                                                           input.classList.add("border-krono-red-500/65");
+                                                                           input.classList.remove("border-krono-navy-700/60");
                                                                            toast.error("Un portfolio avec un titre similaire existe déjà. Veuillez choisir un titre différent.");
                                                                       } else {
                                                                            // resetBorder(docTitleRef);
-                                                                           input.classList.remove("border-krono-400/65");
-                                                                           input.classList.add("border-krono-700/60");
+                                                                           input.classList.remove("border-krono-red-500/65");
+                                                                           input.classList.add("border-krono-navy-700/60");
                                                                       }
                                                                  });
                                                             }} 
@@ -1042,8 +1042,8 @@ const page = () => {
                                                                  if (!infos.docTitle) {
                                                                       toast.error("Veuillez remplir le champs Titre !");
                                                                       // setErrorBorder(docTitleRef_edit);
-                                                                      e.currentTarget.classList.add("border-krono-400/65");
-                                                                      e.currentTarget.classList.remove("border-krono-700/60");
+                                                                      e.currentTarget.classList.add("border-krono-red-500/65");
+                                                                      e.currentTarget.classList.remove("border-krono-navy-700/60");
                                                                  }
                                                             }}
                                                             // onFocus={()=>{resetBorder(titleRef)}}
@@ -1062,7 +1062,7 @@ const page = () => {
                                                             id='docDescription' 
                                                             // ref={bioRef}
                                                             placeholder='Portfolio pour les candidatures ingé...'
-                                                            className=' w-full focus:border-krono-700/95 focus:outline-0 border-[1.8px] border-krono-700/60 p-1.5 rounded-xl text-[15px] font-medium placeholder:font-normal '
+                                                            className=' w-full focus:border-krono-navy-700/95 focus:outline-0 border-[1.8px] border-krono-navy-700/60 p-1.5 rounded-xl text-[15px] font-medium placeholder:font-normal '
                                                             // rows={5} 
                                                             value={infos.description || ""}
                                                             onChange={(e) => {
@@ -1076,9 +1076,9 @@ const page = () => {
                                                   </label>
                                              </div>
 
-                                             <div className=' w-full grid md:grid-cols-2 max-md:grid-cols-1 gap-4 justify-start items-start bg-krono-700/62 backdrop-blur-[1px] border-[1.3px] border-krono-700/90 rounded-2xl p-3' >
+                                             <div className=' w-full grid md:grid-cols-2 max-md:grid-cols-1 gap-4 justify-start items-start bg-krono-navy-700/62 backdrop-blur-[1px] border-[1.3px] border-krono-navy-700/90 rounded-2xl p-3' >
                                                   <div className=' flex flex-row md:col-span-2 justify-start items-center gap-1.5 ' >
-                                                       <User size={18} strokeWidth={2} className=' text-krono-50/75 ' />
+                                                       <User size={18} strokeWidth={2} className=' text-krono-violet-500/75 ' />
                                                        <div className=' text-[16px] font-medium '>Informations personnelles</div>
                                                   </div>
                                                   
@@ -1090,20 +1090,20 @@ const page = () => {
                                                             id='lastName' 
                                                             // ref={lastNameRef_edit}
                                                             placeholder='Tony Stark'
-                                                            className=' w-full focus:border-krono-700/95 focus:outline-0 border-[1.8px] border-krono-700/60 p-1.5 rounded-xl text-[15px] font-medium placeholder:font-normal '
+                                                            className=' w-full focus:border-krono-navy-700/95 focus:outline-0 border-[1.8px] border-krono-navy-700/60 p-1.5 rounded-xl text-[15px] font-medium placeholder:font-normal '
                                                             required
                                                             value={infos.lastName || ""}
                                                             onChange={(e) => {
                                                                  setInfos({...infos, ["lastName"]:e.target.value});
-                                                                 e.currentTarget.classList.remove("border-krono-400/65");
-                                                                 e.currentTarget.classList.add("border-krono-700/60");
+                                                                 e.currentTarget.classList.remove("border-krono-red-500/65");
+                                                                 e.currentTarget.classList.add("border-krono-navy-700/60");
                                                             }} 
                                                             onBlur={(e) => {
                                                                  if (!infos.lastName) {
                                                                       toast.error("Veuillez remplir le champs Nom !");
                                                                       // setErrorBorder(lastNameRef_edit);
-                                                                      e.currentTarget.classList.add("border-krono-400/65");
-                                                                      e.currentTarget.classList.remove("border-krono-700/60");
+                                                                      e.currentTarget.classList.add("border-krono-red-500/65");
+                                                                      e.currentTarget.classList.remove("border-krono-navy-700/60");
                                                                  }
                                                             }}
                                                             disabled={loading}
@@ -1121,19 +1121,19 @@ const page = () => {
                                                             id='firstName' 
                                                             // ref={firstNameRef_edit}
                                                             placeholder='Tony Stark'
-                                                            className=' w-full focus:border-krono-700/95 focus:outline-0 border-[1.8px] border-krono-700/60 p-1.5 rounded-xl text-[15px] font-medium placeholder:font-normal '
+                                                            className=' w-full focus:border-krono-navy-700/95 focus:outline-0 border-[1.8px] border-krono-navy-700/60 p-1.5 rounded-xl text-[15px] font-medium placeholder:font-normal '
                                                             required
                                                             value={infos.firstName || ""}
                                                             onChange={(e) => {
                                                                  setInfos({...infos, ["firstName"]:e.target.value});
-                                                                 e.currentTarget.classList.remove("border-krono-400/65");
-                                                                 e.currentTarget.classList.add("border-krono-700/60");
+                                                                 e.currentTarget.classList.remove("border-krono-red-500/65");
+                                                                 e.currentTarget.classList.add("border-krono-navy-700/60");
                                                             }} 
                                                             onBlur={(e) => {
                                                                  if (!infos.firstName) {
                                                                       toast.error("Veuillez remplir le champs Prénom !");
-                                                                      e.currentTarget.classList.add("border-krono-400/65");
-                                                                      e.currentTarget.classList.remove("border-krono-700/60");
+                                                                      e.currentTarget.classList.add("border-krono-red-500/65");
+                                                                      e.currentTarget.classList.remove("border-krono-navy-700/60");
                                                                  }
                                                             }}
                                                             disabled={loading}
@@ -1151,20 +1151,20 @@ const page = () => {
                                                             id='title' 
                                                             // ref={titleRef_edit}
                                                             placeholder='Ingénieur'
-                                                            className=' w-full focus:border-krono-700/95 focus:outline-0 border-[1.8px] border-krono-700/60 p-1.5 rounded-xl text-[15px] font-medium placeholder:font-normal '
+                                                            className=' w-full focus:border-krono-navy-700/95 focus:outline-0 border-[1.8px] border-krono-navy-700/60 p-1.5 rounded-xl text-[15px] font-medium placeholder:font-normal '
                                                             required
                                                             value={infos.title || ""}
                                                             onChange={(e) => {
                                                                  setInfos({...infos, ["title"]:e.target.value});
-                                                                 e.currentTarget.classList.remove("border-krono-400/65");
-                                                                 e.currentTarget.classList.add("border-krono-700/60");
+                                                                 e.currentTarget.classList.remove("border-krono-red-500/65");
+                                                                 e.currentTarget.classList.add("border-krono-navy-700/60");
                                                             }} 
                                                             onBlur={(e) => {
                                                                  if (!infos.title) {
                                                                       toast.error("Veuillez remplir le champs Titre/Poste !");
                                                                       // setErrorBorder(titleRef_edit);
-                                                                      e.currentTarget.classList.add("border-krono-400/65");
-                                                                      e.currentTarget.classList.remove("border-krono-700/60");
+                                                                      e.currentTarget.classList.add("border-krono-red-500/65");
+                                                                      e.currentTarget.classList.remove("border-krono-navy-700/60");
                                                                  }
                                                             }}
                                                             // onFocus={()=>{resetBorder(proTitleRef)}}
@@ -1182,7 +1182,7 @@ const page = () => {
                                                             type='text'
                                                             id='availability'
                                                             placeholder='Disponibile dès le mois de... pour un CDI...'
-                                                            className=' w-full text-[15px] font-medium focus:border-krono-700/95 focus:outline-0 border-[1.8px] border-krono-700/60 p-1.5 rounded-xl placeholder:font-normal placeholder:text-[15px] '
+                                                            className=' w-full text-[15px] font-medium focus:border-krono-navy-700/95 focus:outline-0 border-[1.8px] border-krono-navy-700/60 p-1.5 rounded-xl placeholder:font-normal placeholder:text-[15px] '
                                                             value={infos.availability || ""}
                                                             onChange={(e) => {
                                                                  setInfos({...infos, ["availability"]:e.target.value});
@@ -1201,21 +1201,21 @@ const page = () => {
                                                             id='bio' 
                                                             // ref={proBioRef}
                                                             placeholder='Ingénieur de genie et milliardaire...'
-                                                            className=' w-full focus:border-krono-700/95 focus:outline-0 border-[1.8px] border-krono-700/60 p-1.5 rounded-xl text-[15px] font-medium placeholder:font-normal '
+                                                            className=' w-full focus:border-krono-navy-700/95 focus:outline-0 border-[1.8px] border-krono-navy-700/60 p-1.5 rounded-xl text-[15px] font-medium placeholder:font-normal '
                                                             // rows={5} 
                                                             required
                                                             value={infos.bio || ""}
                                                             onChange={(e) => {
                                                                  setInfos({...infos, ["bio"]: e.target.value});
-                                                                 e.currentTarget.classList.remove("border-krono-400/65");
-                                                                 e.currentTarget.classList.add("border-krono-700/60");
+                                                                 e.currentTarget.classList.remove("border-krono-red-500/65");
+                                                                 e.currentTarget.classList.add("border-krono-navy-700/60");
                                                             }}
                                                             onBlur={(e) => {
                                                                  if (!infos.bio) {
                                                                       toast.error("Veuillez remplir le champs Bio !");
                                                                       // setErrorBorder(bioRef_edit);
-                                                                      e.currentTarget.classList.add("border-krono-400/65");
-                                                                      e.currentTarget.classList.remove("border-krono-700/60");
+                                                                      e.currentTarget.classList.add("border-krono-red-500/65");
+                                                                      e.currentTarget.classList.remove("border-krono-navy-700/60");
                                                                  }
                                                             }}
                                                             // onFocus={()=>{resetBorder(proBioRef)}}
@@ -1227,7 +1227,7 @@ const page = () => {
                                                   </label>
                                              </div>
 
-                                             <div className=' w-full grid md:grid-cols-2 max-md:grid-cols-1 gap-4 justify-start items-start bg-krono-700/62 backdrop-blur-[1px] border-[1.3px] border-krono-700/90 rounded-2xl p-3' >
+                                             <div className=' w-full grid md:grid-cols-2 max-md:grid-cols-1 gap-4 justify-start items-start bg-krono-navy-700/62 backdrop-blur-[1px] border-[1.3px] border-krono-navy-700/90 rounded-2xl p-3' >
                                                   <div className=' md:col-span-2 col-span-1 flex flex-row justify-start items-center text-[14px] gap-3 ' >
                                                        <Link size={16} strokeWidth={2} className=' text-amber-300 ' />
                                                        <div>Liens et réseaux</div>
@@ -1236,7 +1236,7 @@ const page = () => {
                                                   <label htmlFor="Email"
                                                        className=' col-span-1 flex flex-col'>
                                                        <div className=' flex flex-row text-[14px] font-normal'>Email<p className=' text-red-400 font-bold'>&nbsp; *</p></div>
-                                                       <div className=' flex flex-row justify-start items-center gap-3 px-2 border-[1.8px] border-krono-700/60 rounded-xl focus-within:border-krono-700 ' 
+                                                       <div className=' flex flex-row justify-start items-center gap-3 px-2 border-[1.8px] border-krono-navy-700/60 rounded-xl focus-within:border-krono-navy-700 ' 
                                                             onBlur={(e) => {
                                                                  const to = e.relatedTarget as HTMLElement | null;
                                                                  if (!e.currentTarget.contains(to)) {
@@ -1244,8 +1244,8 @@ const page = () => {
                                                                       if (!infos.email || !validateEmail(infos.email)) {
                                                                            toast.error("Veuillez remplir le champs Email avec une adresse valide ex:email@email.txt!");
                                                                            // setErrorBorder(emailRef_edit);
-                                                                           e.currentTarget.classList.add("border-krono-400/65");
-                                                                           e.currentTarget.classList.remove("border-krono-700/60");
+                                                                           e.currentTarget.classList.add("border-krono-red-500/65");
+                                                                           e.currentTarget.classList.remove("border-krono-navy-700/60");
                                                                       }
                                                                  }
                                                             }}
@@ -1262,8 +1262,8 @@ const page = () => {
                                                                  value={infos.email || ""}
                                                                  onChange={(e)=>{
                                                                       setInfos({...infos, ["email"]: e.target.value.trim()});
-                                                                      (e.currentTarget.parentElement as HTMLElement)?.classList.remove("border-krono-400/65");
-                                                                      (e.currentTarget.parentElement as HTMLElement)?.classList.add("border-krono-700/60");
+                                                                      (e.currentTarget.parentElement as HTMLElement)?.classList.remove("border-krono-red-500/65");
+                                                                      (e.currentTarget.parentElement as HTMLElement)?.classList.add("border-krono-navy-700/60");
                                                                  }}
                                                                  // onFocus={()=>{resetBorder(emailRef)}}
                                                                  disabled={loading}
@@ -1277,7 +1277,7 @@ const page = () => {
                                                   <label htmlFor="tel"
                                                        className=' col-span-1 flex flex-col'>
                                                        <div className=' flex flex-row text-[13px] uppercase font-normal'>Téléphone</div>
-                                                       <div className=' flex flex-row justify-start items-center gap-3 px-2 border-[1.8px] border-krono-700/60 rounded-xl focus-within:border-krono-700 ' 
+                                                       <div className=' flex flex-row justify-start items-center gap-3 px-2 border-[1.8px] border-krono-navy-700/60 rounded-xl focus-within:border-krono-navy-700 ' 
                                                             // ref={telRef}
                                                             onBlur={(e) => {
                                                                  const to = e.relatedTarget as HTMLElement | null;
@@ -1286,8 +1286,8 @@ const page = () => {
                                                                       if (!infos.tel || !validatePhoneNumber(infos.tel)) {
                                                                            toast.error("Veuillez remplir le champs Tel avec un numéro valide ex:+000 0000000000!");
                                                                            // setErrorBorder(telRef_edit);
-                                                                           e.currentTarget.classList.add("border-krono-400/65");
-                                                                           e.currentTarget.classList.remove("border-krono-700/60");
+                                                                           e.currentTarget.classList.add("border-krono-red-500/65");
+                                                                           e.currentTarget.classList.remove("border-krono-navy-700/60");
                                                                       }
                                                                  }
                                                             }}
@@ -1302,8 +1302,8 @@ const page = () => {
                                                                  value={infos.tel || ""}
                                                                  onChange={(e)=>{
                                                                       setInfos({...infos, tel:e.target.value});
-                                                                      (e.currentTarget.parentElement as HTMLElement)?.classList.remove("border-krono-400/65");
-                                                                      (e.currentTarget.parentElement as HTMLElement)?.classList.add("border-krono-700/60");
+                                                                      (e.currentTarget.parentElement as HTMLElement)?.classList.remove("border-krono-red-500/65");
+                                                                      (e.currentTarget.parentElement as HTMLElement)?.classList.add("border-krono-navy-700/60");
                                                                  }}
                                                                  disabled={loading}
                                                                  style={
@@ -1317,7 +1317,7 @@ const page = () => {
                                                        className=' col-span-1 flex flex-col '
                                                   >
                                                        <div className=' pl-1 mb-0.5 text-[14px] '>Site web</div>
-                                                       <div className=' flex flex-row justify-start items-center gap-3 px-2 rounded-xl border-[1.8px] border-krono-700/80 focus-within:border-krono-700 ' >
+                                                       <div className=' flex flex-row justify-start items-center gap-3 px-2 rounded-xl border-[1.8px] border-krono-navy-700/80 focus-within:border-krono-navy-700 ' >
                                                             <Globe size={15} strokeWidth={2} />
                                                             <input 
                                                                  type="text" 
@@ -1338,7 +1338,7 @@ const page = () => {
                                                   <label htmlFor="linkedIn"
                                                        className=' col-span-1 flex flex-col'>
                                                        <div className=' flex flex-row text-[14px] '>LinkedIn</div>
-                                                       <div className=' flex flex-row justify-start items-center gap-3 px-2 rounded-xl border-[1.8px] border-krono-700/80 focus-within:border-krono-700 ' >
+                                                       <div className=' flex flex-row justify-start items-center gap-3 px-2 rounded-xl border-[1.8px] border-krono-navy-700/80 focus-within:border-krono-navy-700 ' >
                                                             <Globe size={15} strokeWidth={2} />
                                                             <input 
                                                                  type="text" 
@@ -1362,7 +1362,7 @@ const page = () => {
                                                   <label htmlFor="gitHub"
                                                        className=' col-span-1 flex flex-col'>
                                                        <div className=' flex flex-row text-[14px] '>GitHub</div>
-                                                       <div className=' flex flex-row justify-start items-center gap-3 px-2 rounded-xl border-[1.8px] border-krono-700/80 focus-within:border-krono-700 ' >
+                                                       <div className=' flex flex-row justify-start items-center gap-3 px-2 rounded-xl border-[1.8px] border-krono-navy-700/80 focus-within:border-krono-navy-700 ' >
                                                             <Globe size={15} strokeWidth={2} />
                                                             <input 
                                                                  type="text" 
@@ -1386,7 +1386,7 @@ const page = () => {
                                                   <label htmlFor="twitterX"
                                                        className=' col-span-1 flex flex-col'>
                                                        <div className=' flex flex-row text-[14px] '>X</div>
-                                                       <div className=' flex flex-row justify-start items-center gap-3 px-2 rounded-xl border-[1.8px] border-krono-700/80 focus-within:border-krono-700 ' >
+                                                       <div className=' flex flex-row justify-start items-center gap-3 px-2 rounded-xl border-[1.8px] border-krono-navy-700/80 focus-within:border-krono-navy-700 ' >
                                                             <Globe size={15} strokeWidth={2} />
                                                             <input 
                                                                  type="text" 
@@ -1410,13 +1410,13 @@ const page = () => {
                                         </div>
                                    )}
                                    {pfSection === "skills" && (
-                                        <div className=' w-full h-full flex flex-col gap-4 justify-start items-start bg-krono-700/62 backdrop-blur-[1px] border-[1.3px] border-krono-700/90 rounded-2xl p-2  ' >
+                                        <div className=' w-full h-full flex flex-col gap-4 justify-start items-start bg-krono-navy-700/62 backdrop-blur-[1px] border-[1.3px] border-krono-navy-700/90 rounded-2xl p-2  ' >
                                              <div>Compétences et niveaux</div>
                                              
                                              <div className=' shrink-0 relative w-full flex flex-row max-md:justify-start justify-between items-center gap-3 text-[14px] font-medium ' >
                                                   <button 
                                                        type='button'
-                                                       className=' shrink-0 flex justify-center items-center text-center font-medium text-krono-200/70 hover:text-krono-200/80 bg-krono-200/20 hover:bg-krono-200/25 rounded-lg border border-transparent hover:border-krono-200/85 p-2 cursor-pointer button ' 
+                                                       className=' shrink-0 flex justify-center items-center text-center font-medium text-krono-emerald-500/70 hover:text-krono-emerald-500/80 bg-krono-emerald-500/20 hover:bg-krono-emerald-500/25 rounded-lg border border-transparent hover:border-krono-emerald-500/85 p-2 cursor-pointer button ' 
                                                        onClick={()=>{
                                                             const newId = crypto.randomUUID(); // Générer un ID unique pour la compétence temporaire
                                                             setNewSkills(prev=> Array.isArray(prev) ? [{id: newId, name: `compétence ${prev.length + 1}`, level: 0.5}, ...prev] : [{id: newId, name: "compétence", level: 0.5}]);
@@ -1443,7 +1443,7 @@ const page = () => {
 
                                                        return (
                                                             <div key={`${s.id}_${idx}`}
-                                                                 className=' shrink-0 w-full flex flex-row max-md:flex-col justify-start items-start gap-3 pb-1.5 rounded-lg border-b-[1.6px] border-b-krono-700  ' 
+                                                                 className=' shrink-0 w-full flex flex-row max-md:flex-col justify-start items-start gap-3 pb-1.5 rounded-lg border-b-[1.6px] border-b-krono-navy-700  ' 
                                                             >
                                                                  <label htmlFor={`skill_${idx}`} 
                                                                       className=' w-1/2 w[70%] max-md:w-full font-medium '
@@ -1452,7 +1452,7 @@ const page = () => {
                                                                            type='text' 
                                                                            id={`skill_${idx}`}
                                                                            placeholder='compétence...'
-                                                                           className=' w-full text-[15px] focus:border-krono-700/95 focus:outline-0 bg-krono-700/50 border-[1.8px] border-krono-700/60 p-1.5 rounded-xl placeholder:font-normal placeholder:text-[15px] '
+                                                                           className=' w-full text-[15px] focus:border-krono-navy-700/95 focus:outline-0 bg-krono-navy-700/50 border-[1.8px] border-krono-navy-700/60 p-1.5 rounded-xl placeholder:font-normal placeholder:text-[15px] '
                                                                            value={skillName}
                                                                            onChange={(e) => {
                                                                                 const newSkillsInst = [...newSkills];
@@ -1503,7 +1503,7 @@ const page = () => {
 
                                                                       <button 
                                                                            type='button'
-                                                                           className='bg-red-500/15 hover:bg-red-500/20 border-[1.3px] border-transparent hover:border-red-500/75 hover:text-krono-10/90 text-red-400/60 font-semibold p-2 rounded-lg cursor-pointer button ' 
+                                                                           className='bg-red-500/15 hover:bg-red-500/20 border-[1.3px] border-transparent hover:border-red-500/75 hover:text-krono-gray-200/90 text-red-400/60 font-semibold p-2 rounded-lg cursor-pointer button ' 
                                                                            onClick={(e)=>{
                                                                                 setNewSkills(prev => prev.filter((_, i) => i !== idx))
                                                                            }}
@@ -1522,9 +1522,9 @@ const page = () => {
                                         </div>
                                    )}
                                    {pfSection === "projects" && (
-                                        <div className=' w-full h-full flex flex-col justify-start items-start gap-3 bg-krono-700/62 backdrop-blur-[1px] border-[1.3px] border-krono-700/90 rounded-2xl p-2 ' >
+                                        <div className=' w-full h-full flex flex-col justify-start items-start gap-3 bg-krono-navy-700/62 backdrop-blur-[1px] border-[1.3px] border-krono-navy-700/90 rounded-2xl p-2 ' >
                                              <div className=' relative w-full flex flex-row  justify-between items-center gap-3  ' >
-                                                  <button type='button' className=' shrink-0 text-center text-[14px] font-medium text-krono-200/70 hover:text-krono-200/80 bg-krono-200/20 hover:bg-krono-200/25 rounded-lg border border-transparent hover:border-krono-200/85 pb-1 px-2 cursor-pointer button ' 
+                                                  <button type='button' className=' shrink-0 text-center text-[14px] font-medium text-krono-emerald-500/70 hover:text-krono-emerald-500/80 bg-krono-emerald-500/20 hover:bg-krono-emerald-500/25 rounded-lg border border-transparent hover:border-krono-emerald-500/85 pb-1 px-2 cursor-pointer button ' 
                                                        onClick={()=>{
                                                             const newProjectId = crypto.randomUUID(); // Générer un ID unique pour le projet temporaire
                                                             setNewProjects(prev=> Array.isArray(prev) 
@@ -1552,7 +1552,7 @@ const page = () => {
                                              <div className=' w-full h-[85%] px-2 mt-1 flex flex-col justify-start items-center gap-4 overflow-auto snap-y snap-mandatory ' >
                                                   {addedPrevProjects.length > 0 && addedPrevProjects.map((proj, i)=>( 
                                                        <div key={`${proj.id}_${i}`}
-                                                            className=' shrink-0 w-full flex flex-row justify-between items-center bg-krono-700/50 p-1.5 rounded-lg border-[1.3px] border-krono-700/90 ' 
+                                                            className=' shrink-0 w-full flex flex-row justify-between items-center bg-krono-navy-700/50 p-1.5 rounded-lg border-[1.3px] border-krono-navy-700/90 ' 
                                                        >
                                                             <div className=' flex flex-row justify-center items-center gap-4 ' >
                                                                  {/* <GripVertical size={16} strokeWidth={2} className=' cursor-grab ' /> */}
@@ -1612,9 +1612,9 @@ const page = () => {
                                                        };
                                                        return (
                                                             <div key={`${keyId}_${idx}`}
-                                                                 className=' shrink-0 w-full flex flex-col justify-start items-start gap-3 bg-krono-700/50 border-[1.3px] border-krono-700/90 p-1.5 rounded-lg overflow-auto ' 
+                                                                 className=' shrink-0 w-full flex flex-col justify-start items-start gap-3 bg-krono-navy-700/50 border-[1.3px] border-krono-navy-700/90 p-1.5 rounded-lg overflow-auto ' 
                                                             >
-                                                                 <div className=' shrink-0 w-full flex flex-row justify-between items-center pb-1 border-b-[1.3px] border-b-krono-700/90 ' >
+                                                                 <div className=' shrink-0 w-full flex flex-row justify-between items-center pb-1 border-b-[1.3px] border-b-krono-navy-700/90 ' >
                                                                       <div className=' flex flex-row justify-center items-center gap-4 ' >
                                                                            {/* <GripVertical size={16} strokeWidth={2} className=' cursor-grab ' /> */}
 
@@ -1660,7 +1660,7 @@ const page = () => {
                                                                                           type='text' 
                                                                                           id='projectName' 
                                                                                           placeholder='Projet 402...'
-                                                                                          className=' w-full text-[15px] focus:border-krono-700/95 focus:outline-0 border-[1.8px] border-krono-700/80 p-1.5 rounded-xl placeholder:font-normal placeholder:text-[15px] '
+                                                                                          className=' w-full text-[15px] focus:border-krono-navy-700/95 focus:outline-0 border-[1.8px] border-krono-navy-700/80 p-1.5 rounded-xl placeholder:font-normal placeholder:text-[15px] '
                                                                                           value={title}
                                                                                           onChange={(e) => {
                                                                                                const instNewPrj = [...newProjects];
@@ -1681,7 +1681,7 @@ const page = () => {
                                                                                 <textarea 
                                                                                      id='projectDescription' 
                                                                                      placeholder='Décrivez le projet...'
-                                                                                     className=' w-full text-[15px] focus:border-krono-700/95 focus:outline-0 border-[1.8px] border-krono-700/80 p-1.5 rounded-xl placeholder:font-normal placeholder:text-[15px] '
+                                                                                     className=' w-full text-[15px] focus:border-krono-navy-700/95 focus:outline-0 border-[1.8px] border-krono-navy-700/80 p-1.5 rounded-xl placeholder:font-normal placeholder:text-[15px] '
                                                                                      // rows={5} 
                                                                                      value={description}
                                                                                      onChange={(e) => {
@@ -1704,7 +1704,7 @@ const page = () => {
                                                                            </label>                    
 
                                                                            <DragAndDrop
-                                                                                className=' md:col-span-2 md:col-start-1 text-[13px] font-medium w[15vw] h-[10rem] flex flex-col items-center justify-center gap-4 border-[1.5px] border-dashed border-krono-600/10 rounded-xl p-2 cursor-pointer hover:border-krono-600/30 transition-all duration-300 ease '
+                                                                                className=' md:col-span-2 md:col-start-1 text-[13px] font-medium w[15vw] h-[10rem] flex flex-col items-center justify-center gap-4 border-[1.5px] border-dashed border-krono-gray-500/10 rounded-xl p-2 cursor-pointer hover:border-krono-gray-500/30 transition-all duration-300 ease '
                                                                                 id='setCoverImage'
                                                                                 multiple={true}
                                                                                 accept="image/*"
@@ -1744,7 +1744,7 @@ const page = () => {
                                                                                                     </div>
                                                                                                )
                                                                                                :(
-                                                                                                    <div className=' w-full flex flex-row justify-center items-center text-krono-0/60 textamber-400/75 ' >
+                                                                                                    <div className=' w-full flex flex-row justify-center items-center text-krono-white/60 textamber-400/75 ' >
                                                                                                          <ImageIcon size={25} strokeWidth={1.5} />
                                                                                                     </div>
                                                                                                )
@@ -1761,7 +1761,7 @@ const page = () => {
                                                                            />
 
                                                                            <DragAndDrop
-                                                                                className=' md:col-span-2 md:col-start-1 text-[13px] font-medium w[15vw] h-[10rem] flex flex-col items-center justify-center gap-4 border-[1.5px] border-dashed border-krono-600/10 rounded-xl p-2 cursor-pointer hover:border-krono-600/30 transition-all duration-300 ease '
+                                                                                className=' md:col-span-2 md:col-start-1 text-[13px] font-medium w[15vw] h-[10rem] flex flex-col items-center justify-center gap-4 border-[1.5px] border-dashed border-krono-gray-500/10 rounded-xl p-2 cursor-pointer hover:border-krono-gray-500/30 transition-all duration-300 ease '
                                                                                 id='setGallery'
                                                                                 multiple={true}
                                                                                 accept="image/*"
@@ -1803,7 +1803,7 @@ const page = () => {
                                                                                                     </div>                          
                                                                                                )
                                                                                                :(
-                                                                                                    <div className=' w-full flex flex-row justify-center items-center text-krono-0/60 textamber-400/75 ' >
+                                                                                                    <div className=' w-full flex flex-row justify-center items-center text-krono-white/60 textamber-400/75 ' >
                                                                                                          <GalleryHorizontal size={24} strokeWidth={1.5} />
                                                                                                     </div>
                                                                                                )
@@ -1824,7 +1824,7 @@ const page = () => {
                                                                                 <input 
                                                                                      type="text" 
                                                                                      id="projectLink"
-                                                                                     className=' w-full focus:border-krono-700/95 focus:outline-0 border-[1.8px] border-krono-700/80 p-1.5 rounded-xl placeholder:font-normal placeholder:text-[15px] '
+                                                                                     className=' w-full focus:border-krono-navy-700/95 focus:outline-0 border-[1.8px] border-krono-navy-700/80 p-1.5 rounded-xl placeholder:font-normal placeholder:text-[15px] '
                                                                                      value={link}
                                                                                      onChange={(e) => {
                                                                                           const instNewPrj = [...newProjects];
@@ -1850,7 +1850,7 @@ const page = () => {
                                                                                 
                                                                                 <RangeMonthsDropDown
                                                                                      triggerContent={
-                                                                                          <div className=' flex justify-between items-center gap-4 font-medium w-full text-[15px] focus:border-krono-600/30 border-[1.5px] border-krono-600/10 p-1.5 rounded-xl button cursor-pointer '
+                                                                                          <div className=' flex justify-between items-center gap-4 font-medium w-full text-[15px] focus:border-krono-gray-500/30 border-[1.5px] border-krono-gray-500/10 p-1.5 rounded-xl button cursor-pointer '
                                                                                                // onClick={(e)=>{
                                                                                                //      e.preventDefault();
                                                                                                //      const content1 = e.currentTarget.lastChild as HTMLDivElement;
@@ -1898,11 +1898,11 @@ const page = () => {
                                                                            >
                                                                                 <div className=' pl-1 mb-0.5 text-[13px] '>Compétences Utilisées/obtenues</div>
 
-                                                                                <div className={` w-full border-[1.8px] ${projectSkills.length > 0? "border-krono-700/80" : "border-krono-700/55"} p-3 rounded-2xl `}>
+                                                                                <div className={` w-full border-[1.8px] ${projectSkills.length > 0? "border-krono-navy-700/80" : "border-krono-navy-700/55"} p-3 rounded-2xl `}>
                                                                                      <div className={` w-full flex flex-row flex-wrap justify-start items-start gap-2.5 `}>
                                                                                           {projectSkills.length > 0 && projectSkills.map((s:string, index:number) => (
                                                                                                <div key={`${s}_${index}`} 
-                                                                                                    className=" flex flex-row justify-center items-center gap-1.5 text-[12px] bg-krono-700/50 border-[1.3px] border-krono-700 rounded-full px-2 py-1 ">
+                                                                                                    className=" flex flex-row justify-center items-center gap-1.5 text-[12px] bg-krono-navy-700/50 border-[1.3px] border-krono-navy-700 rounded-full px-2 py-1 ">
                                                                                                     <div>{s}</div>
                                                                                                     <button type="button"
                                                                                                          className=' text-red-400/65 bg-none hover:text-red-400/95 hover:shadow hover:shadow-red-500/75 cursor-pointer button '
@@ -1927,7 +1927,7 @@ const page = () => {
                                                                                           <input type="text" 
                                                                                                id="projectSkills"
                                                                                                placeholder='Canva...'
-                                                                                               className=' w-62 max-md:w-42 text-[15px] focus:border-krono-700/95 focus:outline-0 border-[1.8px] border-krono-700/80 p-1.5 rounded-xl placeholder:font-normal placeholder:text-[15px] '
+                                                                                               className=' w-62 max-md:w-42 text-[15px] focus:border-krono-navy-700/95 focus:outline-0 border-[1.8px] border-krono-navy-700/80 p-1.5 rounded-xl placeholder:font-normal placeholder:text-[15px] '
                                                                                                value={currentSkill}
                                                                                                onChange={(e) => setCurrentSkill(e.target.value)} 
                                                                                                onKeyPress={(e) => {
@@ -1973,11 +1973,11 @@ const page = () => {
                                                                            >
                                                                                 <div className=' w-full pl-1 mb-0.5 text-center text-[13px] '>Personnes ayant participé au projet</div>
                                                                                 
-                                                                                <div className={` w-full border-[1.8px] ${participants.length > 0 ? "border-krono-700/80" : "border-krono-700/50"} p-3 rounded-2xl `}>
+                                                                                <div className={` w-full border-[1.8px] ${participants.length > 0 ? "border-krono-navy-700/80" : "border-krono-navy-700/50"} p-3 rounded-2xl `}>
                                                                                      <div className={` w-full flex flex-row flex-wrap justify-start items-start gap-2.5 `}>
                                                                                           {participants.length > 0 && participants.map((ptp:string, index:number) => (
                                                                                                <div key={`${ptp}_${index}`} 
-                                                                                                    className=" flex flex-row justify-center items-center gap-1.5 text-[12px] bg-krono-700/50 border-[1.3px] border-krono-700 rounded-full px-2 py-1 ">
+                                                                                                    className=" flex flex-row justify-center items-center gap-1.5 text-[12px] bg-krono-navy-700/50 border-[1.3px] border-krono-navy-700 rounded-full px-2 py-1 ">
                                                                                                     <div>{ptp.trim()}</div>
                                                                                                     <button type="button"
                                                                                                          className=' text-red-400/65 bg-none hover:text-red-400/95 hover:shadow hover:shadow-red-500/75 cursor-pointer button '
@@ -2002,7 +2002,7 @@ const page = () => {
                                                                                           <input type="text" 
                                                                                                id="projectParticipants"
                                                                                                placeholder='Klaus Mikaelson...'
-                                                                                               className=' w-62 max-md:w-42 text-[15px] focus:border-krono-700/95 focus:outline-0 border-[1.8px] border-krono-700/80 p-1.5 rounded-xl placeholder:font-normal placeholder:text-[15px] '
+                                                                                               className=' w-62 max-md:w-42 text-[15px] focus:border-krono-navy-700/95 focus:outline-0 border-[1.8px] border-krono-navy-700/80 p-1.5 rounded-xl placeholder:font-normal placeholder:text-[15px] '
                                                                                                value={currentParticipant}
                                                                                                onChange={(e) => setCurrentParticipant(e.target.value)}  
                                                                                                onKeyPress={(e) => {
@@ -2046,7 +2046,7 @@ const page = () => {
                                                                            </label>                    
 
                                                                            <DragAndDrop
-                                                                                className=' md:col-span-2 md:col-start-1 text-[13px] font-medium w[15vw] h-[10rem] flex flex-col items-center justify-center gap-4 border-[1.5px] border-dashed border-krono-600/10 rounded-xl p-2 cursor-pointer hover:border-krono-600/30 transition-all duration-300 ease '
+                                                                                className=' md:col-span-2 md:col-start-1 text-[13px] font-medium w[15vw] h-[10rem] flex flex-col items-center justify-center gap-4 border-[1.5px] border-dashed border-krono-gray-500/10 rounded-xl p-2 cursor-pointer hover:border-krono-gray-500/30 transition-all duration-300 ease '
                                                                                 id='setDocsSup'
                                                                                 multiple={true}
                                                                                 // pdf, doc, docx, xls, xlsx, ppt, pptx
@@ -2060,7 +2060,7 @@ const page = () => {
                                                                                                ?(                          
                                                                                                     <div className=" w-full flex flex-row flex-wrap justify-start items-center gap-2 ">
                                                                                                          {docsSup.map((file: File, index: number) => (
-                                                                                                              <div key={`${file.name}_${index}`} className=" flex flex-row justify-center items-center gap-1.5 text-start text-[12px] bg-krono-700/50 border-[1.3px] border-krono-700 rounded-full px-2 py-1 ">
+                                                                                                              <div key={`${file.name}_${index}`} className=" flex flex-row justify-center items-center gap-1.5 text-start text-[12px] bg-krono-navy-700/50 border-[1.3px] border-krono-navy-700 rounded-full px-2 py-1 ">
                                                                                                                    <div>{file.name.length > 18 ? `${file.name.slice(0, 12)}...` : file.name}</div>
                                                                                                                    
                                                                                                                    <button type='button' 
@@ -2106,10 +2106,10 @@ const page = () => {
                                         </div>
                                    )}
                                    {pfSection === "style" && (
-                                        <div className=' w-full hfull flex flex-col gap-8 justify-start items-start max-md:justify-center bg-krono-700/62 backdrop-blur-[1px] border-[1.3px] border-krono-700/90 rounded-2xl p-2 '>
-                                             <div className=' w-[55%] max-md:w-full h-[8rem] flex flex-col gap-8 p-2 bg-krono-700/50 border-[1.3px] border-krono-700/90 rounded-2xl ' >
-                                                  <div className=' flex flex-row text-center justify-start items-center gap-2 text-krono-0 text-[16px] '>
-                                                       <Layout size={18} strokeWidth={1.3} className=' text-krono-50' />
+                                        <div className=' w-full hfull flex flex-col gap-8 justify-start items-start max-md:justify-center bg-krono-navy-700/62 backdrop-blur-[1px] border-[1.3px] border-krono-navy-700/90 rounded-2xl p-2 '>
+                                             <div className=' w-[55%] max-md:w-full h-[8rem] flex flex-col gap-8 p-2 bg-krono-navy-700/50 border-[1.3px] border-krono-navy-700/90 rounded-2xl ' >
+                                                  <div className=' flex flex-row text-center justify-start items-center gap-2 text-krono-white text-[16px] '>
+                                                       <Layout size={18} strokeWidth={1.3} className=' text-krono-violet-500' />
                                                        <div>Modèle</div>
                                                   </div>
 
@@ -2122,16 +2122,16 @@ const page = () => {
                                                             setTemplateId(template.find(t=> t.name === selected)?.id);
                                                        }}
                                                        dropdownClassName={"w-[18rem] max-md:w-full flex flex-row justify-center items-center "}
-                                                       triggerClassName={" w-full flex flex-row justify-between items-center gap-2 text-[14px] bg-krono-700/80 border[1.5px] borderkrono-700 focusborder-krono-700/95 p-1.5 rounded-lg cursor-pointer transition duration-300 ease"}
-                                                       ulClassName={"slide-bottom top-full w-full flex flex-col gap-1 bg-krono-700 rounded-lg shadow-black/35 shadow-[0_5px_12px_-1px] shadowlg p-1 "}
-                                                       liClassName={" justify-between bg-krono-750/30 p-1.5 text-[12px] border-[1.8px] border-transparent hover:border-krono-10/30 rounded-lg transition duration-300 esae "}
-                                                       liSelectedClassName={" justify-between bg-krono-750/50 p-1.5 text-[13px] rounded-lg transition duration-300 esae "}
+                                                       triggerClassName={" w-full flex flex-row justify-between items-center gap-2 text-[14px] bg-krono-navy-700/80 border[1.5px] borderkrono-700 focusborder-krono-navy-700/95 p-1.5 rounded-lg cursor-pointer transition duration-300 ease"}
+                                                       ulClassName={"slide-bottom top-full w-full flex flex-col gap-1 bg-krono-navy-700 rounded-lg shadow-black/35 shadow-[0_5px_12px_-1px] shadowlg p-1 "}
+                                                       liClassName={" justify-between bg-krono-navy-800/30 p-1.5 text-[12px] border-[1.8px] border-transparent hover:border-krono-gray-200/30 rounded-lg transition duration-300 esae "}
+                                                       liSelectedClassName={" justify-between bg-krono-navy-800/50 p-1.5 text-[13px] rounded-lg transition duration-300 esae "}
                                                   />
                                              </div>
 
-                                             <div className=' w[55%] maxmd:w-full h-[8rem] flex flex-col gap-8 p-2 bg-krono-700/50 border-[1.3px] border-krono-700/90 rounded-2xl ' >
-                                                  <div className=' flex flex-row text-center justify-start items-center gap-2 text-krono-0 text-[16px] '>
-                                                       <FileText size={18} strokeWidth={1.3} className=' text-krono-250/80' />
+                                             <div className=' w[55%] maxmd:w-full h-[8rem] flex flex-col gap-8 p-2 bg-krono-navy-700/50 border-[1.3px] border-krono-navy-700/90 rounded-2xl ' >
+                                                  <div className=' flex flex-row text-center justify-start items-center gap-2 text-krono-white text-[16px] '>
+                                                       <FileText size={18} strokeWidth={1.3} className=' text-krono-blue-500/80' />
                                                        <div>Structure du Portfolio</div>
                                                   </div>
 
@@ -2144,16 +2144,16 @@ const page = () => {
                                                             setStructureId(structure.find(t=> t.label === selected)?.id);
                                                        }}
                                                        dropdownClassName={"w-[18rem] max-md:w-full flex flex-row justify-center items-center "}
-                                                       triggerClassName={" w-full flex flex-row justify-between items-center gap-2 text-[14px] bg-krono-700/80 border[1.5px] borderkrono-700 focusborder-krono-700/95 p-1.5 rounded-lg cursor-pointer transition duration-300 ease"}
-                                                       ulClassName={"slide-bottom top-full w-full flex flex-col gap-1 bg-krono-700 rounded-lg shadow-black/35 shadow-[0_5px_12px_-1px] shadowlg p-1 "}
-                                                       liClassName={" justify-between bg-krono-750/30 p-1.5 text-[12px] border-[1.8px] border-transparent hover:border-krono-10/30 rounded-lg transition duration-300 esae "}
-                                                       liSelectedClassName={" justify-between bg-krono-750/50 p-1.5 text-[13px] rounded-lg transition duration-300 esae "}
+                                                       triggerClassName={" w-full flex flex-row justify-between items-center gap-2 text-[14px] bg-krono-navy-700/80 border[1.5px] borderkrono-700 focusborder-krono-navy-700/95 p-1.5 rounded-lg cursor-pointer transition duration-300 ease"}
+                                                       ulClassName={"slide-bottom top-full w-full flex flex-col gap-1 bg-krono-navy-700 rounded-lg shadow-black/35 shadow-[0_5px_12px_-1px] shadowlg p-1 "}
+                                                       liClassName={" justify-between bg-krono-navy-800/30 p-1.5 text-[12px] border-[1.8px] border-transparent hover:border-krono-gray-200/30 rounded-lg transition duration-300 esae "}
+                                                       liSelectedClassName={" justify-between bg-krono-navy-800/50 p-1.5 text-[13px] rounded-lg transition duration-300 esae "}
                                                   />
                                              </div>
                                              
-                                             <div className=' w-full flex flex-col gap-4 max-md:gap-3 p-2 bg-krono-700/50 border-[1.3px] border-krono-700/90 rounded-2xl ' >
-                                                  <div className=' flex flex-row text-center justify-start items-center gap-2 text-krono-0 text-[16px] '>
-                                                       <Palette size={18} strokeWidth={1.3} className=' text-krono-50' />
+                                             <div className=' w-full flex flex-col gap-4 max-md:gap-3 p-2 bg-krono-navy-700/50 border-[1.3px] border-krono-navy-700/90 rounded-2xl ' >
+                                                  <div className=' flex flex-row text-center justify-start items-center gap-2 text-krono-white text-[16px] '>
+                                                       <Palette size={18} strokeWidth={1.3} className=' text-krono-violet-500' />
                                                        <div>Thème de couleur</div>
                                                   </div>
 
@@ -2164,7 +2164,7 @@ const page = () => {
                                                             const Id = crypto.randomUUID();
                                                             return (
                                                                  <div key={`${ct.id}-${Id}-${idx}`} 
-                                                                      className={` shrink-0 relative w-64 flex flex-col gap-4 p-2 rounded-xl border-[1.3px] cursor-pointer overflow-hidden active:translate-y-1 transition-all duration-300 ease ${colorThemeId === ct.id ? "border-transparent bg-krono-750/30 scale-[101.5%] " : "bg-krono-700/65 border-krono-700/90 hover:border-krono-10/30 hover:scale-[101.5%] "}`}
+                                                                      className={` shrink-0 relative w-64 flex flex-col gap-4 p-2 rounded-xl border-[1.3px] cursor-pointer overflow-hidden active:translate-y-1 transition-all duration-300 ease ${colorThemeId === ct.id ? "border-transparent bg-krono-navy-800/30 scale-[101.5%] " : "bg-krono-navy-700/65 border-krono-navy-700/90 hover:border-krono-gray-200/30 hover:scale-[101.5%] "}`}
                                                                       onClick={(e)=>{
                                                                            setColorThemeId(colorThemeId === ct.id ? "" : ct.id);
                                                                       }}
@@ -2173,16 +2173,16 @@ const page = () => {
                                                                       }
                                                                  >
                                                                       <div className=' w-full flex flex-row gap-2 justify-start items-center ' >
-                                                                           <div className={` w-8 h-7 roundedfull bg-krono-200 rounded-[30%_70%_54%_46%/30%_30%_70%_70%] {}`} />
+                                                                           <div className={` w-8 h-7 roundedfull bg-krono-emerald-500 rounded-[30%_70%_54%_46%/30%_30%_70%_70%] {}`} />
                                                                            <div className=' w-full flex justify-between items-center text-center ' >
                                                                                 {ct.name}
-                                                                                {colorThemeId === ct.id && (<Check size={18} strokeWidth={2} className=' text-krono-250 ' />)}
+                                                                                {colorThemeId === ct.id && (<Check size={18} strokeWidth={2} className=' text-krono-blue-500 ' />)}
                                                                            </div>
                                                                       </div>
 
                                                                       <div className=' grid grid-cols-3 gap-1.5  ' >
-                                                                           <div className={` w-full h-3 rounded-lg bg-krono-200 {}`} />
-                                                                           <div className={` w-full h-3 rounded-lg bg-krono-210 {}`} />
+                                                                           <div className={` w-full h-3 rounded-lg bg-krono-emerald-500 {}`} />
+                                                                           <div className={` w-full h-3 rounded-lg bg-krono-emerald-600 {}`} />
                                                                            <div className={` w-full h-3 rounded-lg bg-green-300 {}`} />
                                                                       </div>
                                                                  </div>
@@ -2192,11 +2192,11 @@ const page = () => {
                                         </div>
                                    )}
                                    {pfSection === "education" && (
-                                        <div className=' w-full h-full flex flex-col gap-4 justify-start items-start bg-krono-700/62 backdrop-blur-[1px] border-[1.3px] border-krono-700/90 rounded-2xl p-2 ' >
+                                        <div className=' w-full h-full flex flex-col gap-4 justify-start items-start bg-krono-navy-700/62 backdrop-blur-[1px] border-[1.3px] border-krono-navy-700/90 rounded-2xl p-2 ' >
                                              <div className=' shrink-0 relative w-full flex flex-row max-[385px]:flex-col max-[385px]:justify-start justify-between items-center gap-3 text-[16px] font-medium ' >
                                                   <button 
                                                        type='button'
-                                                       className=' shrink-0 flex justify-center items-center w35 text-center text-[14px] font-medium text-krono-200/70 hover:text-krono-200/80 bg-krono-200/20 hover:bg-krono-200/25 rounded-lg border border-dashed border-transparent hover:border-krono-200/85 p-1.5 cursor-pointer button ' 
+                                                       className=' shrink-0 flex justify-center items-center w35 text-center text-[14px] font-medium text-krono-emerald-500/70 hover:text-krono-emerald-500/80 bg-krono-emerald-500/20 hover:bg-krono-emerald-500/25 rounded-lg border border-dashed border-transparent hover:border-krono-emerald-500/85 p-1.5 cursor-pointer button ' 
                                                        onClick={()=>{
                                                             const newEducId = crypto.randomUUID(); // Générer un ID unique pour le projet temporaire
                                                             setNewEducation(prev=> Array.isArray(prev) ? [{keyId: newEducId, school:"Entité", is_certification: false}, ...prev] : [{keyId: newEducId, school:"Entité", is_certification: false}]);
@@ -2227,9 +2227,9 @@ const page = () => {
                                                        
                                                        return (
                                                             <div key={`${ed.keyId}_${idx}`}
-                                                                 className=' shrink-0 w-full flex flex-col justify-start items-start gap-3 bg-krono-700/62 p-1.5 rounded-xl overflow-auto ' 
+                                                                 className=' shrink-0 w-full flex flex-col justify-start items-start gap-3 bg-krono-navy-700/62 p-1.5 rounded-xl overflow-auto ' 
                                                             >
-                                                                 <div className=' shrink-0 w-full flex flex-row justify-between items-center pb-2 border-b-[1.3px] border-b-krono-600/25 ' >
+                                                                 <div className=' shrink-0 w-full flex flex-row justify-between items-center pb-2 border-b-[1.3px] border-b-krono-gray-500/25 ' >
                                                                       <div 
                                                                            className=' flex flex-row justify-center items-center gap-4 ' >
                                                                            <University size={18} strokeWidth={1.5} className=' text-cyan-400/90 ' />
@@ -2289,7 +2289,7 @@ const page = () => {
                                                                                      type='text' 
                                                                                      id='school'
                                                                                      placeholder='42'
-                                                                                     className=' w-full focus:border-krono-600/30 focus:outline-0 border-[1.8px] border-krono-600/10 bg-krono-700/50 p-1.5 rounded-xl text-[15px] font-medium placeholder:font-normal '
+                                                                                     className=' w-full focus:border-krono-gray-500/30 focus:outline-0 border-[1.8px] border-krono-gray-500/10 bg-krono-navy-700/50 p-1.5 rounded-xl text-[15px] font-medium placeholder:font-normal '
                                                                                      required
                                                                                      value={school}
                                                                                      onChange={(e) => {
@@ -2311,7 +2311,7 @@ const page = () => {
                                                                                      type='text' 
                                                                                      id='degree'
                                                                                      placeholder={`${!is_certification ? 'Licence' : "AWS"}`}
-                                                                                     className=' w-full focus:border-krono-600/30 focus:outline-0 border-[1.8px] border-krono-600/10 bg-krono-700/50 p-1.5 rounded-xl text-[15px] font-medium placeholder:font-normal '
+                                                                                     className=' w-full focus:border-krono-gray-500/30 focus:outline-0 border-[1.8px] border-krono-gray-500/10 bg-krono-navy-700/50 p-1.5 rounded-xl text-[15px] font-medium placeholder:font-normal '
                                                                                      required
                                                                                      value={degree}
                                                                                      onChange={(e) => {
@@ -2334,7 +2334,7 @@ const page = () => {
                                                                                           type='text' 
                                                                                           id='college'
                                                                                           placeholder='Univ'
-                                                                                          className=' w-full focus:border-krono-600/30 focus:outline-0 border-[1.8px] border-krono-600/10 bg-krono-700/50 p-1.5 rounded-xl text-[15px] font-medium placeholder:font-normal '
+                                                                                          className=' w-full focus:border-krono-gray-500/30 focus:outline-0 border-[1.8px] border-krono-gray-500/10 bg-krono-navy-700/50 p-1.5 rounded-xl text-[15px] font-medium placeholder:font-normal '
                                                                                           value={college}
                                                                                           onChange={(e) => {
                                                                                                const instNewEd = [...newEducation];
@@ -2359,8 +2359,8 @@ const page = () => {
                                                                                                setNewEducation(prev => [...prev.map((cEd, i) => i === idx ? {...cEd, ["is_current"]: check} : {...cEd} )]);
                                                                                           }}
                                                                                           className=' w-6 h-6 '
-                                                                                          checkedClassName=' text-krono-250/90 bg-krono-250/25 backdrop-blur-[2px] border-krono-250/60 '
-                                                                                          unCheckClassName=' bg-krono-750/55 backdrop-blur-[2px] border-krono-600/30 '
+                                                                                          checkedClassName=' text-krono-blue-500/90 bg-krono-blue-500/25 backdrop-blur-[2px] border-krono-blue-500/60 '
+                                                                                          unCheckClassName=' bg-krono-navy-800/55 backdrop-blur-[2px] border-krono-gray-500/30 '
                                                                                      />
                                                                                      En cours
                                                                                 </div>
@@ -2373,10 +2373,10 @@ const page = () => {
                                                                                           setNewEducation(prev => prev.map((cEd, i) => i === idx ? {...cEd, ["obtaining_year"]: new Date(`${selected}-01-01`)} : {...cEd}));
                                                                                      }}
                                                                                      dropdownClassName={"w-full flex flex-row justify-center items-center "}
-                                                                                     triggerClassName={" w-full flex flex-row justify-between items-center gap-2 text-[14px] bg-krono-700 border[1.5px] borderkrono-700 focusborder-krono-700/95 p-1.5 rounded-lg cursor-pointer transition duration-300 ease"}
-                                                                                     ulClassName={"slide-top h-[8rem] bottom-full w-full flex flex-col justify-start items-start gap-1 bg-krono-700 rounded-lg shadow-black/35 shadow-[0_5px_12px_-1px] shadowlg p-1 overflow-y-auto scroll-auto scrollbar-thin scrollbar-thumb-krono-600/50 scrollbar-track-krono-700/50 "}
-                                                                                     liClassName={" w-full justify-between bg-krono-750/30 p-1.5 text-[13px] border-[1.8px] border-transparent hover:border-krono-10/30 rounded-lg transition duration-300 esae "}
-                                                                                     liSelectedClassName={" w-full justify-between bg-krono-750/50 p-1.5 text-[14px] rounded-lg transition duration-300 esae "}
+                                                                                     triggerClassName={" w-full flex flex-row justify-between items-center gap-2 text-[14px] bg-krono-navy-700 border[1.5px] borderkrono-700 focusborder-krono-navy-700/95 p-1.5 rounded-lg cursor-pointer transition duration-300 ease"}
+                                                                                     ulClassName={"slide-top h-[8rem] bottom-full w-full flex flex-col justify-start items-start gap-1 bg-krono-navy-700 rounded-lg shadow-black/35 shadow-[0_5px_12px_-1px] shadowlg p-1 overflow-y-auto scroll-auto scrollbar-thin scrollbar-thumb-krono-gray-500/50 scrollbar-track-krono-navy-700/50 "}
+                                                                                     liClassName={" w-full justify-between bg-krono-navy-800/30 p-1.5 text-[13px] border-[1.8px] border-transparent hover:border-krono-gray-200/30 rounded-lg transition duration-300 esae "}
+                                                                                     liSelectedClassName={" w-full justify-between bg-krono-navy-800/50 p-1.5 text-[14px] rounded-lg transition duration-300 esae "}
                                                                                 />
                                                                            </label>  
                                                                       </div>
@@ -2389,10 +2389,10 @@ const page = () => {
                                    )}
                                    {pfSection === "status" && (
                                         <div className='w-full h-full flex flex-col gap-4 justify-between items-start' >
-                                             <div className=' w-full hfull flex flex-col gap-4 justify-start items-start bg-krono-700/62 backdrop-blur-[1px] border-[1.3px] border-krono-700/90 rounded-2xl p-2 '>
+                                             <div className=' w-full hfull flex flex-col gap-4 justify-start items-start bg-krono-navy-700/62 backdrop-blur-[1px] border-[1.3px] border-krono-navy-700/90 rounded-2xl p-2 '>
                                                   <div className=' shrink-0 w-full flex flex-col gap-3  ' >
-                                                       <div className=' flex flex-row text-center justify-start items-center gap-2 text-krono-0 text-[16px] '>
-                                                            <Shield size={18} strokeWidth={1.3} className=' text-krono-50' />
+                                                       <div className=' flex flex-row text-center justify-start items-center gap-2 text-krono-white text-[16px] '>
+                                                            <Shield size={18} strokeWidth={1.3} className=' text-krono-violet-500' />
                                                             <div>Status du portfolio</div>
                                                        </div>
 

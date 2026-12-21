@@ -36,11 +36,11 @@ export default function Toggle({
         disabled={disabled}
         onClick={() => onChange(!checked)}
         className={` relative h-7 w-12 shrink-0 rounded-full p-0.5 cursor-pointer transition-colors duration-300 ease-in-out
-          focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-krono-0 focus-visible:ring-offset-4 focus-visible:ring-offset-krono-750
+          focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-krono-white focus-visible:ring-offset-4 focus-visible:ring-offset-krono-navy-800
           disabled:cursor-not-allowed disabled:opacity-45
           ${checked
-            ? className ?? "bg-linear-to-br from-krono-200 to-krono-100 shadow-[inset_0_1.5px_1px_rgba(255,255,255,0.3),inset_0_-1.5px_2px_rgba(0,0,0,0.25)]"
-            :  uncheckClassName ?? "bg-krono-700 shadow-[inset_0_1.5px_2px_rgba(0,0,0,0.45)]"
+            ? className ?? "bg-linear-to-br from-krono-emerald-500 to-krono-amber-400 shadow-[inset_0_1.5px_1px_rgba(255,255,255,0.3),inset_0_-1.5px_2px_rgba(0,0,0,0.25)]"
+            :  uncheckClassName ?? "bg-krono-navy-700 shadow-[inset_0_1.5px_2px_rgba(0,0,0,0.45)]"
           } 
         `}
       >
@@ -49,7 +49,7 @@ export default function Toggle({
           className={` block 
             ${triggerClassName 
               ? triggerClassName
-              : "h-5.5 w-5.5 rounded-full bg-krono-0 shadow-md shadow-black/35 transition-transform duration-300 ease-cubic-bezier"
+              : "h-5.5 w-5.5 rounded-full bg-krono-white shadow-md shadow-black/35 transition-transform duration-300 ease-cubic-bezier"
             }
             ${checked ? "translate-x-[95%]" : "translate-x-[5%]"}
           `}

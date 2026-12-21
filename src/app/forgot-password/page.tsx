@@ -2,200 +2,314 @@
 import React from 'react'
 import { useRouter } from 'next/navigation'
 import { toast } from 'react-toastify'
-import { boolean } from 'zod';
+import Link from 'next/link';
+import { ArrowLeft, ArrowRight, Loader2, Mail, RotateCw, ShieldCheck } from 'lucide-react';
 import Wrapper from '../components/Wrapper';
+import { OTG } from '../components/OTG';
+import { RESET_CODE_LENGTH } from '@/utils/password';
+
+const emailRegex = /^(?!\.)(?!.*\.\.)([A-Za-z0-9_'+.-]*)([A-Za-z0-9_+-])@([A-Za-z0-9][\w-]*\.)+[A-Za-z]{2,}$/;
+
+const cardClass = "flex w-full max-w-md flex-col gap-5 rounded-3xl border border-krono-navy-700/10 bg-gray-100 p-8 shadow-xl shadow-black/30 max-[425px]:p-5";
+const headingClass = "text-center font-bricolage_grotesque text-[22px] font-medium text-krono-indigo-900";
+const subTextClass = "text-center text-[14px] leading-relaxed text-krono-indigo-900/70";
+const labelClass = "mb-1.5 flex items-center gap-1.5 text-[15px] font-normal text-krono-indigo-900/90";
+const inputClass = "w-full rounded-xl border-[1.8px] border-krono-navy-700/85 bg-white p-2.5 text-[16px] font-medium text-krono-indigo-900 outline-none transition placeholder:text-krono-indigo-900/35 focus:border-krono-navy-700 focus:ring-2 focus:ring-krono-navy-700/15 disabled:cursor-not-allowed disabled:opacity-50";
+const buttonClass = "flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-krono-navy-700 px-4 py-2.5 text-[16px] font-medium text-white transition-colors duration-200 hover:bg-krono-navy-800 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-50";
+const linkClass = "inline-flex items-center justify-center gap-1.5 text-[14px] text-krono-indigo-900/70 transition-colors hover:text-krono-navy-700";
 
 export default function Page() {
      const router = useRouter();
      const [email, setEmail] = React.useState<string>('');
      const [loading, setLoading] = React.useState<boolean>(false);
-     const [sent, setSent] = React.useState<boolean>(false); 
-     const emailRef = React.useRef<HTMLInputElement>(null);
-     const btnQueryResetRef = React.useRef<HTMLButtonElement>(null);
-     const [coolDown, setCoolDown] = React.useState<number>(30);
+     const [sent, setSent] = React.useState<boolean>(false);
+     const [coolDown, setCoolDown] = React.useState<number>(0);
      const [verificationCode, setVerificationCode] = React.useState<string>('');
+     const [codeError, setCodeError] = React.useState<boolean>(false);
 
-     const emailRegex= /^(?!\.)(?!.*\.\.)([A-Za-z0-9_'+\-.]*)([A-Za-z0-9_+\-])@([A-Za-z0-9][\w-]*\.)+[A-Za-z]{2,}$/;
+     const validateEmail = (value: string): boolean => emailRegex.test(value);
 
-     const validateEmail = (email: string): boolean => {
-          return emailRegex.test(email)
-     } 
+     // Envoie (ou renvoie) le code de vérification par email.
+     const requestCode = async (): Promise<boolean> => {
+          if (!validateEmail(email)) {
+               toast.error("Entrez une adresse email valide.");
+               return false;
+          }
 
-     const handleSubmit = async (e: React.SubmitEvent<HTMLFormElement> | React.MouseEvent<HTMLButtonElement, MouseEvent>) => {
-          e.preventDefault();
-          setLoading(true);
-
+          const loadingToast = toast.loading("Envoi du code...");
           try {
-               if (!validateEmail(email)){
-                    toast.error("Entrer un email valide.");
-                    return
-               };
-
-               const loadingToast = toast.loading("Envoi...");
-
                const res = await fetch('/api/auth/forgot-password', {
-                    method: 'POST', 
+                    method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ email }),
                });
 
-               const data = await res.json();
+               const data = await res.json().catch(() => ({}));
 
-               if (!res.ok) {
-                    toast.dismiss(loadingToast);
-                    toast.error(data.error || "Erreur lors de l'envoi")
-                    throw new Error(data.error || 'Erreur');
+               if (!res.ok || !data.success) {
+                    toast.update(loadingToast, {
+                         render: data.error || data.message || "Erreur lors de l'envoi.",
+                         type: "error",
+                         isLoading: false,
+                         autoClose: 5000,
+                         closeButton: true,
+                    });
+                    return false;
                }
 
-               if (!data.success) {
-                    toast.dismiss(loadingToast);
-                    toast.warning(data.message || "vous n'est pas encore inscrit!")
-                    router.push("/");
-               }
-
-               toast.dismiss(loadingToast);
+               setVerificationCode("");
+               setCodeError(false);
                setSent(true);
-               toast.success('Un code de vérification a été envoyé à votre address email!');
-
-          } catch (error: any) {
-               toast.error(error.message || 'Erreur lors de la demande');
-          } finally {
-               setLoading(false)
+               setCoolDown(30);
+               toast.update(loadingToast, {
+                    render: "Code envoyé ! Vérifiez votre boîte email.",
+                    type: "success",
+                    isLoading: false,
+                    autoClose: 4000,
+                    closeButton: true,
+               });
+               return true;
+          } catch (error) {
+               console.error("Forgot password error:", error);
+               toast.update(loadingToast, {
+                    render: "Impossible d'envoyer le code pour le moment.",
+                    type: "error",
+                    isLoading: false,
+                    autoClose: 5000,
+                    closeButton: true,
+               });
+               return false;
           }
      }
 
-     const handleSubmitCode = async (e: React.SubmitEvent<HTMLFormElement>) => {
+     const handleRequestCode = async (e: React.FormEvent<HTMLFormElement>) => {
           e.preventDefault();
+          if (loading) return;
           setLoading(true);
+          try {
+               await requestCode();
+          } finally {
+               setLoading(false);
+          }
+     }
+
+     const handleResend = async () => {
+          if (loading || coolDown > 0) return;
+          setLoading(true);
+          try {
+               await requestCode();
+          } finally {
+               setLoading(false);
+          }
+     }
+
+     const handleSubmitCode = async (e: React.FormEvent<HTMLFormElement>) => {
+          e.preventDefault();
+          if (loading) return;
+
+          if (verificationCode.length !== RESET_CODE_LENGTH) {
+               setCodeError(true);
+               toast.error(`Entrez les ${RESET_CODE_LENGTH} caractères du code.`);
+               return;
+          }
+
+          setLoading(true);
+          const loadingToast = toast.loading("Vérification du code...");
 
           try {
-               if (verificationCode.length < 1){
-                    toast.error("Code trop court.");
-                    return
-               };
-
-               const loadingToast = toast.loading("Envoi...");
-
-               const res = await fetch(`${process.env.NEXT_PUBLIC_APP_URL}/api/auth/forgot-password`, {
-                    method: 'POST', 
+               const res = await fetch('/api/auth/forgot-password', {
+                    method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ email, verificationCode }),
                });
 
-               setVerificationCode("");
+               const data = await res.json().catch(() => ({}));
 
-               const data = await res.json();
-
-               if (!res.ok) {
-                    toast.dismiss(loadingToast);
-                    toast.error(data.error || "Erreur lors de l'envoi")
-                    throw new Error(data.error || 'Erreur');
+               if (!res.ok || !data.success || !data.token) {
+                    setCodeError(true);
+                    setVerificationCode("");
+                    toast.update(loadingToast, {
+                         render: data.error || "Code de vérification incorrect ou expiré.",
+                         type: "error",
+                         isLoading: false,
+                         autoClose: 5000,
+                         closeButton: true,
+                    });
+                    return;
                }
 
-               setEmail("");
-
-               toast.dismiss(loadingToast);
-               toast.success(data.message || "Code de vérification correct!");
-               router.push(`${process.env.NEXT_PUBLIC_APP_URL}/forgot-password/${data.token}`)
-
-          } catch (error: any) {
-               toast.error(error.message || 'Erreur lors de la demande');
+               setCodeError(false);
+               toast.update(loadingToast, {
+                    render: data.message || "Code vérifié !",
+                    type: "success",
+                    isLoading: false,
+                    autoClose: 2500,
+                    closeButton: true,
+               });
+               router.push(`/forgot-password/${encodeURIComponent(data.token)}`);
+          } catch (error) {
+               console.error("Verification code error:", error);
+               toast.update(loadingToast, {
+                    render: "Impossible de vérifier le code pour le moment.",
+                    type: "error",
+                    isLoading: false,
+                    autoClose: 5000,
+                    closeButton: true,
+               });
           } finally {
-               setLoading(false)
+               setLoading(false);
           }
      }
 
-     React.useEffect(()=>{
-          if (sent && coolDown > 0) {
-               const interval= setInterval(() => {
-                    setCoolDown((coolDown)=> coolDown > 0 ? coolDown - 1 : 0)
-               }, 1000);
-               
-               return () => clearInterval(interval);
-          }
-     }, [sent, coolDown]);
+     React.useEffect(() => {
+          if (coolDown <= 0) return;
+          const interval = setInterval(() => {
+               setCoolDown((current) => (current > 0 ? current - 1 : 0));
+          }, 1000);
+          return () => clearInterval(interval);
+     }, [coolDown > 0]);
 
      return (
           <Wrapper>
-               <div className=" h-[70vh] flex flex-col justify-center items-center text-krono-0 bg-krono-0/20 p-3 ">
-                    <div className='text-center my-2 text-2xl'>Mot de passe oublier?</div>     
-                    <div className="flex flex-col items-center justify-center gap-6 p-8 max-[425px]:p-5 text-center mx-[10vw] w-[40vw] md:max-[990px]:w-[50vw] max-md:min-[485px]:w-[70vw] max-[485px]:w-[95vw] rounded-3xl bg-gray-100 shadow-xl shadow-black/20 ">
-                         
-                         {!sent 
-                              ?<form 
-                                   onSubmit={(e)=>{handleSubmit(e)}} 
-                                   className='w-full relative grid grid-cols-1 gap-4 ' >
-                                   <div className='text-2xl text-center text-krono-900 font-medium font-bricolage_grotesque '>
-                                        Saissez votre address email.
+               <div className="flex min-h-[70vh] flex-col items-center justify-center gap-4 px-3 py-6 font-dm_sans">
+                    <h1 className="text-center font-bricolage_grotesque text-3xl font-medium text-krono-white">
+                         Mot de passe oublié ?
+                    </h1>
+
+                    <div className={cardClass}>
+                         {!sent ? (
+                              <form onSubmit={handleRequestCode} noValidate className="flex flex-col gap-4">
+                                   <div className="flex flex-col gap-1.5">
+                                        <h2 className={headingClass}>Saisissez votre adresse email.</h2>
+                                        <p className={subTextClass}>
+                                             Nous vous envoyons un code à {RESET_CODE_LENGTH} caractères, valable 1 heure.
+                                        </p>
                                    </div>
-                                   
-                                   <label 
-                                        htmlFor="Email"
-                                        className='flex flex-col'>
-                                        <div className=' flex flex-row text-[15px] text-krono-900/95 font-normal'>Email<p className=' text-red-400 font-bold'>&nbsp; *</p></div>
-                                        <input 
-                                             type="text" 
-                                             name="email" 
-                                             id='Email'
-                                             ref={emailRef}
+
+                                   <label htmlFor="Email" className="flex flex-col">
+                                        <span className={labelClass}>
+                                             <Mail size={16} strokeWidth={1.5} aria-hidden="true" />
+                                             Email <span className="font-bold text-red-400">*</span>
+                                        </span>
+                                        <input
+                                             type="email"
+                                             name="email"
+                                             id="Email"
                                              required
-                                             placeholder='ex: user@domaine.com'
-                                             className='focus:border-krono-700 focus:outline-0 text-[16px] text-krono-900 font-medium border-[1.8px] p-1.5 rounded-xl'
+                                             autoComplete="email"
+                                             autoFocus
+                                             placeholder="ex: user@domaine.com"
+                                             className={inputClass}
                                              value={email}
-                                             onChange={(e)=>{setEmail(e.target.value.trim()) }}
+                                             onChange={(e) => setEmail(e.target.value.trim())}
+                                             disabled={loading}
                                         />
                                    </label>
-                                   
-                                   <button 
-                                        disabled={loading} 
-                                        type="submit"
-                                        ref={btnQueryResetRef} 
-                                        className={`w-[50%] text-[18px] active:text-[20px] font-medium text-center text-krono-0 bg-krono-700/90 rounded-xl p-2 mx-auto cursor-pointer ${loading ? "cursor-not-allowed opacity-50" : "hover:bg-krono-700"}`}>
-                                        Envoyer
+
+                                   <button type="submit" disabled={loading} className={`${buttonClass} mt-2`}>
+                                        {loading ? (
+                                             <>
+                                                  <Loader2 size={17} strokeWidth={2} className="animate-spin" aria-hidden="true" />
+                                                  Envoi en cours...
+                                             </>
+                                        ) : (
+                                             <>
+                                                  Envoyer
+                                                  <ArrowRight size={17} strokeWidth={2} aria-hidden="true" />
+                                             </>
+                                        )}
                                    </button>
+
+                                   <p className="flex items-start gap-2 text-[13px] leading-relaxed text-krono-indigo-900/65">
+                                        <ShieldCheck size={15} strokeWidth={1.7} className="mt-0.5 shrink-0 text-krono-emerald-600" aria-hidden="true" />
+                                        Le code expire après 1 heure. Aucun mot de passe n&apos;est demandé ici.
+                                   </p>
                               </form>
-                              
-                              :<div className='flex flex-col items-center justify-center gap-5' >
-                                   <div className='text-[22px] text-center text-krono-900 font-medium font-bricolage_grotesque '>Saissez le code de vérification envoyé à votre address email, pour continuer.</div>
-                                   <form 
-                                        onSubmit={(e)=>{handleSubmitCode(e)}} 
-                                        className='relative grid grid-cols-1 gap-4 ' >
-                                        <label 
-                                             htmlFor="codeNumber"
-                                             className='col-span-2 col-start-1 flex flex-col'>
-                                             <div className=' flex flex-row text-[15px] text-krono-900/90 font-normal'>Code de vérification<p className=' text-red-400 font-bold'>&nbsp; *</p></div>
-                                             <input 
-                                                  type="text" 
-                                                  id='codeNumber'
-                                                  required
-                                                  className='focus:border-krono-700 focus:outline-0 text-[16px] text-krono-900 font-medium p-1.5 rounded-xl tracking-widest '
-                                                  value={verificationCode}
-                                                  onChange={(e)=>{setVerificationCode(e.target.value.trim())}}
-                                             />
-                                        </label>
-                                        
-                                        <button 
-                                             disabled={loading} 
-                                             type="submit"
-                                             ref={btnQueryResetRef} 
-                                             className={`w-[50%] text-[16px] active:text-[18px] font-medium text-center text-krono-0 bg-krono-700/90 hover:bg-krono-700 rounded-xl py-2 px-0.5 mx-auto ${loading ? "cursor-not-allowed opacity-50" : "cursor-pointer"}`}>
-                                             Véifier
-                                        </button>
-                                   
-                                   </form> 
-                                   
-                                   <button 
-                                        disabled={coolDown > 0}
-                                        onClick={(e)=>{
-                                             setCoolDown(30);
-                                             handleSubmit(e);
-                                        }}
-                                        className={`my-3 text-[18px] font-normal text-center text-krono-900/90 hover:text-krono-900 hover:text-[19px] tracking-wider underline underline-offset-1 ${coolDown > 0 ? "cursor-not-allowed opacity-50" : " cursor-pointer"}`}>
-                                        <div>Renvoyer ({sent && (coolDown)}s)</div>
+                         ) : (
+                              <form onSubmit={handleSubmitCode} noValidate className="flex flex-col gap-4">
+                                   <div className="flex flex-col gap-1.5">
+                                        <h2 className={headingClass}>Saisissez le code de vérification.</h2>
+                                        <p className={subTextClass}>
+                                             Code envoyé à{" "}
+                                             <span className="font-medium text-krono-indigo-900">{email}</span>.
+                                        </p>
+                                   </div>
+
+                                   <div className="flex flex-col gap-2">
+                                        <span className="text-center text-[15px] font-normal text-krono-indigo-900/90">
+                                             Code de vérification <span className="font-bold text-red-400">*</span>
+                                        </span>
+                                        <OTG
+                                             otgLength={RESET_CODE_LENGTH}
+                                             value={verificationCode}
+                                             onChange={(code) => {
+                                                  setVerificationCode(code);
+                                                  if (codeError) setCodeError(false);
+                                             }}
+                                             disabled={loading}
+                                             loading={loading}
+                                             error={codeError}
+                                             autoFocus
+                                             id="codeNumber"
+                                             label="Code de vérification"
+                                        />
+                                        <span className={`text-center text-[13px] ${codeError ? "text-krono-red-500" : "text-krono-indigo-900/60"}`}>
+                                             {codeError
+                                                  ? "Le code ne correspond pas ou a expiré. Vérifiez-le ou demandez-en un nouveau."
+                                                  : `${verificationCode.length}/${RESET_CODE_LENGTH} caractères saisis. Vous pouvez coller le code.`}
+                                        </span>
+                                   </div>
+
+                                   <button
+                                        type="submit"
+                                        disabled={loading || verificationCode.length !== RESET_CODE_LENGTH}
+                                        className={`${buttonClass} mt-1`}
+                                   >
+                                        {loading ? (
+                                             <>
+                                                  <Loader2 size={17} strokeWidth={2} className="animate-spin" aria-hidden="true" />
+                                                  Vérification...
+                                             </>
+                                        ) : (
+                                             "Vérifier le code"
+                                        )}
                                    </button>
-                              </div>
-                         }
-                         
+
+                                   <div className="flex flex-col items-center gap-2 text-[13.5px]">
+                                        <button
+                                             type="button"
+                                             disabled={coolDown > 0 || loading}
+                                             onClick={handleResend}
+                                             className={`inline-flex items-center gap-1.5 transition-colors duration-200 ${
+                                                  coolDown > 0 || loading
+                                                       ? "cursor-not-allowed text-krono-indigo-900/35"
+                                                       : "cursor-pointer text-krono-indigo-900/75 hover:text-krono-navy-700"
+                                             }`}
+                                        >
+                                             <RotateCw size={14} strokeWidth={1.8} aria-hidden="true" />
+                                             {coolDown > 0 ? `Renvoyer le code (${coolDown}s)` : "Renvoyer le code"}
+                                        </button>
+                                        <button
+                                             type="button"
+                                             disabled={loading}
+                                             onClick={() => {
+                                                  setSent(false);
+                                                  setVerificationCode("");
+                                                  setCodeError(false);
+                                                  setCoolDown(0);
+                                             }}
+                                             className="cursor-pointer text-krono-indigo-900/60 underline underline-offset-4 transition-colors hover:text-krono-navy-700 disabled:cursor-not-allowed disabled:opacity-50"
+                                        >
+                                             Utiliser une autre adresse email
+                                        </button>
+                                   </div>
+                              </form>
+                         )}
+
+                         <Link href="/" className={`${linkClass} border-t border-krono-navy-700/10 pt-4`}>
+                              <ArrowLeft size={15} strokeWidth={1.8} aria-hidden="true" />
+                              Retour à la connexion
+                         </Link>
                     </div>
                </div>
           </Wrapper>

@@ -3,6 +3,7 @@ import "./globals.css";
 import { SessionProvider } from "./components/SessionProvider";
 import { ToastContainer } from "react-toastify";
 import ScrollToTop from "./components/ScrollToTop ";
+import ConsentGate from "./components/ConsentGate";
 
 export const metadata: Metadata = {
     title: "Krono",
@@ -17,7 +18,7 @@ export default function RootLayout({
     return (
         <html
             lang="en"
-            className={` h-full antialiased bg-krono-1000 `}
+            className={` h-full antialiased bg-krono-navy-1000 `}
         >
             <body className="min-h-full flex flex-col">
                 {/* <ScrollToTop /> */}
@@ -32,6 +33,7 @@ export default function RootLayout({
                         draggable={true}
                     />
                     {children}
+                    <ConsentGate />
                 </SessionProvider>        
             </body>
         </html>

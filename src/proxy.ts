@@ -17,6 +17,7 @@ export async function proxy(request: NextRequest) {
     '/reset-password',
     "/privacy-policy",
     "/api/portfolio/check-slug",
+    "/api/contact",
     "/unauthorized",
   ];
 

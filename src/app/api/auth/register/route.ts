@@ -4,17 +4,27 @@ import { users } from "@/db/schema";
 import { eq } from "drizzle-orm";
 import bcrypt from "bcryptjs";
 import { z } from "zod";
+import { acceptDocumentsForUser } from "@/utils/legalConsent";
+import { PRIVACY_DOCUMENT, TERMS_DOCUMENT } from "@/content/legal";
 
 const registerSchema = z.object({
   user_name: z.string().min(2),
   email: z.string().email(),
   password: z.string().min(8),
+  acceptTerms: z.boolean().optional(),
 });
 
 export async function POST(request: NextRequest) {
   try {
     const body = await request.json();
     const data = registerSchema.parse(body);
+
+    if (data.acceptTerms !== true) {
+      return NextResponse.json(
+        { error: "Vous devez accepter les conditions d'utilisation et la politique de confidentialité." },
+        { status: 400 },
+      );
+    }
 
     // 1. Vérifier si userName est disponible
     const existinguserName = await db
@@ -58,6 +68,13 @@ export async function POST(request: NextRequest) {
       last_login: new Date()
     })
     .returning();
+
+    // 5. Enregistrer l'acceptation des CGU et de la politique de confidentialité
+    try {
+      await acceptDocumentsForUser(user.id, [TERMS_DOCUMENT, PRIVACY_DOCUMENT]);
+    } catch (agreementError) {
+      console.error("Erreur lors de l'enregistrement des accords :", agreementError);
+    }
 
     return NextResponse.json({
       success: true,

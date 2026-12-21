@@ -63,7 +63,7 @@ const NavBar = () => {
 
   return ( 
     <div className=' fixed top-1.5 left-[1%] w-[98%] h-[10vh] isolate z-20 ' >
-      <div ref={navBarRef} className=' nav-slide-bottom flex flex-row justify-between items-center p-2 rounded-b-2xl text-krono-10 font-bricolage_grotesque bg-krono-0/10 backdrop-blur-[8px] transition-all duration-300 ease-in-out isolate z-10 '
+      <div ref={navBarRef} className=' nav-slide-bottom flex flex-row justify-between items-center p-2 rounded-b-2xl text-krono-gray-200 font-bricolage_grotesque bg-krono-white/10 backdrop-blur-[8px] transition-all duration-300 ease-in-out isolate z-10 '
         // style={{
         //   animation: "navSlideBottom 1s ease forwards"
         // }}
@@ -75,28 +75,28 @@ const NavBar = () => {
             window.location.reload();
           }}
         >
-          <div className=' w-9 h-9 bg-krono-200/65 rounded-xl'></div>
-          <div className='text-[18px] text-center text-krono-0 '>Kröno</div>
+          <div className=' w-9 h-9 bg-krono-emerald-500/65 rounded-xl'></div>
+          <div className='text-[18px] text-center text-krono-white '>Kröno</div>
         </div>
 
         <div className=' max-[680px]:hidden flex-1 flex flex-row justify-center max-md:justify-end items-center gap-3 text-[16.5px] z-10'>
           <Link
             ref={linkRef1}
-            className="a hover:text-krono-0 "
+            className="a hover:text-krono-white "
             href={"/#features"}
           >
             Fonctionalités
           </Link>
           <Link
             ref={linkRef2}
-            className="a hover:text-krono-0"
+            className="a hover:text-krono-white"
             href={"/#templates"}
           >
             Modeles
           </Link>
           <Link
             ref={linkRef3}
-            className="a hover:text-krono-0 "
+            className="a hover:text-krono-white "
             href={"/#pricing"}
           >
             Tarifs
@@ -107,7 +107,7 @@ const NavBar = () => {
               buttonClassName=''
               buttonContent= {
                 <button 
-                  className=' max-[680px]:w-full button hover:text-krono-0 border[1.3px] bg-krono-200/40 backdrop-blur-[1px] py-1 px-2 rounded-lg cursor-pointer '
+                  className=' max-[680px]:w-full button hover:text-krono-white border[1.3px] bg-krono-emerald-500/40 backdrop-blur-[1px] py-1 px-2 rounded-lg cursor-pointer '
                 >Connexion</button>
               }
             >
@@ -118,10 +118,10 @@ const NavBar = () => {
               buttonClassName=''
               buttonContent= {
                 <button 
-                  className=' relative isolate group/signup max-[680px]:w-full flex justify-start items-center py-1 px-2 button uppercase font-medium hover:text-krono-0 bg-linear-to-br from20% from-krono-750/50 to-50% to-slate-400 overflow-hidden rounded-lg cursor-pointer '
+                  className=' relative isolate group/signup max-[680px]:w-full flex justify-start items-center py-1 px-2 button uppercase font-medium hover:text-krono-white bg-linear-to-br from20% from-krono-navy-800/50 to-50% to-slate-400 overflow-hidden rounded-lg cursor-pointer '
                 >
                   <span className=' z-10'>Commencer</span> <ArrowRight size={20} strokeWidth={2} className=' group-hover/signup:translate-x-2 transition-all duration-250 ease-cubic-bezier z-10' />
-                  <div className=' absolute -top-6 -left-30 w-45 h-15 rounded-full bg-krono-750/50 blur-[5px] group-hover/signup:translate-x-14 group-active/signup:translate-x-14 transition-all duration-300 ease-cubic-bezier z-0' />
+                  <div className=' absolute -top-6 -left-30 w-45 h-15 rounded-full bg-krono-navy-800/50 blur-[5px] group-hover/signup:translate-x-14 group-active/signup:translate-x-14 transition-all duration-300 ease-cubic-bezier z-0' />
                 </button>
               }
             >
@@ -140,10 +140,10 @@ const NavBar = () => {
       </div>
 
       {menuOpen && (
-        <div className=' modal slide-bottom min-[680px]:hidden absolute top-full right-1/2 translate-x-1/2 w-full flex flex-col justify-between items-start gap-3 p-2 pl-6 text-[18px] text-krono-10 font-medium backdrop-blur-[15px] rounded-b-2xl bg-krono-10/50 transition-all duration-300 ease-in-out -z-10'>
+        <div className=' modal slide-bottom min-[680px]:hidden absolute top-full right-1/2 translate-x-1/2 w-full flex flex-col justify-between items-start gap-3 p-2 pl-6 text-[18px] text-krono-gray-200 font-medium backdrop-blur-[15px] rounded-b-2xl bg-krono-gray-200/50 transition-all duration-300 ease-in-out -z-10'>
           <Link
             ref={linkRef1}
-            className="a hover:text-krono-0 relative flex justify-start items-center "
+            className="a hover:text-krono-white relative flex justify-start items-center "
             href={"/#features"}
             onClick={()=>{
               // setMenuOpen(false)
@@ -151,11 +151,11 @@ const NavBar = () => {
             }}
           >
             Fonctionalités
-            <span className=' absolute top-1/2 -left-4 -translate-y-1/2 bg-krono-750 w-2.5 h-2.5 rounded-[3px] ' />
+            <span className=' absolute top-1/2 -left-4 -translate-y-1/2 bg-krono-navy-800 w-2.5 h-2.5 rounded-[3px] ' />
           </Link>
           <Link
             ref={linkRef2}
-            className="a hover:text-krono-0 relative flex justify-start items-center "
+            className="a hover:text-krono-white relative flex justify-start items-center "
             href={"/#templates"}
             onClick={()=>{
               // setMenuOpen(false)
@@ -163,18 +163,18 @@ const NavBar = () => {
             }}
           >
             Modeles
-            <span className=' absolute top-1/2 -left-4 -translate-y-1/2 bg-krono-750 w-2.5 h-2.5 rounded-[3px] ' />
+            <span className=' absolute top-1/2 -left-4 -translate-y-1/2 bg-krono-navy-800 w-2.5 h-2.5 rounded-[3px] ' />
           </Link>
           <Link
             ref={linkRef3}
-            className="a hover:text-krono-0 relative flex justify-start items-center "
+            className="a hover:text-krono-white relative flex justify-start items-center "
             href={"/#pricing"}
             onClick={()=>{
               setTimeout(()=>{setMenuOpen(false)}, 300)              
             }}
           >
             Tarifs
-            <span className=' absolute top-1/2 -left-4 -translate-y-1/2 bg-krono-750 w-2.5 h-2.5 rounded-[3px] ' />
+            <span className=' absolute top-1/2 -left-4 -translate-y-1/2 bg-krono-navy-800 w-2.5 h-2.5 rounded-[3px] ' />
           </Link>
 
           <div className=' w-full flex flex-col justify-start items-start gap-4 '>
@@ -182,7 +182,7 @@ const NavBar = () => {
               buttonClassName=' w-full '
               buttonContent= {
                 <button 
-                  className=' w-full button hover:text-krono-0 uppercase border[1.3px] bg-krono-210/60 backdrop-blur-[1px] p-2 rounded-lg cursor-pointer '
+                  className=' w-full button hover:text-krono-white uppercase border[1.3px] bg-krono-emerald-600/60 backdrop-blur-[1px] p-2 rounded-lg cursor-pointer '
                 >Connexion</button>
               }
             >
@@ -193,10 +193,10 @@ const NavBar = () => {
               buttonClassName=' w-full '
               buttonContent= {
                 <button 
-                  className=' relative isolate group/signup w-full flex justify-center items-center p-2 button uppercase font-medium text-krono-0/80 hover:text-krono-0 bg-slate-400 overflow-hidden rounded-lg cursor-pointer '
+                  className=' relative isolate group/signup w-full flex justify-center items-center p-2 button uppercase font-medium text-krono-white/80 hover:text-krono-white bg-slate-400 overflow-hidden rounded-lg cursor-pointer '
                 >
                   <span className=' z-10'>Commencer</span> <ArrowRight size={20} strokeWidth={2} className=' group-hover/signup:translate-x-2 group-active/signup:translate-x-2 transition-all duration-250 ease-cubic-bezier z-10' />
-                  {/* <div className=' absolute -top-6 -left-16 w-45 h-15 rounded-full bg-krono-750/45 blur-[6px] group-hover/signup:translate-x-23 transition-all duration-300 ease-cubic-bezier z-0' /> */}
+                  {/* <div className=' absolute -top-6 -left-16 w-45 h-15 rounded-full bg-krono-navy-800/45 blur-[6px] group-hover/signup:translate-x-23 transition-all duration-300 ease-cubic-bezier z-0' /> */}
                 </button>
               }
             >

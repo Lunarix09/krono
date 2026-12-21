@@ -904,7 +904,7 @@ const page = () => {
      if (loading || isLoading) {
           return (
                <div className=' w-full h-[100vh] flex justify-center items-center p-2 ' >
-                    <Loader2 size={36} strokeWidth={2} className=' text-krono-100/90 animate-spin transition-all duration-300 ease ' />
+                    <Loader2 size={36} strokeWidth={2} className=' text-krono-amber-400/90 animate-spin transition-all duration-300 ease ' />
                </div>
           )
      }
@@ -922,8 +922,8 @@ const page = () => {
                />  
 
                <div className=' w-full h-screen flex flex-col justify-start items-center gap-10 min-[485px]:max-[960px]:p-4 p-3 text-gray-50/90 textkrono-10 overflow-auto scroll-auto  ' >
-                    <div className=' relative shrink-0 w-full flex flex-col justify-center items-start gap-3 mt-2 mb-3 p-3 bg-linear-to-br from-krono-700/30 from-40% to-krono-100/25 rounded-2xl ' >
-                         <div className=' text-[13px] font-medium text-krono-600 ' >
+                    <div className=' relative shrink-0 w-full flex flex-col justify-center items-start gap-3 mt-2 mb-3 p-3 bg-linear-to-br from-krono-navy-700/30 from-40% to-krono-amber-400/25 rounded-2xl ' >
+                         <div className=' text-[13px] font-medium text-krono-gray-500 ' >
                               Ressources utilisateur • {user?.name}
                          </div>
 
@@ -937,7 +937,7 @@ const page = () => {
                     </div>
                     
                     <div className=" shrink-0 relative w-full flex flex-wrap gap-3 justify-center backdrop-blur-[2px] overflow-hidden rounded-2xl p-4 max-[485px]:p-2 " >
-                         <button type="button" className={` relative rounded-lg text-[14px] p-1.5 backdrop-blur-[1px] button cursor-pointer border[1.3px] ${filter === "all" || filter === "" ? " borderkrono-100/90 bg-krono-100/80 text-krono-750 font-semibold " : " bg-krono-700/65 bordertransparent"} `}
+                         <button type="button" className={` relative rounded-lg text-[14px] p-1.5 backdrop-blur-[1px] button cursor-pointer border[1.3px] ${filter === "all" || filter === "" ? " borderkrono-100/90 bg-krono-amber-400/80 text-krono-navy-800 font-semibold " : " bg-krono-navy-700/65 bordertransparent"} `}
                               onClick={()=>{
                                    setFilter("all");
                                    handleSearch("");
@@ -950,7 +950,7 @@ const page = () => {
                          >
                               Tous
                          </button>                         
-                         <button type="button" className={` relative rounded-lg text-[14px] p-1.5 bgkrono-700/65 backdrop-blur-[1px] button cursor-pointer border[1.3px] ${filter === "project" ? " borderkrono-100/90 textkrono-100/90 bg-krono-100/80 text-krono-750 font-semibold" : "bg-krono-700/65 bordertransparent"} `}
+                         <button type="button" className={` relative rounded-lg text-[14px] p-1.5 bgkrono-700/65 backdrop-blur-[1px] button cursor-pointer border[1.3px] ${filter === "project" ? " borderkrono-100/90 textkrono-100/90 bg-krono-amber-400/80 text-krono-navy-800 font-semibold" : "bg-krono-navy-700/65 bordertransparent"} `}
                               onClick={()=>{
                                    setFilter("project");
                                    handleSearch("project")
@@ -961,11 +961,11 @@ const page = () => {
                               }
                          >
                               <div>Projets</div>
-                              <div className={` absolute -top-2.5 -right-1 w-6 h-6 flex justify-center items-center rounded-full p-1 font-bricolage_grotesque text-[18px] ${filter === "project" ? "bg-krono-700/70 text-krono-0" : "bg-krono-100/25"}  `} >
+                              <div className={` absolute -top-2.5 -right-1 w-6 h-6 flex justify-center items-center rounded-full p-1 font-bricolage_grotesque text-[18px] ${filter === "project" ? "bg-krono-navy-700/70 text-krono-white" : "bg-krono-amber-400/25"}  `} >
                                    {projects.length}
                               </div>
                          </button>
-                         <button type="button" className={` relative rounded-lg text-[14px] p-1.5 bgkrono-700/65 backdrop-blur-[1px] button cursor-pointer border[1.3px] ${filter === "xp" ? " borderkrono-100/90 textkrono-100/90 bg-krono-100/80 text-krono-750 font-semibold" : "bg-krono-700/65 bordertransparent"} `}
+                         <button type="button" className={` relative rounded-lg text-[14px] p-1.5 bgkrono-700/65 backdrop-blur-[1px] button cursor-pointer border[1.3px] ${filter === "xp" ? " borderkrono-100/90 textkrono-100/90 bg-krono-amber-400/80 text-krono-navy-800 font-semibold" : "bg-krono-navy-700/65 bordertransparent"} `}
                               onClick={()=>{
                                    setFilter("xp");
                                    handleSearch("xp")
@@ -976,11 +976,11 @@ const page = () => {
                               }
                          >
                               <div>Expériences </div>
-                              <div className={` absolute -top-2.5 -right-1 w-6 h-6 flex justify-center items-center rounded-full p-1 font-bricolage_grotesque text-[18px] ${filter === "xp" ? "bg-krono-700/70 text-krono-0" : "bg-krono-100/25"} `} >
+                              <div className={` absolute -top-2.5 -right-1 w-6 h-6 flex justify-center items-center rounded-full p-1 font-bricolage_grotesque text-[18px] ${filter === "xp" ? "bg-krono-navy-700/70 text-krono-white" : "bg-krono-amber-400/25"} `} >
                                    {existingXPs.length}
                               </div>
                          </button>
-                         <button type="button" className={` relative rounded-lg text-[14px] p-1.5 bgkrono-700/65 backdrop-blur-[1px] button cursor-pointer border[1.3px] ${filter === "xp" ? " borderkrono-100/90 textkrono-100/90 bg-krono-100/80 text-krono-750 font-semibold" : "bg-krono-700/65 bordertransparent"} `}
+                         <button type="button" className={` relative rounded-lg text-[14px] p-1.5 bgkrono-700/65 backdrop-blur-[1px] button cursor-pointer border[1.3px] ${filter === "xp" ? " borderkrono-100/90 textkrono-100/90 bg-krono-amber-400/80 text-krono-navy-800 font-semibold" : "bg-krono-navy-700/65 bordertransparent"} `}
                               onClick={()=>{
                                    setFilter("engs");
                                    handleSearch("engs")
@@ -991,11 +991,11 @@ const page = () => {
                               }
                          >
                               <div>Engagements </div>
-                              <div className={` absolute -top-2.5 -right-1 w-6 h-6 flex justify-center items-center rounded-full p-1 font-bricolage_grotesque text-[18px] ${filter === "xp" ? "bg-krono-700/70 text-krono-0" : "bg-krono-100/25"} `} >
+                              <div className={` absolute -top-2.5 -right-1 w-6 h-6 flex justify-center items-center rounded-full p-1 font-bricolage_grotesque text-[18px] ${filter === "xp" ? "bg-krono-navy-700/70 text-krono-white" : "bg-krono-amber-400/25"} `} >
                                    {existingEngagements.length}
                               </div>
                          </button>
-                         <button type="button" className={` relative rounded-lg text-[14px] p-1.5 bgkrono-700/65 backdrop-blur-[1px] button cursor-pointer border[1.3px] ${filter === "education" ? " borderkrono-100/90 textkrono-100/90 bg-krono-100/80 text-krono-750 font-semibold" : "bg-krono-700/65 bordertransparent"} `}
+                         <button type="button" className={` relative rounded-lg text-[14px] p-1.5 bgkrono-700/65 backdrop-blur-[1px] button cursor-pointer border[1.3px] ${filter === "education" ? " borderkrono-100/90 textkrono-100/90 bg-krono-amber-400/80 text-krono-navy-800 font-semibold" : "bg-krono-navy-700/65 bordertransparent"} `}
                               onClick={()=>{
                                    setFilter("education");
                                    handleSearch("education")
@@ -1006,11 +1006,11 @@ const page = () => {
                               }
                          >
                               <div>Formations </div>
-                              <div className={` absolute -top-2.5 -right-1 w-6 h-6 flex justify-center items-center rounded-full p-1 font-bricolage_grotesque text-[18px] ${filter === "education" ? "bg-krono-700/70 text-krono-0" : "bg-krono-100/25"} `} >
+                              <div className={` absolute -top-2.5 -right-1 w-6 h-6 flex justify-center items-center rounded-full p-1 font-bricolage_grotesque text-[18px] ${filter === "education" ? "bg-krono-navy-700/70 text-krono-white" : "bg-krono-amber-400/25"} `} >
                                    {existingEducation.length}
                               </div>
                          </button>
-                         <button type="button" className={` relative rounded-lg text-[14px] p-1.5 bgkrono-700/65 backdrop-blur-[1px] button cursor-pointer border[1.3px] ${filter === "award" ? " borderkrono-100/90 textkrono-100/90 bg-krono-100/80 text-krono-750 font-semibold" : "bg-krono-700/65 bordertransparent"} `}
+                         <button type="button" className={` relative rounded-lg text-[14px] p-1.5 bgkrono-700/65 backdrop-blur-[1px] button cursor-pointer border[1.3px] ${filter === "award" ? " borderkrono-100/90 textkrono-100/90 bg-krono-amber-400/80 text-krono-navy-800 font-semibold" : "bg-krono-navy-700/65 bordertransparent"} `}
                               onClick={()=>{setFilter("award");
                                    handleSearch("award")
                               }}
@@ -1020,11 +1020,11 @@ const page = () => {
                               }
                          >
                               <div>Distinctions </div>
-                              <div className={` absolute -top-2.5 -right-1 w-6 h-6 flex justify-center items-center rounded-full p-1 font-bricolage_grotesque text-[18px] ${filter === "award" ? "bg-krono-700/70 text-krono-0" : "bg-krono-100/25"} `} >
+                              <div className={` absolute -top-2.5 -right-1 w-6 h-6 flex justify-center items-center rounded-full p-1 font-bricolage_grotesque text-[18px] ${filter === "award" ? "bg-krono-navy-700/70 text-krono-white" : "bg-krono-amber-400/25"} `} >
                                    {existingAwards.length}
                               </div>
                          </button>                         
-                         <button type="button" className={` relative rounded-lg text-[14px] p-1.5 bgkrono-700/65 backdrop-blur-[1px] button cursor-pointer border[1.3px] ${filter === "skill" ? " borderkrono-100/90 textkrono-100/90 bg-krono-100/80 text-krono-750 font-semibold" : "bg-krono-700/65 bordertransparent"} `}
+                         <button type="button" className={` relative rounded-lg text-[14px] p-1.5 bgkrono-700/65 backdrop-blur-[1px] button cursor-pointer border[1.3px] ${filter === "skill" ? " borderkrono-100/90 textkrono-100/90 bg-krono-amber-400/80 text-krono-navy-800 font-semibold" : "bg-krono-navy-700/65 bordertransparent"} `}
                               onClick={()=>{setFilter("skill");
                                    handleSearch("skill")
                               }}
@@ -1034,11 +1034,11 @@ const page = () => {
                               }
                          >
                               <div>Compétenses </div>
-                              <div className={` absolute -top-2.5 -right-1 w-6 h-6 flex justify-center items-center rounded-full p-1 font-bricolage_grotesque text-[18px] ${filter === "skill" ? "bg-krono-700/70 text-krono-0" : "bg-krono-100/25"} `} >
+                              <div className={` absolute -top-2.5 -right-1 w-6 h-6 flex justify-center items-center rounded-full p-1 font-bricolage_grotesque text-[18px] ${filter === "skill" ? "bg-krono-navy-700/70 text-krono-white" : "bg-krono-amber-400/25"} `} >
                                    {existingSkills.length}
                               </div>
                          </button>                         
-                         <button type="button" className={` relative rounded-lg text-[14px] p-1.5 bgkrono-700/65 backdrop-blur-[1px] button cursor-pointer border[1.3px] ${filter === "interest" ? " borderkrono-100/90 textkrono-100/90 bg-krono-100/80 text-krono-750 font-semibold" : "bg-krono-700/65 bordertransparent"} `}
+                         <button type="button" className={` relative rounded-lg text-[14px] p-1.5 bgkrono-700/65 backdrop-blur-[1px] button cursor-pointer border[1.3px] ${filter === "interest" ? " borderkrono-100/90 textkrono-100/90 bg-krono-amber-400/80 text-krono-navy-800 font-semibold" : "bg-krono-navy-700/65 bordertransparent"} `}
                               onClick={()=>{setFilter("interest");
                                    handleSearch("interest")
                               }}
@@ -1048,11 +1048,11 @@ const page = () => {
                               }
                          >
                               <div>Centres d'intérêt</div>
-                              <div className={` absolute -top-2.5 -right-1 w-6 h-6 flex justify-center items-center rounded-full p-1 font-bricolage_grotesque text-[18px] ${filter === "interest" ? "bg-krono-700/70 text-krono-0" : "bg-krono-100/25"} `} >
+                              <div className={` absolute -top-2.5 -right-1 w-6 h-6 flex justify-center items-center rounded-full p-1 font-bricolage_grotesque text-[18px] ${filter === "interest" ? "bg-krono-navy-700/70 text-krono-white" : "bg-krono-amber-400/25"} `} >
                                    {existingInterests.length}
                               </div>
                          </button>                         
-                         <button type="button" className={` relative rounded-lg text-[14px] p-1.5 bgkrono-700/65 backdrop-blur-[1px] button cursor-pointer border[1.3px] ${filter === "language" ? " borderkrono-100/90 textkrono-100/90 bg-krono-100/80 text-krono-750 font-semibold" : "bg-krono-700/65 bordertransparent"} `}
+                         <button type="button" className={` relative rounded-lg text-[14px] p-1.5 bgkrono-700/65 backdrop-blur-[1px] button cursor-pointer border[1.3px] ${filter === "language" ? " borderkrono-100/90 textkrono-100/90 bg-krono-amber-400/80 text-krono-navy-800 font-semibold" : "bg-krono-navy-700/65 bordertransparent"} `}
                               onClick={()=>{setFilter("language");
                                    handleSearch("language")
                               }}
@@ -1062,11 +1062,11 @@ const page = () => {
                               }
                          >
                               <div>Langues </div>
-                              <div className={` absolute -top-2.5 -right-1 w-6 h-6 flex justify-center items-center rounded-full p-1 font-bricolage_grotesque text-[18px] ${filter === "language" ? "bg-krono-700/70 text-krono-0" : "bg-krono-100/25"} `} >
+                              <div className={` absolute -top-2.5 -right-1 w-6 h-6 flex justify-center items-center rounded-full p-1 font-bricolage_grotesque text-[18px] ${filter === "language" ? "bg-krono-navy-700/70 text-krono-white" : "bg-krono-amber-400/25"} `} >
                                    {existingLanguages.length}
                               </div>
                          </button>                         
-                         <button type="button" className={` relative rounded-lg text-[14px] p-1.5 bgkrono-700/65 backdrop-blur-[1px] button cursor-pointer border[1.3px] ${filter === "unused" ? " borderkrono-100/90 textkrono-100/90 bg-krono-100/80 text-krono-750 font-semibold" : "bg-krono-700/65 bordertransparent"} `}
+                         <button type="button" className={` relative rounded-lg text-[14px] p-1.5 bgkrono-700/65 backdrop-blur-[1px] button cursor-pointer border[1.3px] ${filter === "unused" ? " borderkrono-100/90 textkrono-100/90 bg-krono-amber-400/80 text-krono-navy-800 font-semibold" : "bg-krono-navy-700/65 bordertransparent"} `}
                               onClick={()=>{
                                    setFilter("unused");
                                    // const unUsedVault:Record<string, any>[] = [];
@@ -1101,17 +1101,17 @@ const page = () => {
                               }
                          >
                               <div>Inutilisés</div>
-                              <div className={` absolute -top-2.5 -right-1 w-6 h-6 flex justify-center items-center rounded-full p-1 font-bricolage_grotesque text-[18px] ${filter === "unused" ? "bg-krono-700/65 text-krono-0" : "bg-krono-100/25"} `} >
+                              <div className={` absolute -top-2.5 -right-1 w-6 h-6 flex justify-center items-center rounded-full p-1 font-bricolage_grotesque text-[18px] ${filter === "unused" ? "bg-krono-navy-700/65 text-krono-white" : "bg-krono-amber-400/25"} `} >
                                    {unUsedVault.length}
                               </div>
                          </button>
 
-                         <div className=" absolute top-px -left-1 w-8 h-8 rounded-full blur-[28px] opacity0 bg-radial from-krono-100/84 to-transparent z-0 " />
-                         <div className=" absolute top-px -right-1 w-8 h-8 rounded-full blur-[28px] opacity0 bg-radial from-krono-100/84 to-transparent z-0 " />
-                         <div className=" absolute -bottom-16 right-0 w-full h-15 rounded-full blur-[46px] opacity0 bg-radial from-krono-100/88 to-transparent z-0 " />                    
+                         <div className=" absolute top-px -left-1 w-8 h-8 rounded-full blur-[28px] opacity0 bg-radial from-krono-amber-400/84 to-transparent z-0 " />
+                         <div className=" absolute top-px -right-1 w-8 h-8 rounded-full blur-[28px] opacity0 bg-radial from-krono-amber-400/84 to-transparent z-0 " />
+                         <div className=" absolute -bottom-16 right-0 w-full h-15 rounded-full blur-[46px] opacity0 bg-radial from-krono-amber-400/88 to-transparent z-0 " />                    
                     </div>
                     
-                    <div className=' shrink-0 max-md:w-full md:w-[80%] max-h-[67vh] grid grid-cols-3 max-[580px]:grid-cols-1 max-[1152px]:min-[580px]:grid-cols-2 justifystart itemscenter gap-4 mt-1 mb-3 p-3 overflow-auto snap-y snap-mandatory bg-krono-700/35 border-[1.3px] border-krono-700/90 rounded-lg  ' >
+                    <div className=' shrink-0 max-md:w-full md:w-[80%] max-h-[67vh] grid grid-cols-3 max-[580px]:grid-cols-1 max-[1152px]:min-[580px]:grid-cols-2 justifystart itemscenter gap-4 mt-1 mb-3 p-3 overflow-auto snap-y snap-mandatory bg-krono-navy-700/35 border-[1.3px] border-krono-navy-700/90 rounded-lg  ' >
                         { !loading 
                               ? ( filteredVault.length > 0 
                                    ? filteredVault.map((vlt, i) => {          
@@ -1132,9 +1132,9 @@ const page = () => {
                                         };
 
                                         return (                  
-                                             <div key={`${vlt.id}_${i}`} className=' group shrink-0 relative h-60 flex flex-col gap-2.5 justify-between items-satrt bg-slate-700/80 border-[1.5px]border-krono-700 rounded-2xl hover:-translate-y-1 duration-300 ease overflow-hidden '>
+                                             <div key={`${vlt.id}_${i}`} className=' group shrink-0 relative h-60 flex flex-col gap-2.5 justify-between items-satrt bg-slate-700/80 border-[1.5px]border-krono-navy-700 rounded-2xl hover:-translate-y-1 duration-300 ease overflow-hidden '>
                                                   <div className=" w-full flex flex-col gap-2 p-2 rounded-t-2xl z-10 ">
-                                                       <div className=' w-fit py-0.75 px-1.25 bg-krono-100/20 border-[1.3px]border-krono-100/90 text-[12px] text-krono-100/80 uppercase rounded-lg  '> 
+                                                       <div className=' w-fit py-0.75 px-1.25 bg-krono-amber-400/20 border-[1.3px]border-krono-amber-400/90 text-[12px] text-krono-amber-400/80 uppercase rounded-lg  '> 
                                                             {vlt.type === "xp" && (<div className=' flex flex-row gap-2 justify-center items-center '><Briefcase size={16} strokeWidth={1.5} /> Expérience</div>)}
                                                             {vlt.type === "education" && (<div className=' flex flex-row gap-2 '><GraduationCap size={16} strokeWidth={1.5} /> Formation</div>)}
                                                             {vlt.type === "skill" && (<div className=' flex flex-row gap-2 '><Wrench size={16} strokeWidth={1.5} /> Compétence</div>)}
@@ -1156,13 +1156,13 @@ const page = () => {
                                                                            : vlt.type === "interest" 
                                                                                 ? vlt?.meta_data.map((int:any, i:number)=>{
                                                                                      return (
-                                                                                          <span key={`${int}_${i}`} className=" text-nowrap bg-krono-700 p-1.5 rounded-xl ">
+                                                                                          <span key={`${int}_${i}`} className=" text-nowrap bg-krono-navy-700 p-1.5 rounded-xl ">
                                                                                                {int}
                                                                                           </span>
                                                                                           )  
                                                                                      })
                                                                                 : (
-                                                                                     <span className=" text-nowrap text-[13px] bg-krono-700 p-1.25 rounded-xl ">
+                                                                                     <span className=" text-nowrap text-[13px] bg-krono-navy-700 p-1.25 rounded-xl ">
                                                                                           {vlt.name} • {vlt.level}
                                                                                      </span>
                                                                                 )                                                                           
@@ -1171,16 +1171,16 @@ const page = () => {
                                                        </div>
                                                        
                                                        <div className=' w-full flex flex-col justify-start items-start gap-2 '>
-                                                            <div className=" text-[13px] text-krono-600 " >Utilisé dans: </div>
+                                                            <div className=" text-[13px] text-krono-gray-500 " >Utilisé dans: </div>
 
                                                             {spaces.every(s=>!spaceUsed(s))
                                                                  ?(
                                                                       <div key={`${vlt.created_at}_div_${i}`} 
                                                                            className=" w-full flex flex-col justify-center items-start gap-2 "
                                                                       >
-                                                                           <div className=" w-[70%] h-1.25 bg-krono-400/15 rounded-2xl p-px " />
-                                                                           <div className=" w-[90%] h-1.25 bg-krono-400/15 rounded-2xl p-px " />
-                                                                           <div className=" w-[60%] h-1.25 bg-krono-400/15 rounded-2xl p-px " />
+                                                                           <div className=" w-[70%] h-1.25 bg-krono-red-500/15 rounded-2xl p-px " />
+                                                                           <div className=" w-[90%] h-1.25 bg-krono-red-500/15 rounded-2xl p-px " />
+                                                                           <div className=" w-[60%] h-1.25 bg-krono-red-500/15 rounded-2xl p-px " />
                                                                       </div>
                                                                  )
 
@@ -1190,11 +1190,11 @@ const page = () => {
                                                                       // if (spaceUsed(s)) {
                                                                            return (
                                                                                 <div key={`${vlt.created_at}_div_${idx}`} 
-                                                                                     className=" flex justify-center items-center gap-2 bg-krono-700/85 border-[1.3px] border-krono-700 rounded-xl p-1.5 text-[13px] text-nowrap "
+                                                                                     className=" flex justify-center items-center gap-2 bg-krono-navy-700/85 border-[1.3px] border-krono-navy-700 rounded-xl p-1.5 text-[13px] text-nowrap "
                                                                                 >
                                                                                      <div className={` isolate relative`}>
-                                                                                          <span className={` absolute top-1/2 -translate-y-1/2 left-1/2 -translate-x-1/2 w-1.5 h-1.5 rounded-full z-0 bg-krono-200/80 `} />
-                                                                                          <span className={` absolute top-1/2 -translate-y-1/2 left-1/2 -translate-x-1/2 w-2.5 h-2.5 rounded-full z-10 bg-krono-200/50 `} />
+                                                                                          <span className={` absolute top-1/2 -translate-y-1/2 left-1/2 -translate-x-1/2 w-1.5 h-1.5 rounded-full z-0 bg-krono-emerald-500/80 `} />
+                                                                                          <span className={` absolute top-1/2 -translate-y-1/2 left-1/2 -translate-x-1/2 w-2.5 h-2.5 rounded-full z-10 bg-krono-emerald-500/50 `} />
                                                                                      </div>
 
                                                                                      <div className=' fontmedium ' >
@@ -1209,15 +1209,15 @@ const page = () => {
                                                        </div>
                                                   </div>
 
-                                                  <div className=' w-full h-15 flex flex-row justify-between items-center gap-3 p-2 text-[12px] rounded-b-2xl bg-krono-925/45 z-10 '>
-                                                       <div className=' text-[11px] text-krono-600 '>
+                                                  <div className=' w-full h-15 flex flex-row justify-between items-center gap-3 p-2 text-[12px] rounded-b-2xl bg-krono-navy-900/45 z-10 '>
+                                                       <div className=' text-[11px] text-krono-gray-500 '>
                                                             {formatDate(vlt.created_at, vlt.updated_at, undefined, "créé ", "modifié ", true, undefined, true)}
                                                        </div>
 
                                                        <Modal 
                                                             buttonClassName=""
                                                             buttonContent={
-                                                                 <button key={`${vlt.created_at}_button_${i}`} className=' bg-slate-700/75 text-krono-100/80 flex gap-1.5 rounded-lg p-1.5 button cursor-pointer '
+                                                                 <button key={`${vlt.created_at}_button_${i}`} className=' bg-slate-700/75 text-krono-amber-400/80 flex gap-1.5 rounded-lg p-1.5 button cursor-pointer '
                                                                       onClick={()=>{
                                                                            setSpaceSelected(prev=> [...prev, ...spaces.filter(sp=> spaceUsed(sp))])
                                                                       }}
@@ -1231,13 +1231,13 @@ const page = () => {
                                                             }}
                                                             modalBackgroundActions={handleClose}
                                                        >
-                                                            <div className=' w-[60vw] h-[65vh] max-md:w-[88vw] max-mdh-[88vh] flex flex-col justify-start items-center gap-3 max-[485px]:gap-2 max-[485px]:px-2 max-[485px]:pb-2 max-[485px]:pt-8 p-4 bg-krono-950/10 backdrop-blur-sm text-krono-10 border-[1.5px] border-krono-700/90 rounded-2xl overflow-auto snap-y snap-mandatory ' >
-                                                                 <div className=' text-[16px] font-medium text-center ' >Lié cette ressource (<span className=" text-krono-100" >{vlt?.title}</span>) à d'autre espaces</div>
+                                                            <div className=' w-[60vw] h-[65vh] max-md:w-[88vw] max-mdh-[88vh] flex flex-col justify-start items-center gap-3 max-[485px]:gap-2 max-[485px]:px-2 max-[485px]:pb-2 max-[485px]:pt-8 p-4 bg-krono-navy-1000/10 backdrop-blur-sm text-krono-gray-200 border-[1.5px] border-krono-navy-700/90 rounded-2xl overflow-auto snap-y snap-mandatory ' >
+                                                                 <div className=' text-[16px] font-medium text-center ' >Lié cette ressource (<span className=" text-krono-amber-400" >{vlt?.title}</span>) à d'autre espaces</div>
 
                                                                  <div className=' w-full h-full flex flex-col justify-start items-center gap-3 overflow-auto snap-y snap-mandatory '  >
                                                                       {spaces.map(sp=>{
                                                                            return (
-                                                                                <button type="button" key={`${sp?.created_at}_${i}`} className=' group w-full flex flex-row justify-between items-center gap-3 p-2 bg-krono-700/50 border-[1.3px] border-krono-700 rounded-lg cursor-pointer ' 
+                                                                                <button type="button" key={`${sp?.created_at}_${i}`} className=' group w-full flex flex-row justify-between items-center gap-3 p-2 bg-krono-navy-700/50 border-[1.3px] border-krono-navy-700 rounded-lg cursor-pointer ' 
                                                                                      onClick={()=>{
                                                                                           setSpaceSelected(prev=> !prev.includes(sp) ? [...prev, sp] : [...prev.filter(p=>p.id !== sp.id)])
                                                                                      }}
@@ -1247,8 +1247,8 @@ const page = () => {
                                                                                      </div> 
                                                                                      
                                                                                      <div className={` isolate relative w-6 h-6`}>
-                                                                                          <span className={` absolute top-1/2 -translate-y-1/2 left-1/2 -translate-x-1/2 w-2.5 h-2.5 rounded-full transition-all duration-300 ease z-0 ${spaceSelected.map(s=>s.id).includes(sp.id) ? "bg-krono-200/80" : "bg-krono-600/80" }`} />
-                                                                                          <span className={` absolute top-1/2 -translate-y-1/2 left-1/2 -translate-x-1/2 w-4.5 h-4.5 rounded-full transition-all duration-300 ease group-active:animate-ping z-10 ${spaceSelected.map(s=>s.id).includes(sp.id) ? "bg-krono-200/80" : "bg-krono-600/85" }`} />
+                                                                                          <span className={` absolute top-1/2 -translate-y-1/2 left-1/2 -translate-x-1/2 w-2.5 h-2.5 rounded-full transition-all duration-300 ease z-0 ${spaceSelected.map(s=>s.id).includes(sp.id) ? "bg-krono-emerald-500/80" : "bg-krono-gray-500/80" }`} />
+                                                                                          <span className={` absolute top-1/2 -translate-y-1/2 left-1/2 -translate-x-1/2 w-4.5 h-4.5 rounded-full transition-all duration-300 ease group-active:animate-ping z-10 ${spaceSelected.map(s=>s.id).includes(sp.id) ? "bg-krono-emerald-500/80" : "bg-krono-gray-500/85" }`} />
                                                                                      </div>
                                                                                 </button> 
                                                                            )
@@ -1256,7 +1256,7 @@ const page = () => {
                                                                  </div> 
 
                                                                  <div className=' w-full flex flex-row justify-end items-center gap-4 text-[14px] font-semibold mt-3 '>
-                                                                      <button type='button' className=' bg-krono-100/15 hover:bg-krono-100/30 border-[1.3px]border-transparenthover:border-red-500/75 hover:text-white text-krono-100/80 py-2 px-4 rounded-xl cursor-pointer button ' 
+                                                                      <button type='button' className=' bg-krono-amber-400/15 hover:bg-krono-amber-400/30 border-[1.3px]border-transparenthover:border-red-500/75 hover:text-white text-krono-amber-400/80 py-2 px-4 rounded-xl cursor-pointer button ' 
                                                                            onClick={()=>{
                                                                                 handleClose();
                                                                            }}
@@ -1275,7 +1275,7 @@ const page = () => {
                                                                                 loading ? {pointerEvents: 'none', opacity: 0.5} : {}
                                                                            }
                                                                       >
-                                                                           <Link size={18} strokeWidth={2} className=" text-krono-100/90" /> Lier
+                                                                           <Link size={18} strokeWidth={2} className=" text-krono-amber-400/90" /> Lier
                                                                       </button>
                                                                  </div>                       
                                                             </div>                       
@@ -1287,7 +1287,7 @@ const page = () => {
                                                                       triggerContent={
                                                                            <button 
                                                                                 type='button'
-                                                                                className=' rounded-lg p-1.5 bg-krono-250/30 backdrop-blur-[2px] cursor-pointer hover:border-krono-250/90 active:border-krono-250/90 border-krono-250/75 border-[1.3px] text-krono-0/70 hover:text-krono-0 hover:scale-105 button ' 
+                                                                                className=' rounded-lg p-1.5 bg-krono-blue-500/30 backdrop-blur-[2px] cursor-pointer hover:border-krono-blue-500/90 active:border-krono-blue-500/90 border-krono-blue-500/75 border-[1.3px] text-krono-white/70 hover:text-krono-white hover:scale-105 button ' 
                                                                                 onClick={()=>{ 
                                                                                 }}
                                                                            >
@@ -1310,7 +1310,7 @@ const page = () => {
                                                                       buttonContent ={
                                                                            <button 
                                                                                 type='button'
-                                                                                className=' rounded-lg p-1.5 bg-krono-250/30 backdrop-blur-[2px] cursor-pointer hover:border-krono-250/90 active:border-krono-250/90 border-krono-250/75 border-[1.3px] text-krono-0/70 hover:text-krono-0 hover:scale-105 button ' 
+                                                                                className=' rounded-lg p-1.5 bg-krono-blue-500/30 backdrop-blur-[2px] cursor-pointer hover:border-krono-blue-500/90 active:border-krono-blue-500/90 border-krono-blue-500/75 border-[1.3px] text-krono-white/70 hover:text-krono-white hover:scale-105 button ' 
                                                                                 onClick={()=>{
                                                                                      vlt.type === "xp"
                                                                                           ? setNewXP(vlt)
@@ -1334,7 +1334,7 @@ const page = () => {
                                                                            setOpenUpdateModals(prev => ({...prev, [vlt.id]: isOpen}));
                                                                       }}
                                                                  >
-                                                                      <div className=' slide-bottom w-[65vw] h-[60vh] max-md:w-[90vw] max-md:h-[70vh] flex flex-col justify-start items-center gap-3 p-4 bg-krono-950/10 backdrop-blur-sm text-krono-10 border-[1.5px] border-krono-700/90 rounded-2xl overflow-autosnap-y snap-mandatory transition-all duration-300 ease-cubic-bezier '
+                                                                      <div className=' slide-bottom w-[65vw] h-[60vh] max-md:w-[90vw] max-md:h-[70vh] flex flex-col justify-start items-center gap-3 p-4 bg-krono-navy-1000/10 backdrop-blur-sm text-krono-gray-200 border-[1.5px] border-krono-navy-700/90 rounded-2xl overflow-autosnap-y snap-mandatory transition-all duration-300 ease-cubic-bezier '
                                                                            style={{scrollbarWidth: "none"}}
                                                                       >
                                                                            <div className=' text-center text-[16px] text-amber-500/90 w-full fontmedium '>Modifier ✏️</div>
@@ -1358,10 +1358,10 @@ const page = () => {
                                                                                                     setNewEngagement(prev => ({...prev, type: newType}));
                                                                                                }}
                                                                                                dropdownClassName={"w-[18rem]max-md: w-full flex flex-row justify-center items-center "}
-                                                                                               triggerClassName={" w-full flex flex-row justify-between items-center gap-2 text-[14px] bg-krono-700/30 border-[1.5px] border-krono-700/90 p-1.5 rounded-lg cursor-pointer transition duration-300 ease"}
-                                                                                               ulClassName={"slide-bottom h-[9rem] top-full w-full flex flex-col gap-1 bg-krono-750/40 rounded-lg shadow-black/35 shadow-[0_5px_12px_-1px] shadowlg p-1 overflow-y-auto scroll-auto scrollbar-thin scrollbar-thumb-krono-600/50 scrollbar-track-krono-700/50 "}
-                                                                                               liClassName={" w-full justify-between bg-krono-250/10 p-1.5 text-[12px] border-[1.8px] border-transparent hover:border-krono-10/30 rounded-lg transition duration-300 esae "}
-                                                                                               liSelectedClassName={" w-full justify-between bg-krono-250/25 p-1.5 text-[13px] rounded-lg transition duration-300 esae "}
+                                                                                               triggerClassName={" w-full flex flex-row justify-between items-center gap-2 text-[14px] bg-krono-navy-700/30 border-[1.5px] border-krono-navy-700/90 p-1.5 rounded-lg cursor-pointer transition duration-300 ease"}
+                                                                                               ulClassName={"slide-bottom h-[9rem] top-full w-full flex flex-col gap-1 bg-krono-navy-800/40 rounded-lg shadow-black/35 shadow-[0_5px_12px_-1px] shadowlg p-1 overflow-y-auto scroll-auto scrollbar-thin scrollbar-thumb-krono-gray-500/50 scrollbar-track-krono-navy-700/50 "}
+                                                                                               liClassName={" w-full justify-between bg-krono-blue-500/10 p-1.5 text-[12px] border-[1.8px] border-transparent hover:border-krono-gray-200/30 rounded-lg transition duration-300 esae "}
+                                                                                               liSelectedClassName={" w-full justify-between bg-krono-blue-500/25 p-1.5 text-[13px] rounded-lg transition duration-300 esae "}
                                                                                           />
                                                                                      </label>
 
@@ -1371,7 +1371,7 @@ const page = () => {
                                                                                                type='text' 
                                                                                                id='organization'
                                                                                                placeholder='StarkCorp'
-                                                                                               className=' w-full focus:border-krono-700/95 focus:outline-0 border-[1.8px] border-krono-700/60 p-1.5 rounded-xl text-[15px] font-medium placeholder:font-normal '
+                                                                                               className=' w-full focus:border-krono-navy-700/95 focus:outline-0 border-[1.8px] border-krono-navy-700/60 p-1.5 rounded-xl text-[15px] font-medium placeholder:font-normal '
                                                                                                required
                                                                                                value={newEngagement["organization"] || ""}
                                                                                                onChange={(e) => {
@@ -1391,7 +1391,7 @@ const page = () => {
                                                                                                type='text' 
                                                                                                id='title'
                                                                                                placeholder='Ingénieur en propulsion'
-                                                                                               className=' w-full focus:border-krono-700/95 focus:outline-0 border-[1.8px] border-krono-700/60 p-1.5 rounded-xl text-[15px] font-medium placeholder:font-normal '
+                                                                                               className=' w-full focus:border-krono-navy-700/95 focus:outline-0 border-[1.8px] border-krono-navy-700/60 p-1.5 rounded-xl text-[15px] font-medium placeholder:font-normal '
                                                                                                required
                                                                                                value={newEngagement["title"] || ""}
                                                                                                onChange={(e) => {
@@ -1411,7 +1411,7 @@ const page = () => {
                                                                                                type='text' 
                                                                                                id='role'
                                                                                                placeholder='Mener des recherches sur les moteurs à propulsion ionique'
-                                                                                               className=' w-full focus:border-krono-700/95 focus:outline-0 border-[1.8px] border-krono-700/60 p-1.5 rounded-xl text-[15px] font-medium placeholder:font-normal '
+                                                                                               className=' w-full focus:border-krono-navy-700/95 focus:outline-0 border-[1.8px] border-krono-navy-700/60 p-1.5 rounded-xl text-[15px] font-medium placeholder:font-normal '
                                                                                                required
                                                                                                value={newXP["role"] || ""}
                                                                                                onChange={(e) => {
@@ -1429,7 +1429,7 @@ const page = () => {
                                                                                                                                                                               
                                                                                           <RangeMonthsDropDown
                                                                                                triggerContent={
-                                                                                                    <div className=' flex justify-between items-center gap-4 font-medium w-full text-[15px] focus:border-krono-600/30 border-[1.5px] border-krono-600/10 p-1.5 rounded-xl button cursor-pointer '
+                                                                                                    <div className=' flex justify-between items-center gap-4 font-medium w-full text-[15px] focus:border-krono-gray-500/30 border-[1.5px] border-krono-gray-500/10 p-1.5 rounded-xl button cursor-pointer '
                                                                                                          // onClick={(e)=>{
                                                                                                          //      e.preventDefault();
                                                                                                          //      const content1 = e.currentTarget.lastChild as HTMLDivElement;
@@ -1477,7 +1477,7 @@ const page = () => {
                                                                                           <textarea 
                                                                                                id='description'
                                                                                                placeholder={`• Développement de...\n• Optimisation de...\n• Mise en place...`}
-                                                                                               className=' font-medium w-full text-[15px] focus:border-krono-700/95 focus:outline-0 border-[1.8px] border-krono-700/60 p-1.5 rounded-xl placeholder:font-normal placeholder:text-[15px] '
+                                                                                               className=' font-medium w-full text-[15px] focus:border-krono-navy-700/95 focus:outline-0 border-[1.8px] border-krono-navy-700/60 p-1.5 rounded-xl placeholder:font-normal placeholder:text-[15px] '
                                                                                                // rows={4} 
                                                                                                required
                                                                                                value={newEngagement["description"] || ""}
@@ -1527,7 +1527,7 @@ const page = () => {
                                                                                                type='text' 
                                                                                                id='company'
                                                                                                placeholder='StarkCorp'
-                                                                                               className=' w-full focus:border-krono-700/95 focus:outline-0 border-[1.8px] border-krono-700/60 p-1.5 rounded-xl text-[15px] font-medium placeholder:font-normal '
+                                                                                               className=' w-full focus:border-krono-navy-700/95 focus:outline-0 border-[1.8px] border-krono-navy-700/60 p-1.5 rounded-xl text-[15px] font-medium placeholder:font-normal '
                                                                                                required
                                                                                                value={newXP["company"] || ""}
                                                                                                onChange={(e) => {
@@ -1549,7 +1549,7 @@ const page = () => {
                                                                                                type='text' 
                                                                                                id='job'
                                                                                                placeholder='Ingénieur en propulsion'
-                                                                                               className=' w-full focus:border-krono-700/95 focus:outline-0 border-[1.8px] border-krono-700/60 p-1.5 rounded-xl text-[15px] font-medium placeholder:font-normal '
+                                                                                               className=' w-full focus:border-krono-navy-700/95 focus:outline-0 border-[1.8px] border-krono-navy-700/60 p-1.5 rounded-xl text-[15px] font-medium placeholder:font-normal '
                                                                                                required
                                                                                                value={newXP["title"] || ""}
                                                                                                onChange={(e) => {
@@ -1571,7 +1571,7 @@ const page = () => {
                                                                                                type='text' 
                                                                                                id='xp_location'
                                                                                                placeholder=' StarkCorp Avenue'
-                                                                                               className=' w-full focus:border-krono-700/95 focus:outline-0 border-[1.8px] border-krono-700/60 p-1.5 rounded-xl text-[15px] font-medium placeholder:font-normal '
+                                                                                               className=' w-full focus:border-krono-navy-700/95 focus:outline-0 border-[1.8px] border-krono-navy-700/60 p-1.5 rounded-xl text-[15px] font-medium placeholder:font-normal '
                                                                                                required
                                                                                                value={newXP["location"] || ""}
                                                                                                onChange={(e) => {
@@ -1589,7 +1589,7 @@ const page = () => {
                                                                                      <div className={`relative mdcol-span-2 rangeMonthsContainer `}>
                                                                                           <div className=' flex pl-1 mb-0.5 text-[13px] uppercase '><span>Période</span><p className=' text-red-400 font-bold'>&nbsp; *</p></div>
                                                                                           
-                                                                                          {/* <div className=' flex justify-between items-center gap-4 font-medium w-full text-[15px] focus:border-krono-700/95 border-[1.8px] border-krono-700/60 p-1.5 rounded-xl button cursor-pointer '
+                                                                                          {/* <div className=' flex justify-between items-center gap-4 font-medium w-full text-[15px] focus:border-krono-navy-700/95 border-[1.8px] border-krono-navy-700/60 p-1.5 rounded-xl button cursor-pointer '
                                                                                                onClick={()=>{
                                                                                                     setIsOpenRM(prev => ({...prev, [vlt.id]: prev[vlt.id] !== undefined ? !prev[vlt.id] : true}));
                                                                                                }}                                                                                                         
@@ -1630,7 +1630,7 @@ const page = () => {
                                                                                           
                                                                                           <RangeMonthsDropDown
                                                                                                triggerContent={
-                                                                                                    <div className=' flex justify-between items-center gap-4 font-medium w-full text-[15px] focus:border-krono-600/30 border-[1.5px] border-krono-600/10 p-1.5 rounded-xl button cursor-pointer '
+                                                                                                    <div className=' flex justify-between items-center gap-4 font-medium w-full text-[15px] focus:border-krono-gray-500/30 border-[1.5px] border-krono-gray-500/10 p-1.5 rounded-xl button cursor-pointer '
                                                                                                          // onClick={(e)=>{
                                                                                                          //      e.preventDefault();
                                                                                                          //      const content1 = e.currentTarget.lastChild as HTMLDivElement;
@@ -1680,7 +1680,7 @@ const page = () => {
                                                                                           <textarea 
                                                                                                id='description'
                                                                                                placeholder={`• Développement de...\n• Optimisation de...\n• Mise en place...`}
-                                                                                               className=' font-medium w-full text-[15px] focus:border-krono-700/95 focus:outline-0 border-[1.8px] border-krono-700/60 p-1.5 rounded-xl placeholder:font-normal placeholder:text-[15px] '
+                                                                                               className=' font-medium w-full text-[15px] focus:border-krono-navy-700/95 focus:outline-0 border-[1.8px] border-krono-navy-700/60 p-1.5 rounded-xl placeholder:font-normal placeholder:text-[15px] '
                                                                                                // rows={4} 
                                                                                                required
                                                                                                value={newXP["description"] || ""}
@@ -1744,7 +1744,7 @@ const page = () => {
                                                                                                type='text' 
                                                                                                id='school'
                                                                                                placeholder='42'
-                                                                                               className=' w-full focus:border-krono-700/95 focus:outline-0 border-[1.8px] border-krono-700/60 p-1.5 rounded-xl text-[15px] font-medium placeholder:font-normal '
+                                                                                               className=' w-full focus:border-krono-navy-700/95 focus:outline-0 border-[1.8px] border-krono-navy-700/60 p-1.5 rounded-xl text-[15px] font-medium placeholder:font-normal '
                                                                                                required
                                                                                                value={newEducation["school"] || ""}
                                                                                                onChange={(e) => {
@@ -1763,7 +1763,7 @@ const page = () => {
                                                                                                type='text' 
                                                                                                id='degree'
                                                                                                placeholder={`${!newEducation["is_certification"] ? 'Licence' : "AWS"}`}
-                                                                                               className=' w-full focus:border-krono-700/95 focus:outline-0 border-[1.8px] border-krono-700/60 p-1.5 rounded-xl text-[15px] font-medium placeholder:font-normal '
+                                                                                               className=' w-full focus:border-krono-navy-700/95 focus:outline-0 border-[1.8px] border-krono-navy-700/60 p-1.5 rounded-xl text-[15px] font-medium placeholder:font-normal '
                                                                                                required
                                                                                                value={newEducation["degree"] || ""}
                                                                                                onChange={(e) => {
@@ -1783,7 +1783,7 @@ const page = () => {
                                                                                                     type='text' 
                                                                                                     id='college'
                                                                                                     placeholder='Univ'
-                                                                                                    className=' w-full focus:border-krono-700/95 focus:outline-0 border-[1.8px] border-krono-700/60 p-1.5 rounded-xl text-[15px] font-medium placeholder:font-normal '
+                                                                                                    className=' w-full focus:border-krono-navy-700/95 focus:outline-0 border-[1.8px] border-krono-navy-700/60 p-1.5 rounded-xl text-[15px] font-medium placeholder:font-normal '
                                                                                                     value={newEducation["college"] || ""}
                                                                                                     onChange={(e) => {
                                                                                                          setNewEducation({...newEducation, ["college"]: e.target.value});
@@ -1801,14 +1801,14 @@ const page = () => {
                                                                                                if (!newEducation.obtaining_year) {
                                                                                                     toast.error("Veuillez remplir le champs Année d'obtention!");
                                                                                                     const child = e.currentTarget.lastElementChild?.firstElementChild;
-                                                                                                    child?.classList.add("border-krono-400/65");
-                                                                                                    child?.classList.remove("border-krono-700/90");
+                                                                                                    child?.classList.add("border-krono-red-500/65");
+                                                                                                    child?.classList.remove("border-krono-navy-700/90");
                                                                                                }
                                                                                           }}
                                                                                           onFocus={(e) => {
                                                                                                const child = e.currentTarget.lastElementChild?.firstElementChild;
-                                                                                               child?.classList.remove("border-krono-400/65");
-                                                                                               child?.classList.add("border-krono-700/90");
+                                                                                               child?.classList.remove("border-krono-red-500/65");
+                                                                                               child?.classList.add("border-krono-navy-700/90");
                                                                                           }}
                                                                                      >
                                                                                           <div className=' flex pl-1 mb-0.5 text-[13px] uppercase '><span className=' tracking-widest'>Année d'obtention</span><p className=' text-red-400 font-bold'>&nbsp; *</p></div>
@@ -1816,7 +1816,7 @@ const page = () => {
                                                                                                type='number' 
                                                                                                id='obtaining_year'
                                                                                                placeholder=' 0000'
-                                                                                               className=' w-full focus:border-krono-700/95 focus:outline-0 border-[1.8px] border-krono-700/60 p-1.5 rounded-xl text-[15px] font-medium placeholder:font-normal '
+                                                                                               className=' w-full focus:border-krono-navy-700/95 focus:outline-0 border-[1.8px] border-krono-navy-700/60 p-1.5 rounded-xl text-[15px] font-medium placeholder:font-normal '
                                                                                                required                                                                                                  
                                                                                                value={newEducation["obtaining_year"] || new Date().getFullYear()}
                                                                                                onChange={(e) => {
@@ -1835,10 +1835,10 @@ const page = () => {
                                                                                                     setNewEducation(prev => ({...prev, ["obtaining_year"]: new Date(`${selected}-01-01`)}) );
                                                                                                }}
                                                                                                dropdownClassName={"w-full flex flex-row justify-center items-center "}
-                                                                                               triggerClassName={" w-full flex flex-row justify-between items-center gap-2 text-[14px] bg-krono-700/30 border-[1.5px] border-krono-700/90 p-1.5 rounded-lg cursor-pointer transition duration-300 ease"}
-                                                                                               ulClassName={"slide-top h-[8rem] bottom-full w-full flex flex-col justify-start items-start gap-1 bg-krono-700/82 rounded-lg shadow-black/35 shadow-[0_5px_12px_-1px] shadowlg p-1 overflow-y-auto scroll-auto scrollbar-thin scrollbar-thumb-krono-600/50 scrollbar-track-krono-700/50 "}
-                                                                                               liClassName={" w-full justify-between bg-krono-750/30 p-1.5 text-[13px] border-[1.8px] border-transparent hover:border-krono-10/30 rounded-lg transition duration-300 esae "}
-                                                                                               liSelectedClassName={" w-full justify-between bg-krono-750/50 p-1.5 text-[14px] rounded-lg transition duration-300 esae "}
+                                                                                               triggerClassName={" w-full flex flex-row justify-between items-center gap-2 text-[14px] bg-krono-navy-700/30 border-[1.5px] border-krono-navy-700/90 p-1.5 rounded-lg cursor-pointer transition duration-300 ease"}
+                                                                                               ulClassName={"slide-top h-[8rem] bottom-full w-full flex flex-col justify-start items-start gap-1 bg-krono-navy-700/82 rounded-lg shadow-black/35 shadow-[0_5px_12px_-1px] shadowlg p-1 overflow-y-auto scroll-auto scrollbar-thin scrollbar-thumb-krono-gray-500/50 scrollbar-track-krono-navy-700/50 "}
+                                                                                               liClassName={" w-full justify-between bg-krono-navy-800/30 p-1.5 text-[13px] border-[1.8px] border-transparent hover:border-krono-gray-200/30 rounded-lg transition duration-300 esae "}
+                                                                                               liSelectedClassName={" w-full justify-between bg-krono-navy-800/50 p-1.5 text-[14px] rounded-lg transition duration-300 esae "}
                                                                                           />
                                                                                      </label>
                                                                                      
@@ -1883,19 +1883,19 @@ const page = () => {
                                                                                                type='text' 
                                                                                                id='title'
                                                                                                placeholder="Tableau d'honneur"
-                                                                                               className=' w-full focus:border-krono-700/95 focus:outline-0 border-[1.8px] border-krono-700/60 p-1.5 rounded-xl text-[15px] font-medium placeholder:font-normal '
+                                                                                               className=' w-full focus:border-krono-navy-700/95 focus:outline-0 border-[1.8px] border-krono-navy-700/60 p-1.5 rounded-xl text-[15px] font-medium placeholder:font-normal '
                                                                                                required
                                                                                                value={newAward.title || ""}
                                                                                                onChange={(e) => {
                                                                                                     setNewAward({...newAward, ["title"]: e.target.value });
-                                                                                                    e.currentTarget.classList.remove("border-krono-400/65");
-                                                                                                    e.currentTarget.classList.add("border-krono-700/60");
+                                                                                                    e.currentTarget.classList.remove("border-krono-red-500/65");
+                                                                                                    e.currentTarget.classList.add("border-krono-navy-700/60");
                                                                                                }} 
                                                                                                onBlur={(e) => {
                                                                                                     if (!newAward.title) {
                                                                                                          toast.error("Veuillez remplir le champs Titre!");
-                                                                                                         e.currentTarget.classList.add("border-krono-400/65");
-                                                                                                         e.currentTarget.classList.remove("border-krono-700/60");                                                                                               
+                                                                                                         e.currentTarget.classList.add("border-krono-red-500/65");
+                                                                                                         e.currentTarget.classList.remove("border-krono-navy-700/60");                                                                                               
                                                                                                     }
                                                                                                }}
                                                                                                disabled={loading}
@@ -1913,7 +1913,7 @@ const page = () => {
                                                                                                type='text' 
                                                                                                id='description'
                                                                                                placeholder='Description'
-                                                                                               className=' w-full focus:border-krono-700/95 focus:outline-0 border-[1.8px] border-krono-700/60 p-1.5 rounded-xl text-[15px] font-medium placeholder:font-normal '
+                                                                                               className=' w-full focus:border-krono-navy-700/95 focus:outline-0 border-[1.8px] border-krono-navy-700/60 p-1.5 rounded-xl text-[15px] font-medium placeholder:font-normal '
                                                                                                value={newAward.description || ""}
                                                                                                onChange={(e) => {
                                                                                                     setNewAward({...newAward, ["description"]: e.target.value });
@@ -1933,19 +1933,19 @@ const page = () => {
                                                                                                type='issuer' 
                                                                                                id='college'
                                                                                                placeholder='Universié X'
-                                                                                               className=' w-full focus:border-krono-700/95 focus:outline-0 border-[1.8px] border-krono-700/60 p-1.5 rounded-xl text-[15px] font-medium placeholder:font-normal '
+                                                                                               className=' w-full focus:border-krono-navy-700/95 focus:outline-0 border-[1.8px] border-krono-navy-700/60 p-1.5 rounded-xl text-[15px] font-medium placeholder:font-normal '
                                                                                                required
                                                                                                value={newAward.issuer || ""}
                                                                                                onChange={(e) => {
                                                                                                     setNewAward({...newAward, ["issuer"]: e.target.value });
-                                                                                                    e.currentTarget.classList.remove("border-krono-400/65");
-                                                                                                    e.currentTarget.classList.add("border-krono-700/60");
+                                                                                                    e.currentTarget.classList.remove("border-krono-red-500/65");
+                                                                                                    e.currentTarget.classList.add("border-krono-navy-700/60");
                                                                                                }} 
                                                                                                onBlur={(e) => {
                                                                                                     if (!newAward.issuer) {
                                                                                                          toast.error("Veuillez remplir le champs Entité Octroyante!");
-                                                                                                         e.currentTarget.classList.add("border-krono-400/65");
-                                                                                                         e.currentTarget.classList.remove("border-krono-700/60");
+                                                                                                         e.currentTarget.classList.add("border-krono-red-500/65");
+                                                                                                         e.currentTarget.classList.remove("border-krono-navy-700/60");
                                                                                                     }
                                                                                                }}
                                                                                                disabled={loading}
@@ -1961,14 +1961,14 @@ const page = () => {
                                                                                                if (!newAward.obtaining_date) {
                                                                                                     toast.error("Veuillez remplir le champs Année d'obtention!");
                                                                                                     const child = e.currentTarget.lastElementChild?.firstElementChild;
-                                                                                                    child?.classList.add("border-krono-400/65");
-                                                                                                    child?.classList.remove("border-krono-700/90");
+                                                                                                    child?.classList.add("border-krono-red-500/65");
+                                                                                                    child?.classList.remove("border-krono-navy-700/90");
                                                                                                }
                                                                                           }}
                                                                                           onFocus={(e) => {
                                                                                                const child = e.currentTarget.lastElementChild?.firstElementChild;
-                                                                                               child?.classList.remove("border-krono-400/65");
-                                                                                               child?.classList.add("border-krono-700/90");
+                                                                                               child?.classList.remove("border-krono-red-500/65");
+                                                                                               child?.classList.add("border-krono-navy-700/90");
                                                                                           }}
                                                                                      >
                                                                                           <div className=' flex pl-1 mb-0.5 text-[13px] uppercase '><span className=' tracking-widest'>Année d'obtention</span><p className=' text-red-400 font-bold'>&nbsp; *</p></div>
@@ -1981,10 +1981,10 @@ const page = () => {
                                                                                                     setNewAward(prev => ({...prev, ["obtaining_date"]: new Date(`${selected}-01-01`)}) );
                                                                                                }}
                                                                                                dropdownClassName={"w-full flex flex-row justify-center items-center "}
-                                                                                               triggerClassName={" w-full flex flex-row justify-between items-center gap-2 text-[14px] bg-krono-700/30 border-[1.5px] border-krono-700/90 p-1.5 rounded-lg cursor-pointer transition duration-300 ease"}
-                                                                                               ulClassName={"slide-top h-[8rem] bottom-full w-full flex flex-col justify-start items-start gap-1 bg-krono-700/82 rounded-lg shadow-black/35 shadow-[0_5px_12px_-1px] shadowlg p-1 overflow-y-auto scroll-auto scrollbar-thin scrollbar-thumb-krono-600/50 scrollbar-track-krono-700/50 "}
-                                                                                               liClassName={" w-full justify-between bg-krono-750/30 p-1.5 text-[13px] border-[1.8px] border-transparent hover:border-krono-10/30 rounded-lg transition duration-300 esae "}
-                                                                                               liSelectedClassName={" w-full justify-between bg-krono-750/50 p-1.5 text-[14px] rounded-lg transition duration-300 esae "}
+                                                                                               triggerClassName={" w-full flex flex-row justify-between items-center gap-2 text-[14px] bg-krono-navy-700/30 border-[1.5px] border-krono-navy-700/90 p-1.5 rounded-lg cursor-pointer transition duration-300 ease"}
+                                                                                               ulClassName={"slide-top h-[8rem] bottom-full w-full flex flex-col justify-start items-start gap-1 bg-krono-navy-700/82 rounded-lg shadow-black/35 shadow-[0_5px_12px_-1px] shadowlg p-1 overflow-y-auto scroll-auto scrollbar-thin scrollbar-thumb-krono-gray-500/50 scrollbar-track-krono-navy-700/50 "}
+                                                                                               liClassName={" w-full justify-between bg-krono-navy-800/30 p-1.5 text-[13px] border-[1.8px] border-transparent hover:border-krono-gray-200/30 rounded-lg transition duration-300 esae "}
+                                                                                               liSelectedClassName={" w-full justify-between bg-krono-navy-800/50 p-1.5 text-[14px] rounded-lg transition duration-300 esae "}
                                                                                           />
                                                                                      </label>  
                                                                                      
@@ -2029,7 +2029,7 @@ const page = () => {
                                                                                                     type='text' 
                                                                                                     id={`skillName`}
                                                                                                     placeholder='Domaine...'
-                                                                                                    className=' w-full text-[15px] focus:border-krono-700/95 focus:outline-0 border-[1.8px] border-krono-700/60 p-1.5 rounded-xl placeholder:font-normal placeholder:text-[15px] '
+                                                                                                    className=' w-full text-[15px] focus:border-krono-navy-700/95 focus:outline-0 border-[1.8px] border-krono-navy-700/60 p-1.5 rounded-xl placeholder:font-normal placeholder:text-[15px] '
                                                                                                     value={newSkill.name || ""}
                                                                                                     onChange={(e) => {
                                                                                                          setNewSkill({...newSkill, ["name"]: e.target.value});
@@ -2048,7 +2048,7 @@ const page = () => {
                                                                                                     type='text' 
                                                                                                     id={`skillFeatures`}
                                                                                                     placeholder='compétence 1, compétence 2...'
-                                                                                                    className=' w-full text-[15px] focus:border-krono-700/95 focus:outline-0 border-[1.8px] border-krono-700/60 p-1.5 rounded-xl placeholder:font-normal placeholder:text-[15px] '
+                                                                                                    className=' w-full text-[15px] focus:border-krono-navy-700/95 focus:outline-0 border-[1.8px] border-krono-navy-700/60 p-1.5 rounded-xl placeholder:font-normal placeholder:text-[15px] '
                                                                                                     value={newSkill.features || ""}
                                                                                                     onChange={(e) => {
                                                                                                          setNewSkill({...newSkill, ["features"]: e.target.value});
@@ -2099,11 +2099,11 @@ const page = () => {
                                                                                      >
                                                                                           <div className=' pl-1 mb-0.5 text-[13px] uppercase '>Centre d'intérêt</div>
 
-                                                                                          <div className={` w-full border-[1.8px] ${newInterest.meta_data?.length > 0? "border-krono-700/80" : "border-krono-700/55"} p-3 rounded-2xl `}>
+                                                                                          <div className={` w-full border-[1.8px] ${newInterest.meta_data?.length > 0? "border-krono-navy-700/80" : "border-krono-navy-700/55"} p-3 rounded-2xl `}>
                                                                                                <div ref={interestListRef} className={` w-full max-h-[11rem] max-md:max-h-[15rem] flex flex-row flex-wrap justify-start items-start gap-2.5 p-1.25 overflow-auto scroll-auto snap-y snap-mandatory `}>
                                                                                                     {newInterest.meta_data && newInterest.meta_data.map((it:string, idx:number) => (
                                                                                                          <div key={`${it}_${idx}`} 
-                                                                                                              className=" max-w-[90%] flex flex-row justify-center items-center gap-1.5 text-[12px] font-medium bg-krono-700/50 border-[1.3px] border-krono-700 rounded-full px-2 py-1 "
+                                                                                                              className=" max-w-[90%] flex flex-row justify-center items-center gap-1.5 text-[12px] font-medium bg-krono-navy-700/50 border-[1.3px] border-krono-navy-700 rounded-full px-2 py-1 "
                                                                                                          >
                                                                                                               <div className=" max-w-[90%] max-h-18 overflow-auto snap-y snap-x snap-mandatory rounded-2xl " >{it}</div>
                                                                                                               <button 
@@ -2129,7 +2129,7 @@ const page = () => {
                                                                                                          type="text" 
                                                                                                          id="interest"
                                                                                                          placeholder='Canva...'
-                                                                                                         className=' w-62 max-md:w-42 text-[15px] font-medium focus:border-krono-700/95 focus:outline-0 border-[1.8px] border-krono-700/80 p-1.5 rounded-xl placeholder:font-normal placeholder:text-[15px] '
+                                                                                                         className=' w-62 max-md:w-42 text-[15px] font-medium focus:border-krono-navy-700/95 focus:outline-0 border-[1.8px] border-krono-navy-700/80 p-1.5 rounded-xl placeholder:font-normal placeholder:text-[15px] '
                                                                                                          value={newInterest.currentInterest || ""}
                                                                                                          onChange={(e) => setNewInterest({...newInterest, ["currentInterest"]:e.target.value})} 
                                                                                                          onKeyPress={(e) => {
@@ -2208,7 +2208,7 @@ const page = () => {
                                         
                                                                                                return (
                                                                                                     <div key={`${lg.name}_${idx}`}
-                                                                                                         className=' shrink-0 w-full flex flex-row max-md:flex-col justify-start items-center gap-3 pb-1.5 rounded-lg border-b-[1.6px] border-b-krono-700  ' 
+                                                                                                         className=' shrink-0 w-full flex flex-row max-md:flex-col justify-start items-center gap-3 pb-1.5 rounded-lg border-b-[1.6px] border-b-krono-navy-700  ' 
                                                                                                     >
                                                                                                          <label htmlFor={`newLanguagesName`} 
                                                                                                               className=' w-1/2 max-md:w-full font-medium '
@@ -2217,11 +2217,11 @@ const page = () => {
                                                                                                                    type='text' 
                                                                                                                    id={`newLanguagesName`}
                                                                                                                    placeholder='Langue'
-                                                                                                                   className=' w-full text-[15px] focus:border-krono-700/95 focus:outline-0 border-[1.8px] border-krono-700/60 p-1.5 rounded-xl placeholder:font-normal placeholder:text-[15px] '
+                                                                                                                   className=' w-full text-[15px] focus:border-krono-navy-700/95 focus:outline-0 border-[1.8px] border-krono-navy-700/60 p-1.5 rounded-xl placeholder:font-normal placeholder:text-[15px] '
                                                                                                                    value={newLanguageName}
                                                                                                                    onChange={(e) => {
-                                                                                                                        e.currentTarget.classList.remove("border-krono-400/65");
-                                                                                                                        e.currentTarget.classList.add("border-krono-700/60");
+                                                                                                                        e.currentTarget.classList.remove("border-krono-red-500/65");
+                                                                                                                        e.currentTarget.classList.add("border-krono-navy-700/60");
 
                                                                                                                         const newName = e.target.value;
                                                                                                                         // Renomme la clé et préserve l'id
@@ -2237,8 +2237,8 @@ const page = () => {
                                                                                                                    onBlur={(e) => {
                                                                                                                         if (!newLanguageName) {
                                                                                                                              toast.error("Veuillez remplir le champs langue!");
-                                                                                                                             e.currentTarget.classList.add("border-krono-400/65");
-                                                                                                                             e.currentTarget.classList.remove("border-krono-700/60");
+                                                                                                                             e.currentTarget.classList.add("border-krono-red-500/65");
+                                                                                                                             e.currentTarget.classList.remove("border-krono-navy-700/60");
                                                                                                                         }
                                                                                                                    }}
                                                                                                                    disabled={loading}
@@ -2253,14 +2253,14 @@ const page = () => {
                                                                                                                    if (!newLanguageLevel) {
                                                                                                                         toast.error("Veuillez choisir un niveau de langue!");
                                                                                                                         const child = e.currentTarget.firstElementChild?.firstElementChild;
-                                                                                                                        child?.classList.add("border-krono-400/65");
-                                                                                                                        child?.classList.remove("border-krono-700/90");
+                                                                                                                        child?.classList.add("border-krono-red-500/65");
+                                                                                                                        child?.classList.remove("border-krono-navy-700/90");
                                                                                                                    }
                                                                                                               }}
                                                                                                               onFocus={(e) => {
                                                                                                                    const child = e.currentTarget.firstElementChild?.firstElementChild;
-                                                                                                                   child?.classList.remove("border-krono-400/65");
-                                                                                                                   child?.classList.add("border-krono-700/90");
+                                                                                                                   child?.classList.remove("border-krono-red-500/65");
+                                                                                                                   child?.classList.add("border-krono-navy-700/90");
                                                                                                               }}
                                                                                                          >
                                                                                                               <Select 
@@ -2273,15 +2273,15 @@ const page = () => {
                                                                                                                         ));
                                                                                                                    }}
                                                                                                                    dropdownClassName={"w-[18rem]max-md: w-full flex flex-row justify-center items-center "}
-                                                                                                                   triggerClassName={" w-full flex flex-row justify-between items-center gap-2 text-[14px] bg-krono-700/30 border-[1.5px] border-krono-700/90 p-1.5 rounded-lg cursor-pointer transition duration-300 ease"}
-                                                                                                                   ulClassName={"slide-bottom h-[9rem] top-full w-full flex flex-col gap-1 bg-krono-700/62 rounded-lg shadow-black/35 shadow-[0_5px_12px_-1px] shadowlg p-1 overflow-y-auto scroll-auto scrollbar-thin scrollbar-thumb-krono-600/50 scrollbar-track-krono-700/50 "}
-                                                                                                                   liClassName={" w-full justify-between bg-krono-750/30 p-1.5 text-[12px] border-[1.8px] border-transparent hover:border-krono-10/30 rounded-lg transition duration-300 esae "}
-                                                                                                                   liSelectedClassName={" w-full justify-between bg-krono-750/50 p-1.5 text-[13px] rounded-lg transition duration-300 esae "}
+                                                                                                                   triggerClassName={" w-full flex flex-row justify-between items-center gap-2 text-[14px] bg-krono-navy-700/30 border-[1.5px] border-krono-navy-700/90 p-1.5 rounded-lg cursor-pointer transition duration-300 ease"}
+                                                                                                                   ulClassName={"slide-bottom h-[9rem] top-full w-full flex flex-col gap-1 bg-krono-navy-700/62 rounded-lg shadow-black/35 shadow-[0_5px_12px_-1px] shadowlg p-1 overflow-y-auto scroll-auto scrollbar-thin scrollbar-thumb-krono-gray-500/50 scrollbar-track-krono-navy-700/50 "}
+                                                                                                                   liClassName={" w-full justify-between bg-krono-navy-800/30 p-1.5 text-[12px] border-[1.8px] border-transparent hover:border-krono-gray-200/30 rounded-lg transition duration-300 esae "}
+                                                                                                                   liSelectedClassName={" w-full justify-between bg-krono-navy-800/50 p-1.5 text-[13px] rounded-lg transition duration-300 esae "}
                                                                                                               />
                                         
                                                                                                               <button 
                                                                                                                    type='button'
-                                                                                                                   className='bg-red-500/15 hover:bg-red-500/20 border-[1.3px] border-transparent hover:border-red-500/75 hover:text-krono-10/90 text-red-400/60 font-semibold p-2 rounded-lg cursor-pointer button ' 
+                                                                                                                   className='bg-red-500/15 hover:bg-red-500/20 border-[1.3px] border-transparent hover:border-red-500/75 hover:text-krono-gray-200/90 text-red-400/60 font-semibold p-2 rounded-lg cursor-pointer button ' 
                                                                                                                    onClick={(e)=>{
                                                                                                                         setNewLanguage(prev => Array.isArray(prev) ? [...prev.filter((_:Record<string, any>, i:number) => i !== idx)] : [])
                                                                                                                    }}
@@ -2361,7 +2361,7 @@ const page = () => {
                                                                            </div>
 
                                                                            <div className=' w-full flex flex-row justify-center items-center gap-6 ' >
-                                                                                <button type='button' className='bg-red-500/15 hover:bg-red-500/20 border-[1.3px] border-transparent hover:border-red-500/75 hover:text-krono-10/90 text-red-400/60 font-semibold p-2 rounded-xl cursor-pointer button '
+                                                                                <button type='button' className='bg-red-500/15 hover:bg-red-500/20 border-[1.3px] border-transparent hover:border-red-500/75 hover:text-krono-gray-200/90 text-red-400/60 font-semibold p-2 rounded-xl cursor-pointer button '
                                                                                      onClick={()=>{
                                                                                           vlt.type === "xp"
                                                                                                ? deleteXP(vlt.id)
@@ -2391,7 +2391,7 @@ const page = () => {
 
                                                   <div className={` absolute bottom-4 -left-1 w-15 h-15 rounded-full blur-[13px] opacity0 bg-radial from-gray-200/20 to-transparent z-0 `} />
                                                   <div className={` absolute -bottom-5 -right-4 w-30 h-30 group-hover:w-6 group-hover:h-6 rounded-full blur-[15px] opacity0 transition-all duration-300 transform bg-radial from-cyan-400/20 to-transparent z-0 `} />
-                                                  <div className={` absolute -top-15 -right-15 w-30 h-30 group-hover:w-60 group-hover:h-60 rounded-full blur-[2px] opacity-0 group-hover:opacity-100 transition-all duration-300 transform bg-radial from-slate-700/65 -krono-200/15 to-transparent z-0 `} />
+                                                  <div className={` absolute -top-15 -right-15 w-30 h-30 group-hover:w-60 group-hover:h-60 rounded-full blur-[2px] opacity-0 group-hover:opacity-100 transition-all duration-300 transform bg-radial from-slate-700/65 -krono-emerald-500/15 to-transparent z-0 `} />
                                              </div>
                                         )
                                         
@@ -2418,7 +2418,7 @@ const page = () => {
                                              getProjects={getProjects}
                                              getProjectAssets={getProjectAssets}
                                              triggerContent={
-                                                  <div className={`p-2 rounded-lg bg-krono-200/50 text-krono-200/75 `} 
+                                                  <div className={`p-2 rounded-lg bg-krono-emerald-500/50 text-krono-emerald-500/75 `} 
                                                        onClick={()=>{
                                                             // setOpenModals(prev=>({...prev, ["project"]:true}));
                                                        }}
@@ -2449,7 +2449,7 @@ const page = () => {
                                                   setOpenModals(prev => ({...prev, ["xp"]: isOpen}));
                                              }}
                                         >
-                                             <div className=' w-[65vw] h-[75vh] max-md:w-[90vw] max-md:h-[70vh] flex flex-col justify-start items-center gap-3 p-4 bg-krono-950/10 backdrop-blur-sm text-krono-10 border-[1.5px] border-krono-700/90 rounded-2xl overflow-autosnap-y snap-mandatory'
+                                             <div className=' w-[65vw] h-[75vh] max-md:w-[90vw] max-md:h-[70vh] flex flex-col justify-start items-center gap-3 p-4 bg-krono-navy-1000/10 backdrop-blur-sm text-krono-gray-200 border-[1.5px] border-krono-navy-700/90 rounded-2xl overflow-autosnap-y snap-mandatory'
                                                   style={{scrollbarWidth: "none"}}
                                              >
                                                   <div className=' text-center text-[16px] textamber-500/90 w-full fontmedium '>C'est parti ⚡ Ajouter une nouvelle expérience</div>
@@ -2503,7 +2503,7 @@ const page = () => {
                                                                  type='text' 
                                                                  id='company'
                                                                  placeholder='StarkCorp'
-                                                                 className=' w-full focus:border-krono-700/95 focus:outline-0 border-[1.8px] border-krono-700/60 p-1.5 rounded-xl text-[15px] font-medium placeholder:font-normal '
+                                                                 className=' w-full focus:border-krono-navy-700/95 focus:outline-0 border-[1.8px] border-krono-navy-700/60 p-1.5 rounded-xl text-[15px] font-medium placeholder:font-normal '
                                                                  required
                                                                  value={newXP["company"] || ""}
                                                                  onChange={(e) => {
@@ -2525,7 +2525,7 @@ const page = () => {
                                                                  type='text' 
                                                                  id='job'
                                                                  placeholder='Ingénieur en propulsion'
-                                                                 className=' w-full focus:border-krono-700/95 focus:outline-0 border-[1.8px] border-krono-700/60 p-1.5 rounded-xl text-[15px] font-medium placeholder:font-normal '
+                                                                 className=' w-full focus:border-krono-navy-700/95 focus:outline-0 border-[1.8px] border-krono-navy-700/60 p-1.5 rounded-xl text-[15px] font-medium placeholder:font-normal '
                                                                  required
                                                                  value={newXP["title"] || ""}
                                                                  onChange={(e) => {
@@ -2547,7 +2547,7 @@ const page = () => {
                                                                  type='text' 
                                                                  id='xp_location'
                                                                  placeholder=' StarkCorp Avenue'
-                                                                 className=' w-full focus:border-krono-700/95 focus:outline-0 border-[1.8px] border-krono-700/60 p-1.5 rounded-xl text-[15px] font-medium placeholder:font-normal '
+                                                                 className=' w-full focus:border-krono-navy-700/95 focus:outline-0 border-[1.8px] border-krono-navy-700/60 p-1.5 rounded-xl text-[15px] font-medium placeholder:font-normal '
                                                                  required
                                                                  value={newXP["location"] || ""}
                                                                  onChange={(e) => {
@@ -2567,7 +2567,7 @@ const page = () => {
                                                                                                          
                                                             <RangeMonthsDropDown
                                                                  triggerContent={
-                                                                      <div className=' flex justify-between items-center gap-4 font-medium w-full text-[15px] focus:border-krono-600/30 border-[1.5px] border-krono-600/10 p-1.5 rounded-xl button cursor-pointer '
+                                                                      <div className=' flex justify-between items-center gap-4 font-medium w-full text-[15px] focus:border-krono-gray-500/30 border-[1.5px] border-krono-gray-500/10 p-1.5 rounded-xl button cursor-pointer '
                                                                            // onClick={(e)=>{
                                                                            //      e.preventDefault();
                                                                            //      const content1 = e.currentTarget.lastChild as HTMLDivElement;
@@ -2617,7 +2617,7 @@ const page = () => {
                                                             <textarea 
                                                                  id='description'
                                                                  placeholder={`• Développement de...\n• Optimisation de...\n• Mise en place...`}
-                                                                 className=' font-medium w-full text-[15px] focus:border-krono-700/95 focus:outline-0 border-[1.8px] border-krono-700/60 p-1.5 rounded-xl placeholder:font-normal placeholder:text-[15px] '
+                                                                 className=' font-medium w-full text-[15px] focus:border-krono-navy-700/95 focus:outline-0 border-[1.8px] border-krono-navy-700/60 p-1.5 rounded-xl placeholder:font-normal placeholder:text-[15px] '
                                                                  // rows={4} 
                                                                  required
                                                                  value={newXP["description"] || ""}
@@ -2662,7 +2662,7 @@ const page = () => {
                                              buttonContent ={
                                                   <button 
                                                        type='button'
-                                                       className={`p-2 rounded-lg bg-krono-50/40 textcyan-400/7 cursor-pointer hover:scale-105 transition-all duration-200 ease `} 
+                                                       className={`p-2 rounded-lg bg-krono-violet-500/40 textcyan-400/7 cursor-pointer hover:scale-105 transition-all duration-200 ease `} 
                                                        onClick={()=>{                                                            
                                                        }}
                                                   >
@@ -2675,7 +2675,7 @@ const page = () => {
                                                   setOpenModals(prev => ({...prev, ["education"]: isOpen}));
                                              }}
                                         >
-                                             <div className=' w-[65vw] h-[75vh] max-md:w-[90vw] max-md:h-[70vh] flex flex-col justify-start items-center gap-3 p-4 bg-krono-950/10 backdrop-blur-sm text-krono-10 border-[1.5px] border-krono-700/90 rounded-2xl overflow-autosnap-y snap-mandatory'
+                                             <div className=' w-[65vw] h-[75vh] max-md:w-[90vw] max-md:h-[70vh] flex flex-col justify-start items-center gap-3 p-4 bg-krono-navy-1000/10 backdrop-blur-sm text-krono-gray-200 border-[1.5px] border-krono-navy-700/90 rounded-2xl overflow-autosnap-y snap-mandatory'
                                                   style={{scrollbarWidth: "none"}}
                                              >
                                                   <div className=' text-center text-[16px] textamber-500/90 w-full fontmedium '>C'est parti ⚡Ajouter une nouvelle formation</div>
@@ -2742,7 +2742,7 @@ const page = () => {
                                                                  type='text' 
                                                                  id='school'
                                                                  placeholder='42'
-                                                                 className=' w-full focus:border-krono-700/95 focus:outline-0 border-[1.8px] border-krono-700/60 p-1.5 rounded-xl text-[15px] font-medium placeholder:font-normal '
+                                                                 className=' w-full focus:border-krono-navy-700/95 focus:outline-0 border-[1.8px] border-krono-navy-700/60 p-1.5 rounded-xl text-[15px] font-medium placeholder:font-normal '
                                                                  required
                                                                  value={newEducation["school"] || ""}
                                                                  onChange={(e) => {
@@ -2761,7 +2761,7 @@ const page = () => {
                                                                  type='text' 
                                                                  id='degree'
                                                                  placeholder={`${!newEducation["is_certification"] ? 'Licence' : "AWS"}`}
-                                                                 className=' w-full focus:border-krono-700/95 focus:outline-0 border-[1.8px] border-krono-700/60 p-1.5 rounded-xl text-[15px] font-medium placeholder:font-normal '
+                                                                 className=' w-full focus:border-krono-navy-700/95 focus:outline-0 border-[1.8px] border-krono-navy-700/60 p-1.5 rounded-xl text-[15px] font-medium placeholder:font-normal '
                                                                  required
                                                                  value={newEducation["degree"] || ""}
                                                                  onChange={(e) => {
@@ -2781,7 +2781,7 @@ const page = () => {
                                                                       type='text' 
                                                                       id='college'
                                                                       placeholder='Univ'
-                                                                      className=' w-full focus:border-krono-700/95 focus:outline-0 border-[1.8px] border-krono-700/60 p-1.5 rounded-xl text-[15px] font-medium placeholder:font-normal '
+                                                                      className=' w-full focus:border-krono-navy-700/95 focus:outline-0 border-[1.8px] border-krono-navy-700/60 p-1.5 rounded-xl text-[15px] font-medium placeholder:font-normal '
                                                                       value={newEducation["college"] || ""}
                                                                       onChange={(e) => {
                                                                            setNewEducation({...newEducation, ["college"]: e.target.value});
@@ -2803,8 +2803,8 @@ const page = () => {
                                                                       onCheck={(check)=>{
                                                                            setNewEducation(prev => ({...prev, ["is_current"]: check}));
                                                                       }}
-                                                                      checkedClassName=' text-krono-250/90 bg-krono-250/25 backdrop-blur-[2px] border-krono-250/60 '
-                                                                      unCheckClassName=' bg-krono-750/55 backdrop-blur-[2px] border-r-krono-600/30 '
+                                                                      checkedClassName=' text-krono-blue-500/90 bg-krono-blue-500/25 backdrop-blur-[2px] border-krono-blue-500/60 '
+                                                                      unCheckClassName=' bg-krono-navy-800/55 backdrop-blur-[2px] border-r-krono-gray-500/30 '
                                                                  />
                                                             </div>
                                                             
@@ -2816,10 +2816,10 @@ const page = () => {
                                                                       setNewEducation(prev => ({...prev, ["obtaining_year"]: new Date(`${selected}-01-01`)}) );
                                                                  }}
                                                                  dropdownClassName={"w-full flex flex-row justify-center items-center "}
-                                                                 triggerClassName={" w-full flex flex-row justify-between items-center gap-2 text-[14px] bg-krono-700/30 border-[1.5px] border-krono-700/90 p-1.5 rounded-lg cursor-pointer transition duration-300 ease"}
-                                                                 ulClassName={"slide-top h-[8rem] bottom-full w-full flex flex-col justify-start items-start gap-1 bg-krono-700/95 rounded-lg shadow-black/35 shadow-[0_5px_12px_-1px] shadowlg p-1 overflow-y-auto scroll-auto scrollbar-thin scrollbar-thumb-krono-600/50 scrollbar-track-krono-700/50 "}
-                                                                 liClassName={" w-full justify-between bg-krono-750/30 p-1.5 text-[13px] border-[1.8px] border-transparent hover:border-krono-10/30 rounded-lg transition duration-300 esae "}
-                                                                 liSelectedClassName={" w-full justify-between bg-krono-750/50 p-1.5 text-[14px] rounded-lg transition duration-300 esae "}
+                                                                 triggerClassName={" w-full flex flex-row justify-between items-center gap-2 text-[14px] bg-krono-navy-700/30 border-[1.5px] border-krono-navy-700/90 p-1.5 rounded-lg cursor-pointer transition duration-300 ease"}
+                                                                 ulClassName={"slide-top h-[8rem] bottom-full w-full flex flex-col justify-start items-start gap-1 bg-krono-navy-700/95 rounded-lg shadow-black/35 shadow-[0_5px_12px_-1px] shadowlg p-1 overflow-y-auto scroll-auto scrollbar-thin scrollbar-thumb-krono-gray-500/50 scrollbar-track-krono-navy-700/50 "}
+                                                                 liClassName={" w-full justify-between bg-krono-navy-800/30 p-1.5 text-[13px] border-[1.8px] border-transparent hover:border-krono-gray-200/30 rounded-lg transition duration-300 esae "}
+                                                                 liSelectedClassName={" w-full justify-between bg-krono-navy-800/50 p-1.5 text-[14px] rounded-lg transition duration-300 esae "}
                                                             />
                                                        </label>
                                                        
@@ -2870,7 +2870,7 @@ const page = () => {
                                                   setOpenModals(prev => ({...prev, ["award"]: isOpen}));
                                              }}
                                         >
-                                             <div className=' w-[65vw] h-[75vh] max-md:w-[90vw] max-md:h-[70vh] flex flex-col justify-start items-center gap-3 p-4 bg-krono-950/10 backdrop-blur-sm text-krono-10 border-[1.5px] border-krono-700/90 rounded-2xl overflow-autosnap-y snap-mandatory'
+                                             <div className=' w-[65vw] h-[75vh] max-md:w-[90vw] max-md:h-[70vh] flex flex-col justify-start items-center gap-3 p-4 bg-krono-navy-1000/10 backdrop-blur-sm text-krono-gray-200 border-[1.5px] border-krono-navy-700/90 rounded-2xl overflow-autosnap-y snap-mandatory'
                                                   style={{scrollbarWidth: "none"}}
                                              >
                                                   <div className=' text-center text-[16px] textamber-500/90 w-full fontmedium '>C'est parti ⚡Ajouter une nouvelle distinction</div>
@@ -2925,19 +2925,19 @@ const page = () => {
                                                                  type='text' 
                                                                  id='title'
                                                                  placeholder="Tableau d'honneur"
-                                                                 className=' w-full focus:border-krono-700/95 focus:outline-0 border-[1.8px] border-krono-700/60 p-1.5 rounded-xl text-[15px] font-medium placeholder:font-normal '
+                                                                 className=' w-full focus:border-krono-navy-700/95 focus:outline-0 border-[1.8px] border-krono-navy-700/60 p-1.5 rounded-xl text-[15px] font-medium placeholder:font-normal '
                                                                  required
                                                                  value={newAward.title || ""}
                                                                  onChange={(e) => {
                                                                       setNewAward({...newAward, ["title"]: e.target.value });
-                                                                      e.currentTarget.classList.remove("border-krono-400/65");
-                                                                      e.currentTarget.classList.add("border-krono-700/60");
+                                                                      e.currentTarget.classList.remove("border-krono-red-500/65");
+                                                                      e.currentTarget.classList.add("border-krono-navy-700/60");
                                                                  }} 
                                                                  onBlur={(e) => {
                                                                       if (!newAward.title) {
                                                                            toast.error("Veuillez remplir le champs Titre!");
-                                                                           e.currentTarget.classList.add("border-krono-400/65");
-                                                                           e.currentTarget.classList.remove("border-krono-700/60");                                                                                               
+                                                                           e.currentTarget.classList.add("border-krono-red-500/65");
+                                                                           e.currentTarget.classList.remove("border-krono-navy-700/60");                                                                                               
                                                                       }
                                                                  }}
                                                                  disabled={loading}
@@ -2955,7 +2955,7 @@ const page = () => {
                                                                  type='text' 
                                                                  id='description'
                                                                  placeholder='Description'
-                                                                 className=' w-full focus:border-krono-700/95 focus:outline-0 border-[1.8px] border-krono-700/60 p-1.5 rounded-xl text-[15px] font-medium placeholder:font-normal '
+                                                                 className=' w-full focus:border-krono-navy-700/95 focus:outline-0 border-[1.8px] border-krono-navy-700/60 p-1.5 rounded-xl text-[15px] font-medium placeholder:font-normal '
                                                                  value={newAward.description || ""}
                                                                  onChange={(e) => {
                                                                       setNewAward({...newAward, ["description"]: e.target.value });
@@ -2975,19 +2975,19 @@ const page = () => {
                                                                  type='issuer' 
                                                                  id='college'
                                                                  placeholder='Universié X'
-                                                                 className=' w-full focus:border-krono-700/95 focus:outline-0 border-[1.8px] border-krono-700/60 p-1.5 rounded-xl text-[15px] font-medium placeholder:font-normal '
+                                                                 className=' w-full focus:border-krono-navy-700/95 focus:outline-0 border-[1.8px] border-krono-navy-700/60 p-1.5 rounded-xl text-[15px] font-medium placeholder:font-normal '
                                                                  required
                                                                  value={newAward.issuer || ""}
                                                                  onChange={(e) => {
                                                                       setNewAward({...newAward, ["issuer"]: e.target.value });
-                                                                      e.currentTarget.classList.remove("border-krono-400/65");
-                                                                      e.currentTarget.classList.add("border-krono-700/60");
+                                                                      e.currentTarget.classList.remove("border-krono-red-500/65");
+                                                                      e.currentTarget.classList.add("border-krono-navy-700/60");
                                                                  }} 
                                                                  onBlur={(e) => {
                                                                       if (!newAward.issuer) {
                                                                            toast.error("Veuillez remplir le champs Entité Octroyante!");
-                                                                           e.currentTarget.classList.add("border-krono-400/65");
-                                                                           e.currentTarget.classList.remove("border-krono-700/60");
+                                                                           e.currentTarget.classList.add("border-krono-red-500/65");
+                                                                           e.currentTarget.classList.remove("border-krono-navy-700/60");
                                                                       }
                                                                  }}
                                                                  disabled={loading}
@@ -3010,10 +3010,10 @@ const page = () => {
                                                                       setNewAward(prev => ({...prev, ["obtaining_date"]: new Date(`${selected}-01-01`)}) );
                                                                  }}
                                                                  dropdownClassName={"w-full flex flex-row justify-center items-center "}
-                                                                 triggerClassName={" w-full flex flex-row justify-between items-center gap-2 text-[14px] bg-krono-700/30 border-[1.5px] border-krono-700/90 p-1.5 rounded-lg cursor-pointer transition duration-300 ease"}
-                                                                 ulClassName={"slide-top h-[8rem] bottom-full w-full flex flex-col justify-start items-start gap-1 bg-krono-700/95 rounded-lg shadow-black/35 shadow-[0_5px_12px_-1px] shadowlg p-1 overflow-y-auto scroll-auto scrollbar-thin scrollbar-thumb-krono-600/50 scrollbar-track-krono-700/50 "}
-                                                                 liClassName={" w-full justify-between bg-krono-750/30 p-1.5 text-[13px] border-[1.8px] border-transparent hover:border-krono-10/30 rounded-lg transition duration-300 esae "}
-                                                                 liSelectedClassName={" w-full justify-between bg-krono-750/50 p-1.5 text-[14px] rounded-lg transition duration-300 esae "}
+                                                                 triggerClassName={" w-full flex flex-row justify-between items-center gap-2 text-[14px] bg-krono-navy-700/30 border-[1.5px] border-krono-navy-700/90 p-1.5 rounded-lg cursor-pointer transition duration-300 ease"}
+                                                                 ulClassName={"slide-top h-[8rem] bottom-full w-full flex flex-col justify-start items-start gap-1 bg-krono-navy-700/95 rounded-lg shadow-black/35 shadow-[0_5px_12px_-1px] shadowlg p-1 overflow-y-auto scroll-auto scrollbar-thin scrollbar-thumb-krono-gray-500/50 scrollbar-track-krono-navy-700/50 "}
+                                                                 liClassName={" w-full justify-between bg-krono-navy-800/30 p-1.5 text-[13px] border-[1.8px] border-transparent hover:border-krono-gray-200/30 rounded-lg transition duration-300 esae "}
+                                                                 liSelectedClassName={" w-full justify-between bg-krono-navy-800/50 p-1.5 text-[14px] rounded-lg transition duration-300 esae "}
                                                             />
                                                        </label>  
                                                        
@@ -3063,7 +3063,7 @@ const page = () => {
                                                   setOpenModals(prev => ({...prev, ["skill"]: isOpen}));
                                              }}
                                         >
-                                             <div className=' w-[65vw] h-[75vh] max-md:w-[90vw] max-md:h-[70vh] flex flex-col justify-start items-center gap-3 p-4 bg-krono-950/10 backdrop-blur-sm text-krono-10 border-[1.5px] border-krono-700/90 rounded-2xl overflow-autosnap-y snap-mandatory'
+                                             <div className=' w-[65vw] h-[75vh] max-md:w-[90vw] max-md:h-[70vh] flex flex-col justify-start items-center gap-3 p-4 bg-krono-navy-1000/10 backdrop-blur-sm text-krono-gray-200 border-[1.5px] border-krono-navy-700/90 rounded-2xl overflow-autosnap-y snap-mandatory'
                                                   style={{scrollbarWidth: "none"}}
                                              >
                                                   <div className=' text-center text-[16px] textamber-500/90 w-full fontmedium '>C'est parti ⚡Ajouter une nouvelle compétence</div>
@@ -3114,8 +3114,8 @@ const page = () => {
                                                                                 setNewSkill(prev => ({...prev, type: "hard"}));
                                                                            }}
                                                                       >
-                                                                           <span className={` absolute top-1/2 -translate-y-1/2 left-1/2 -translate-x-1/2 w-2.5 h-2.5 rounded-full transition-all duration-300 ease z-0 ${newSkill.type === "hard" ? "bg-krono-200/80" : "bg-krono-600/80" }`} />
-                                                                           <span className={` absolute top-1/2 -translate-y-1/2 left-1/2 -translate-x-1/2 w-4.5 h-4.5 rounded-full transition-all duration-300 ease group-active:animate-ping z-10 ${newSkill.type === "hard" ? "bg-krono-200/80" : "bg-krono-600/85" }`} />
+                                                                           <span className={` absolute top-1/2 -translate-y-1/2 left-1/2 -translate-x-1/2 w-2.5 h-2.5 rounded-full transition-all duration-300 ease z-0 ${newSkill.type === "hard" ? "bg-krono-emerald-500/80" : "bg-krono-gray-500/80" }`} />
+                                                                           <span className={` absolute top-1/2 -translate-y-1/2 left-1/2 -translate-x-1/2 w-4.5 h-4.5 rounded-full transition-all duration-300 ease group-active:animate-ping z-10 ${newSkill.type === "hard" ? "bg-krono-emerald-500/80" : "bg-krono-gray-500/85" }`} />
                                                                       </div>
                                                                  </div>
 
@@ -3126,8 +3126,8 @@ const page = () => {
                                                                                 setNewSkill(prev => ({...prev, type: "soft"}));
                                                                            }}
                                                                       >
-                                                                           <span className={` absolute top-1/2 -translate-y-1/2 left-1/2 -translate-x-1/2 w-2.5 h-2.5 rounded-full transition-all duration-300 ease z-0 ${newSkill.type === "soft" ? "bg-krono-200/80" : "bg-krono-600/80" }`} />
-                                                                           <span className={` absolute top-1/2 -translate-y-1/2 left-1/2 -translate-x-1/2 w-4.5 h-4.5 rounded-full transition-all duration-300 ease group-active:animate-ping z-10 ${newSkill.type === "soft" ? "bg-krono-200/80" : "bg-krono-600/85" }`} />
+                                                                           <span className={` absolute top-1/2 -translate-y-1/2 left-1/2 -translate-x-1/2 w-2.5 h-2.5 rounded-full transition-all duration-300 ease z-0 ${newSkill.type === "soft" ? "bg-krono-emerald-500/80" : "bg-krono-gray-500/80" }`} />
+                                                                           <span className={` absolute top-1/2 -translate-y-1/2 left-1/2 -translate-x-1/2 w-4.5 h-4.5 rounded-full transition-all duration-300 ease group-active:animate-ping z-10 ${newSkill.type === "soft" ? "bg-krono-emerald-500/80" : "bg-krono-gray-500/85" }`} />
                                                                       </div>
                                                                  </div>
                                                             </label>
@@ -3139,7 +3139,7 @@ const page = () => {
                                                                       type='text' 
                                                                       id={`skillName`}
                                                                       placeholder='Domaine...'
-                                                                      className=' w-full text-[15px] focus:border-krono-700/95 focus:outline-0 border-[1.8px] border-krono-700/60 p-1.5 rounded-xl placeholder:font-normal placeholder:text-[15px] '
+                                                                      className=' w-full text-[15px] focus:border-krono-navy-700/95 focus:outline-0 border-[1.8px] border-krono-navy-700/60 p-1.5 rounded-xl placeholder:font-normal placeholder:text-[15px] '
                                                                       value={newSkill.name || ""}
                                                                       onChange={(e) => {
                                                                            setNewSkill({...newSkill, ["name"]: e.target.value});
@@ -3158,7 +3158,7 @@ const page = () => {
                                                                       type='text' 
                                                                       id={`skillFeatures`}
                                                                       placeholder='compétence 1, compétence 2...'
-                                                                      className=' w-full text-[15px] focus:border-krono-700/95 focus:outline-0 border-[1.8px] border-krono-700/60 p-1.5 rounded-xl placeholder:font-normal placeholder:text-[15px] '
+                                                                      className=' w-full text-[15px] focus:border-krono-navy-700/95 focus:outline-0 border-[1.8px] border-krono-navy-700/60 p-1.5 rounded-xl placeholder:font-normal placeholder:text-[15px] '
                                                                       value={newSkill.features || ""}
                                                                       onChange={(e) => {
                                                                            setNewSkill({...newSkill, ["features"]: e.target.value});
@@ -3203,7 +3203,7 @@ const page = () => {
                                              buttonContent ={
                                                   <button 
                                                        type='button'
-                                                       className={`p-2 rounded-lg bg-krono-400/50 cursor-pointer hover:scale-105 transition-all duration-200 ease `} 
+                                                       className={`p-2 rounded-lg bg-krono-red-500/50 cursor-pointer hover:scale-105 transition-all duration-200 ease `} 
                                                        onClick={()=>{
                                                             
                                                        }}
@@ -3217,7 +3217,7 @@ const page = () => {
                                                   setOpenModals(prev => ({...prev, ["interest"]: isOpen}));
                                              }}
                                         >
-                                             <div className=' w-[65vw] h-[75vh] max-md:w-[90vw] max-md:h-[70vh] flex flex-col justify-start items-center gap-3 p-4 bg-krono-950/10 backdrop-blur-sm text-krono-10 border-[1.5px] border-krono-700/90 rounded-2xl overflow-autosnap-y snap-mandatory'
+                                             <div className=' w-[65vw] h-[75vh] max-md:w-[90vw] max-md:h-[70vh] flex flex-col justify-start items-center gap-3 p-4 bg-krono-navy-1000/10 backdrop-blur-sm text-krono-gray-200 border-[1.5px] border-krono-navy-700/90 rounded-2xl overflow-autosnap-y snap-mandatory'
                                                   style={{scrollbarWidth: "none"}}
                                              >
                                                   <div className=' text-center text-[16px] textamber-500/90 w-full fontmedium '>C'est parti ⚡Ajouter de nouveaux centres d'intérêt</div>
@@ -3264,11 +3264,11 @@ const page = () => {
                                                        >
                                                             <div className=' pl-1 mb-0.5 text-[13px] uppercase '>Centre d'intérêt</div>
 
-                                                            <div className={` w-full border-[1.8px] ${newInterest.meta_data?.length > 0? "border-krono-700/80" : "border-krono-700/55"} p-3 rounded-2xl `}>
+                                                            <div className={` w-full border-[1.8px] ${newInterest.meta_data?.length > 0? "border-krono-navy-700/80" : "border-krono-navy-700/55"} p-3 rounded-2xl `}>
                                                                  <div ref={interestListRef} className={` w-full max-h-[11rem] max-md:max-h-[15rem] flex flex-row flex-wrap justify-start items-start gap-2.5 p-1.25 overflow-auto scroll-auto snap-y snap-mandatory `}>
                                                                       {newInterest.meta_data && newInterest.meta_data.map((it:string, idx:number) => (
                                                                            <div key={`${it}_${idx}`} 
-                                                                                className=" max-w-[90%] flex flex-row justify-center items-center gap-1.5 text-[12px] font-medium bg-krono-700/50 border-[1.3px] border-krono-700 rounded-full px-2 py-1 "
+                                                                                className=" max-w-[90%] flex flex-row justify-center items-center gap-1.5 text-[12px] font-medium bg-krono-navy-700/50 border-[1.3px] border-krono-navy-700 rounded-full px-2 py-1 "
                                                                            >
                                                                                 <div className=" max-w-[90%] max-h-18 overflow-auto snap-y snap-x snap-mandatory rounded-2xl " >{it}</div>
                                                                                 <button 
@@ -3294,7 +3294,7 @@ const page = () => {
                                                                            type="text" 
                                                                            id="interest"
                                                                            placeholder='Canva...'
-                                                                           className=' w-62 max-md:w-42 text-[15px] font-medium focus:border-krono-700/95 focus:outline-0 border-[1.8px] border-krono-700/80 p-1.5 rounded-xl placeholder:font-normal placeholder:text-[15px] '
+                                                                           className=' w-62 max-md:w-42 text-[15px] font-medium focus:border-krono-navy-700/95 focus:outline-0 border-[1.8px] border-krono-navy-700/80 p-1.5 rounded-xl placeholder:font-normal placeholder:text-[15px] '
                                                                            value={newInterest.currentInterest || ""}
                                                                            onChange={(e) => setNewInterest({...newInterest, ["currentInterest"]:e.target.value})} 
                                                                            onKeyPress={(e) => {
@@ -3362,7 +3362,7 @@ const page = () => {
                                              buttonContent ={
                                                   <button 
                                                        type='button'
-                                                       className={`p-2 rounded-lg bg-krono-500/50 text-amber-400/55 cursor-pointer hover:scale-105 transition-all duration-200 ease `} 
+                                                       className={`p-2 rounded-lg bg-krono-red-900/50 text-amber-400/55 cursor-pointer hover:scale-105 transition-all duration-200 ease `} 
                                                        onClick={()=>{
                                                             setNewLanguage([]);
                                                        }}
@@ -3376,7 +3376,7 @@ const page = () => {
                                                   setOpenModals(prev => ({...prev, ["language"]: isOpen}));
                                              }}
                                         >
-                                             <div className=' w-[65vw] h-[75vh] max-md:w-[90vw] max-md:h-[70vh] flex flex-col justify-start items-center gap-3 p-4 bg-krono-950/10 backdrop-blur-sm text-krono-10 border-[1.5px] border-krono-700/90 rounded-2xl overflow-autosnap-y snap-mandatory'
+                                             <div className=' w-[65vw] h-[75vh] max-md:w-[90vw] max-md:h-[70vh] flex flex-col justify-start items-center gap-3 p-4 bg-krono-navy-1000/10 backdrop-blur-sm text-krono-gray-200 border-[1.5px] border-krono-navy-700/90 rounded-2xl overflow-autosnap-y snap-mandatory'
                                                   style={{scrollbarWidth: "none"}}
                                              >
                                                   <div className=' text-center text-[16px] textamber-500/90 w-full fontmedium '>C'est parti ⚡Ajouter une nouvelle langue</div>
@@ -3420,7 +3420,7 @@ const page = () => {
                                                        style={{scrollbarWidth: "none"}}
                                                   > 
                                                        <button type='button'
-                                                            className=' shrink-0 w-full flex justify-center items-center text-center text-[14px] font-medium text-krono-200/70 hover:text-krono-200/80 bg-krono-200/20 hover:bg-krono-200/25 rounded-lg border border-dashed border-transparent hover:border-krono-200/85 p-2 cursor-pointer button ' 
+                                                            className=' shrink-0 w-full flex justify-center items-center text-center text-[14px] font-medium text-krono-emerald-500/70 hover:text-krono-emerald-500/80 bg-krono-emerald-500/20 hover:bg-krono-emerald-500/25 rounded-lg border border-dashed border-transparent hover:border-krono-emerald-500/85 p-2 cursor-pointer button ' 
                                                             onClick={()=>{
                                                                  const newLanguageId = crypto.randomUUID();
                                                                  setNewLanguage(prev=> Array.isArray(prev) ? [...prev, {name: `langue ${newLanguage.length + 1}`, level:""}] : [{name: `langue ${newLanguage.length + 1}`, level:""}]);
@@ -3441,7 +3441,7 @@ const page = () => {
 
                                                                  return (
                                                                       <div key={`${lg.id}_${idx}`}
-                                                                           className=' shrink-0 w-full flex flex-row max-md:flex-col justify-start items-center gap-3 pb-1.5 rounded-lg border-b-[1.6px] border-b-krono-700  ' 
+                                                                           className=' shrink-0 w-full flex flex-row max-md:flex-col justify-start items-center gap-3 pb-1.5 rounded-lg border-b-[1.6px] border-b-krono-navy-700  ' 
                                                                       >
                                                                            <label htmlFor={`newLanguageName_${idx}`} 
                                                                                 className=' w-1/2 max-md:w-full font-medium '
@@ -3450,11 +3450,11 @@ const page = () => {
                                                                                      type='text' 
                                                                                      id={`newLanguageName_${idx}`}
                                                                                      placeholder='Langue'
-                                                                                     className=' w-full text-[15px] focus:border-krono-700/95 focus:outline-0 border-[1.8px] border-krono-700/60 p-1.5 rounded-xl placeholder:font-normal placeholder:text-[15px] '
+                                                                                     className=' w-full text-[15px] focus:border-krono-navy-700/95 focus:outline-0 border-[1.8px] border-krono-navy-700/60 p-1.5 rounded-xl placeholder:font-normal placeholder:text-[15px] '
                                                                                      value={newLanguageName}
                                                                                      onChange={(e) => {
-                                                                                          e.currentTarget.classList.remove("border-krono-400/65");
-                                                                                          e.currentTarget.classList.add("border-krono-700/60");
+                                                                                          e.currentTarget.classList.remove("border-krono-red-500/65");
+                                                                                          e.currentTarget.classList.add("border-krono-navy-700/60");
 
                                                                                           const newName = e.target.value;
                                                                                           setNewLanguage(prev => (Array.isArray(prev) ? prev : []).map((item:Record<string, string>, i:number) =>
@@ -3469,8 +3469,8 @@ const page = () => {
                                                                                      onBlur={(e) => {
                                                                                           if (!newLanguageName) {
                                                                                                toast.error("Veuillez remplir le champs langue!");
-                                                                                               e.currentTarget.classList.add("border-krono-400/65");
-                                                                                               e.currentTarget.classList.remove("border-krono-700/60");
+                                                                                               e.currentTarget.classList.add("border-krono-red-500/65");
+                                                                                               e.currentTarget.classList.remove("border-krono-navy-700/60");
                                                                                           }
                                                                                      }}
                                                                                      disabled={loading}
@@ -3491,15 +3491,15 @@ const page = () => {
                                                                                           ));
                                                                                      }}
                                                                                      dropdownClassName={"w-[18rem]max-md: w-full flex flex-row justify-center items-center "}
-                                                                                     triggerClassName={" w-full flex flex-row justify-between items-center gap-2 text-[14px] bg-krono-700/30 border-[1.5px] border-krono-700/90 p-1.5 rounded-lg cursor-pointer transition duration-300 ease"}
-                                                                                     ulClassName={"slide-bottom h-[9rem] top-full w-full flex flex-col gap-1 bg-krono-700/95 rounded-lg shadow-black/35 shadow-[0_5px_12px_-1px] shadowlg p-1 overflow-y-auto scroll-auto scrollbar-thin scrollbar-thumb-krono-600/50 scrollbar-track-krono-700/50 "}
-                                                                                     liClassName={" w-full justify-between bg-krono-750/30 p-1.5 text-[12px] border-[1.8px] border-transparent hover:border-krono-10/30 rounded-lg transition duration-300 esae "}
-                                                                                     liSelectedClassName={" w-full justify-between bg-krono-750/50 p-1.5 text-[13px] rounded-lg transition duration-300 esae "}
+                                                                                     triggerClassName={" w-full flex flex-row justify-between items-center gap-2 text-[14px] bg-krono-navy-700/30 border-[1.5px] border-krono-navy-700/90 p-1.5 rounded-lg cursor-pointer transition duration-300 ease"}
+                                                                                     ulClassName={"slide-bottom h-[9rem] top-full w-full flex flex-col gap-1 bg-krono-navy-700/95 rounded-lg shadow-black/35 shadow-[0_5px_12px_-1px] shadowlg p-1 overflow-y-auto scroll-auto scrollbar-thin scrollbar-thumb-krono-gray-500/50 scrollbar-track-krono-navy-700/50 "}
+                                                                                     liClassName={" w-full justify-between bg-krono-navy-800/30 p-1.5 text-[12px] border-[1.8px] border-transparent hover:border-krono-gray-200/30 rounded-lg transition duration-300 esae "}
+                                                                                     liSelectedClassName={" w-full justify-between bg-krono-navy-800/50 p-1.5 text-[13px] rounded-lg transition duration-300 esae "}
                                                                                 />
 
                                                                                 <button 
                                                                                      type='button'
-                                                                                     className='bg-red-500/15 hover:bg-red-500/20 border-[1.3px] border-transparent hover:border-red-500/75 hover:text-krono-10/90 text-red-400/60 font-semibold p-2 rounded-lg cursor-pointer button ' 
+                                                                                     className='bg-red-500/15 hover:bg-red-500/20 border-[1.3px] border-transparent hover:border-red-500/75 hover:text-krono-gray-200/90 text-red-400/60 font-semibold p-2 rounded-lg cursor-pointer button ' 
                                                                                      onClick={(e)=>{
                                                                                           setNewLanguage(prev => Array.isArray(prev) ? [...prev.filter((_:Record<string, any>, i:number) => i !== idx)] : [])
                                                                                      }}
@@ -3550,7 +3550,7 @@ const page = () => {
                               className=" fixed bottom-10 right-5 z-30 "
                               mainContentContainerClassName=" w-13 h-13 flex items-center justify-center rounded-full bg-cyan-400/25 hover:bg-cyan-400/35 max-md:bg-cyan-400/45 text-amber-400/75 hover:text-amber-400/85 hover:scale-105 p-1 button cursor-pointer transition-transform duration-300 ease"
                               itemClassName=" w-12 h-12 rounded-full flex items-center justify-center bgkrono-700/63 cursor-pointer button fab-btn-plus-item "
-                              tooltipClassName="rounded-lg px-2.5 py-1 bg-slate-500/30 text-[12px] font-medium shadow-md shadow-black/30 border border-krono-0/10 backdrop-blur-sm"
+                              tooltipClassName="rounded-lg px-2.5 py-1 bg-slate-500/30 text-[12px] font-medium shadow-md shadow-black/30 border border-krono-white/10 backdrop-blur-sm"
                               // radius = {90}
                               // startAngle = {180}
                               // endAngle = {260}

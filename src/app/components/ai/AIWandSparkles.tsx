@@ -84,9 +84,9 @@ export interface AIWandSparklesProps {
 // ─────────────────────────────────────────────────────────────────────────────
 
 export const TASK_BUTTONS: TaskButtonDef[] = [
-     { id: "improve", label: "Améliorer", tooltip: "Améliorer la clarté et l’impact du texte"  , accent:"text-violet-300 bg-violet-500/20 border-krono-50/60 ", overlayAccent:"from-violet-400", icon: <ChevronsUp size={18} strokeWidth={1.5} /> },
-     { id: "rewrite", label: "Reformuler", tooltip: "Réécrire le texte pour le rendre plus clair ou plus concis"  , accent:"text-cyan-400/70 bg-krono-250/20 border-krono-250/60 ", overlayAccent:"from-krono-250/90 ", icon: <Pencil size={18} strokeWidth={1.5} /> },
-     { id: "correct", label: "Corriger", tooltip: "Corriger les fautes et les erreurs"  , accent:"text-krono-200/80 bg-krono-200/25 border-krono-200/50 ", overlayAccent:"from-krono-200/80 ", icon: <Eraser size={18} strokeWidth={1.5} /> },
+     { id: "improve", label: "Améliorer", tooltip: "Améliorer la clarté et l’impact du texte"  , accent:"text-violet-300 bg-violet-500/20 border-krono-violet-500/60 ", overlayAccent:"from-violet-400", icon: <ChevronsUp size={18} strokeWidth={1.5} /> },
+     { id: "rewrite", label: "Reformuler", tooltip: "Réécrire le texte pour le rendre plus clair ou plus concis"  , accent:"text-cyan-400/70 bg-krono-blue-500/20 border-krono-blue-500/60 ", overlayAccent:"from-krono-blue-500/90 ", icon: <Pencil size={18} strokeWidth={1.5} /> },
+     { id: "correct", label: "Corriger", tooltip: "Corriger les fautes et les erreurs"  , accent:"text-krono-emerald-500/80 bg-krono-emerald-500/25 border-krono-emerald-500/50 ", overlayAccent:"from-krono-emerald-500/80 ", icon: <Eraser size={18} strokeWidth={1.5} /> },
      { id: "shorten", label: "Résumer", tooltip: "Résumer le texte pour en conserver le contenu principal"  , accent:"text-fuchsia-400/70 bg-fuchsia-400/20 border-fuchsia-400/30 ", overlayAccent:"from-fuchsia-400/80 ", icon: <Scissors size={18} strokeWidth={1.5} /> },
      { id: "expand", label: "Développer", tooltip: "Développer le texte et enrichir son contenu"  , accent:"text-cyan-400/80 bg-cyan-400/15 border-cyan-400/40 ", overlayAccent:"from-cyan-400/90 ", icon: <Feather size={18} strokeWidth={1.5} /> },
      { id: "suggest", label: "Éclairer", tooltip: "Proposer des idées ou des suggestions d'amélioration"  , accent:"text-amber-40₀/75 bg-amber-4₀₀/2₀ border-amber-4₀₀/3₅ ", overlayAccent:"from-amber-4₀₀/6₅ ", icon: <Lightbulb size={18} strokeWidth={1.5} /> },
@@ -226,8 +226,8 @@ export function AIWandSparkles({
           <div ref={rootRef} className={className ?? ""}>
                {/* ── Bouton baguette ── */}
                <Tooltip content={loading ? "Génération IA en cours" : tooltip} type="onHover" position="left" align="end" gap={10} 
-                    className=" w-fit bg-krono-750/65 backdrop-blur-[3px] text-nowrap text-krono-0/90 font-[450] rounded-lg p-1.5 text-sm z-10"
-                    tailClassName="bg-krono-750/60 backdrop-blur-[1px] w-2.5 h-2.5 "
+                    className=" w-fit bg-krono-navy-800/65 backdrop-blur-[3px] text-nowrap text-krono-white/90 font-[450] rounded-lg p-1.5 text-sm z-10"
+                    tailClassName="bg-krono-navy-800/60 backdrop-blur-[1px] w-2.5 h-2.5 "
                >     
                     <div className={`${loading ? " aura-1 aura-color-amber-400/80 aura-speed-1.5 aura-radius-[100%] aura-padding-[2.5px] aura-direction-[360deg] aura-blur-after-sm aura-blur-before-lg aura-opacity-after-71 aura-opavity-before-30 " : ""} `} >              
                          <button
@@ -261,7 +261,7 @@ export function AIWandSparkles({
                     <div className={toolsClassName ?? "isolate"} role="dialog" aria-label="Assistant IA">
                          <button
                               type="button"
-                              className=" p-px pr-2 border-r-[1.3px] border-r-krono-10/80 "
+                              className=" p-px pr-2 border-r-[1.3px] border-r-krono-gray-200/80 "
                               onClick={(e) => e.preventDefault()}
                               onMouseDown={(e) => e.preventDefault()}
                          >
@@ -276,7 +276,7 @@ export function AIWandSparkles({
                                    content={
                                         <div className=" shrink-0 flex flex-col items-center justify-center gap-1 text-[13px] text-center font-[480]">
                                              <span>{label}</span>
-                                             <span className=" text-krono-750 ">{tooltip}</span>
+                                             <span className=" text-krono-navy-800 ">{tooltip}</span>
                                         </div>
                                    } 
                                    type="onHover" position="bottom" align="end" gap={2} 
@@ -291,7 +291,7 @@ export function AIWandSparkles({
                                         onMouseDown={(e) => e.preventDefault()}
                                         onClick={() => handleTaskClick(id)}
                                         className={` flex items-center justify-center gap-2 rounded-lg p-1.5 text-[13px] font-medium button cursor-pointer transition-all duration-200 ease-cubic-bezier disabled:pointer-events-none disabled:opacity-40 ${
-                                             task === id ? "bg-slate-500/85" : "bg-krono-700/50 hover:bg-krono-700 "
+                                             task === id ? "bg-slate-500/85" : "bg-krono-navy-700/50 hover:bg-krono-navy-700 "
                                         }`}
                                    >
                                         {icon}
@@ -311,7 +311,7 @@ export function AIWandSparkles({
                                         id="ai-wand-instruction"
                                         placeholder="..."
                                         rows={4}
-                                        className="w-full rounded-lg border-[1.3px] border-krono-600/10 p-1.5 text-[15px] font-medium focus:border-krono-600/20 focus:outline-0"
+                                        className="w-full rounded-lg border-[1.3px] border-krono-gray-500/10 p-1.5 text-[15px] font-medium focus:border-krono-gray-500/20 focus:outline-0"
                                         value={userInput}
                                         onChange={(e) => setUserInput(e.target.value)}
                                         onKeyDown={(e) => {

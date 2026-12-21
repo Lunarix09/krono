@@ -29,7 +29,8 @@ interface AuthState {
 // Elle renvoie un objet contenant l'utilisateur, son rôle, et des indicateurs d'authentification et de chargement.
 // Elle est utilisée uniquement côté client, car elle dépend de l'état de la session qui est géré par le client.
 
-export function useAuth() {
+export function useAuth(options: { redirectOnUnauthenticated?: boolean } = {}) {
+     const { redirectOnUnauthenticated = true } = options;
      const router = useRouter();
      const { data: session, status: sessionStatus  } = useSession();
 
@@ -62,7 +63,7 @@ export function useAuth() {
                          });
                     }
                
-                    router.replace("/");
+                    if (redirectOnUnauthenticated) router.replace("/");
                     return;
                }
                
@@ -86,7 +87,7 @@ export function useAuth() {
                               role: null,
                          });
                
-                         router.replace("/");
+                         if (redirectOnUnauthenticated) router.replace("/");
                          return;
                     }
           
@@ -112,7 +113,7 @@ export function useAuth() {
                               role: null,
                          });
                
-                         router.replace("/");
+                         if (redirectOnUnauthenticated) router.replace("/");
                          return;
                     }
           
@@ -135,7 +136,7 @@ export function useAuth() {
                          role: null,
                     });
           
-                    router.replace("/");
+                    if (redirectOnUnauthenticated) router.replace("/");
                }
           }
           
@@ -145,7 +146,7 @@ export function useAuth() {
                cancelled = true;
           };
           
-     }, [sessionStatus, router, session]);
+     }, [sessionStatus, router, session, redirectOnUnauthenticated]);
 
      // return {
      //      // session proviens de next-auth, depuis son initialisation dans le layout.tsx

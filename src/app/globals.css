@@ -1,30 +1,30 @@
 @import "./styles/font.css";
 @import "tailwindcss";
+@import "./styles/colors.css";
 @import "./themes.css";
 
 
 @theme inline {
-     --color-krono-1000: var(--krono-1000);
-     --color-krono-950: var(--krono-950);
-     --color-krono-925: var(--krono-925);
-     --color-krono-900: var(--krono-900);
-     --color-krono-800: var(--krono-800);
-     --color-krono-750: var(--krono-750);
-     --color-krono-700: var(--krono-700);
-     --color-krono-600: var(--krono-600);
-     --color-krono-500: var(--krono-500);
-     --color-krono-400: var(--krono-400);
-     --color-krono-350: var(--krono-350);
-     --color-krono-300: var(--krono-300);
-     --color-krono-250: var(--krono-250);
-     --color-krono-220: var(--krono-220);
-     --color-krono-210: var(--krono-210);
-     --color-krono-200: var(--krono-200);
-     --color-krono-110: var(--krono-110);
-     --color-krono-100: var(--krono-100);
-     --color-krono-50: var(--krono-50);
-     --color-krono-10: var(--krono-10);
-     --color-krono-0: var(--krono-0);
+     /* Palette de l'application — valeurs et rôles dans styles/colors.css */
+     --color-krono-navy-1000: var(--krono-navy-1000);
+     --color-krono-navy-900: var(--krono-navy-900);
+     --color-krono-navy-800: var(--krono-navy-800);
+     --color-krono-navy-700: var(--krono-navy-700);
+     --color-krono-indigo-900: var(--krono-indigo-900);
+     --color-krono-gray-500: var(--krono-gray-500);
+     --color-krono-gray-200: var(--krono-gray-200);
+     --color-krono-white: var(--krono-white);
+     --color-krono-emerald-500: var(--krono-emerald-500);
+     --color-krono-emerald-600: var(--krono-emerald-600);
+     --color-krono-emerald-900: var(--krono-emerald-900);
+     --color-krono-blue-500: var(--krono-blue-500);
+     --color-krono-blue-700: var(--krono-blue-700);
+     --color-krono-amber-400: var(--krono-amber-400);
+     --color-krono-orange-500: var(--krono-orange-500);
+     --color-krono-violet-500: var(--krono-violet-500);
+     --color-krono-red-500: var(--krono-red-500);
+     --color-krono-red-900: var(--krono-red-900);
+     --color-krono-rose-500: var(--krono-rose-500);
 
      --font-dm_sans: var(--font-dm_sans);
      --font-bricolage_grotesque: var(--font-bricolage_grotesque);
@@ -35,35 +35,14 @@
      --font-plus_jakarta_sans: var(--font-plus_jakarta_sans);
 }
 
+/* Les couleurs de l'application sont dans styles/colors.css.
+   Ici on ne garde que les polices. */
 :root {
-     --krono-1000: hsl(240, 88%, 6%);
-     --krono-950: hsl(244, 88%, 5%);
-     --krono-925: hsl(243, 28%, 13%);
-     --krono-900: hsl(242, 53%, 13%);
-     --krono-800: oklch(0.439 0 0);
-     --krono-750: hsl(242, 52%, 11%);
-     --krono-700: hsl(244, 23%, 24%);
-     --krono-600: oklch(0.708 0 0);
-     --krono-500: oklch(0.396 0.141 25.723);
-     --krono-400: oklch(0.637 0.237 25.331);
-     --krono-350: oklch(63.008% 0.22416 13.131);
-     --krono-300: oklch(0.488 0.243 264.376);
-     --krono-250: oklch(56.117% 0.1626 254.932);
-     --krono-220: oklch(35.929% 0.0762 162.878);
-     --krono-210: oklch(53.648% 0.14899 148.892);
-     --krono-200: oklch(0.696 0.17 162.48);
-     --krono-110: oklch(71.983% 0.1768 53.076);
-     --krono-100: oklch(0.769 0.188 70.08);
-     --krono-50: oklch(60.565% 0.26388 304.366);
-     --krono-10: oklch(87.917% 0.0001 271.152);
-     --krono-0: oklch(96.416% 0.00011 271.152);
      --font-dm_sans: "DM Sans", sans-serif;
      --font-roboto: "Roboto", sans-serif;
      --font-bricolage_grotesque: "Bricolage Grotesque", sans-serif;
      --font-exo: "Exo", sans-serif;
      --font-red_rose: "Red Rose", serif;
-     /* color-slate */
-
 }
 
 @theme {
@@ -175,16 +154,16 @@
 }
 
 .lineThrough {
-     text-decoration: line-through oklch(70.216% 0.18922 22.207 / 0.751);
+     text-decoration: line-through var(--krono-danger-line);
 }
 
 .button {
-     box-shadow: 0 4px 6px -1px #00000035;
+     box-shadow: 0 4px 6px -1px var(--krono-shadow);
 }
 
 @keyframes get_started {
      0% {
-          background: linear-gradient(90deg, var(--krono-220) 5%, #b2d6b3 100%);
+          background: linear-gradient(90deg, var(--krono-emerald-900) 5%, var(--krono-mint-200) 100%);
           background-size: 200% 100%;
           background-position: 200% 100%;
           opacity: 0.6;
@@ -197,7 +176,7 @@
 }
 
 .get-started {
-     background: linear-gradient(90deg, var(--krono-220) 5%, #b2d6b3 100%);
+     background: linear-gradient(90deg, var(--krono-emerald-900) 5%, var(--krono-mint-200) 100%);
      background-size: 200% 100%;
      animation: get_started 4s infinite ease;
 }
@@ -220,8 +199,8 @@
 
      /* Crée la grille avec des dégradés linéaires */
      background-image:
-          linear-gradient(rgba(255, 255, 255, 0.114) 1px, transparent 1px),
-          linear-gradient(90deg, rgba(255, 255, 255, 0.114) 1px, transparent 1px);
+          linear-gradient(var(--krono-grid-white) 1px, transparent 1px),
+          linear-gradient(90deg, var(--krono-grid-white) 1px, transparent 1px);
 
      /* Taille de la grille - ajuste selon tes besoins */
      background-size: 70px 70px;
@@ -241,7 +220,7 @@
      --g: 10px;
      /* the gap between dashes */
 
-     --c: #55627034 25%, #0000 0;
+     --c: var(--krono-grid-line) 25%, #0000 0;
      background:
           conic-gradient(at var(--g) var(--t), var(--c)) calc((var(--s)/var(--n) - var(--g) + var(--t))/2) 0/ calc(var(--s)/var(--n)) var(--s),
           conic-gradient(from 180deg at var(--t) var(--g), var(--c)) 0 calc((var(--s)/var(--n) - var(--g) + var(--t))/2)/ var(--s) calc(var(--s)/var(--n));
@@ -259,7 +238,7 @@
      /* the thickness */
 
      background:
-          conic-gradient(from 90deg at var(--t) var(--t), #0000 25%, #55627034 0) 0 0/var(--s) var(--s);
+          conic-gradient(from 90deg at var(--t) var(--t), #0000 25%, var(--krono-grid-line) 0) 0 0/var(--s) var(--s);
      /* you probably don't need to set any size in your case */
      /* width:100%; */
      /* height:  max-content; */
@@ -268,44 +247,44 @@
 }
 
 .grid-lines-2 {
-     background-color: rgba(13, 34, 93, 1);
+     background-color: var(--krono-grid-panel);
      opacity: 0.8;
-     background-image: repeating-linear-gradient(0deg, transparent, transparent 35px, #bbbbbb 35px, #bbbbbb 36px, transparent 36px, transparent 71px, #bbbbbb 71px, #bbbbbb 72px), repeating-linear-gradient(90deg, transparent, transparent 35px, #bbbbbb 35px, #bbbbbb 36px, transparent 36px, transparent 71px, #bbbbbb 71px, #bbbbbb 72px), radial-gradient(circle at 36px 36px, #bbbbbb 2.88px, transparent 3.38px), radial-gradient(circle at 0px 0px, #bbbbbb 2.16px, transparent 2.66px), radial-gradient(circle at 72px 0px, #bbbbbb 2.16px, transparent 2.66px), radial-gradient(circle at 0px 72px, #bbbbbb 2.16px, transparent 2.66px), radial-gradient(circle at 72px 72px, #bbbbbb 2.16px, transparent 2.66px);
+     background-image: repeating-linear-gradient(0deg, transparent, transparent 35px, var(--krono-grid-dot) 35px, var(--krono-grid-dot) 36px, transparent 36px, transparent 71px, var(--krono-grid-dot) 71px, var(--krono-grid-dot) 72px), repeating-linear-gradient(90deg, transparent, transparent 35px, var(--krono-grid-dot) 35px, var(--krono-grid-dot) 36px, transparent 36px, transparent 71px, var(--krono-grid-dot) 71px, var(--krono-grid-dot) 72px), radial-gradient(circle at 36px 36px, var(--krono-grid-dot) 2.88px, transparent 3.38px), radial-gradient(circle at 0px 0px, var(--krono-grid-dot) 2.16px, transparent 2.66px), radial-gradient(circle at 72px 0px, var(--krono-grid-dot) 2.16px, transparent 2.66px), radial-gradient(circle at 0px 72px, var(--krono-grid-dot) 2.16px, transparent 2.66px), radial-gradient(circle at 72px 72px, var(--krono-grid-dot) 2.16px, transparent 2.66px);
      background-size: 72px 72px;
 }
 
 .grid-lines-3 {
-     background-color: rgba(13, 34, 93, 1);
+     background-color: var(--krono-grid-panel);
      opacity: 0.8;
-     background-image: repeating-linear-gradient(to right, transparent 0, transparent 3px, rgba(13, 34, 93, 1) 3px, rgba(13, 34, 93, 1) 9px, transparent 9px, transparent 12px), repeating-linear-gradient(to bottom, transparent 0, transparent 3px, rgba(13, 34, 93, 1) 3px, rgba(13, 34, 93, 1) 9px, transparent 9px, transparent 12px), linear-gradient(to bottom, #bbbbbb 1.08px, transparent 1.08px), linear-gradient(to right, #bbbbbb 1.08px, transparent 1.08px);
+     background-image: repeating-linear-gradient(to right, transparent 0, transparent 3px, var(--krono-grid-panel) 3px, var(--krono-grid-panel) 9px, transparent 9px, transparent 12px), repeating-linear-gradient(to bottom, transparent 0, transparent 3px, var(--krono-grid-panel) 3px, var(--krono-grid-panel) 9px, transparent 9px, transparent 12px), linear-gradient(to bottom, var(--krono-grid-dot) 1.08px, transparent 1.08px), linear-gradient(to right, var(--krono-grid-dot) 1.08px, transparent 1.08px);
      background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
      background-position: 0 0, 0 0, 0 -0.36px, -0.36px 0;
 }
 
 .grid-lines-4 {
-     background-color: rgba(13, 34, 93, 1);
+     background-color: var(--krono-grid-panel);
      opacity: 0.8;
-     background-image: linear-gradient(#bbbbbb 1.8px, transparent 1.8px), linear-gradient(90deg, #bbbbbb 1.8px, transparent 1.8px), linear-gradient(#bbbbbb 0.9px, transparent 0.9px), linear-gradient(90deg, #bbbbbb 0.9px, rgba(13, 34, 93, 1) 0.9px);
+     background-image: linear-gradient(var(--krono-grid-dot) 1.8px, transparent 1.8px), linear-gradient(90deg, var(--krono-grid-dot) 1.8px, transparent 1.8px), linear-gradient(var(--krono-grid-dot) 0.9px, transparent 0.9px), linear-gradient(90deg, var(--krono-grid-dot) 0.9px, var(--krono-grid-panel) 0.9px);
      background-size: 90px 90px, 90px 90px, 18px 18px, 18px 18px;
      background-position: -1.8px -1.8px, -1.8px -1.8px, -0.9px -0.9px, -0.9px -0.9px;
 }
 
 .alveol-grid-1 {
-     background-color: var(--krono-1000);
+     background-color: var(--krono-navy-1000);
      opacity: 0.8;
-     background-image: radial-gradient(circle farthest-side at 0% 50%, var(--krono-1000) 23.5%, transparent 0), radial-gradient(circle farthest-side at 0% 50%, #55627034 24%, transparent 0), linear-gradient(var(--krono-1000) 14%, transparent 0, transparent 85%, var(--krono-1000) 0), linear-gradient(150deg, var(--krono-1000) 24%, #55627034 0 26%, transparent 0 74%, #55627034 0 76%, var(--krono-1000) 0), linear-gradient(30deg, var(--krono-1000) 24%, #55627034 0 26%, transparent 0 74%, #55627034 0 76%, var(--krono-1000) 0), linear-gradient(90deg, #55627034 1.6%, var(--krono-1000) 0 98.4%, #55627034 0);
+     background-image: radial-gradient(circle farthest-side at 0% 50%, var(--krono-navy-1000) 23.5%, transparent 0), radial-gradient(circle farthest-side at 0% 50%, var(--krono-grid-line) 24%, transparent 0), linear-gradient(var(--krono-navy-1000) 14%, transparent 0, transparent 85%, var(--krono-navy-1000) 0), linear-gradient(150deg, var(--krono-navy-1000) 24%, var(--krono-grid-line) 0 26%, transparent 0 74%, var(--krono-grid-line) 0 76%, var(--krono-navy-1000) 0), linear-gradient(30deg, var(--krono-navy-1000) 24%, var(--krono-grid-line) 0 26%, transparent 0 74%, var(--krono-grid-line) 0 76%, var(--krono-navy-1000) 0), linear-gradient(90deg, var(--krono-grid-line) 1.6%, var(--krono-navy-1000) 0 98.4%, var(--krono-grid-line) 0);
      background-position: 28px 41px, 26px 41px, 0 0, 0 0, 0 0, 0 0;
      background-size: 54px 81px;
 }
 
 .alveol-grid-2 {
-     background-color: var(--krono-1000);
+     background-color: var(--krono-navy-1000);
      opacity: 0.8;
-     background-image: radial-gradient(circle farthest-side at 0% 50%, var(--krono-1000) 23.5%, transparent 0), radial-gradient(circle farthest-side at 0% 50%, #bbbbbb 24%, transparent 0), linear-gradient(var(--krono-1000) 14%, transparent 0, transparent 85%, var(--krono-1000) 0), linear-gradient(150deg, var(--krono-1000) 24%, #bbbbbb 0 26%, transparent 0 74%, #bbbbbb 0 76%, var(--krono-1000) 0), linear-gradient(30deg, var(--krono-1000) 24%, #bbbbbb 0 26%, transparent 0 74%, #bbbbbb 0 76%, var(--krono-1000) 0), linear-gradient(90deg, #bbbbbb 1.6%, var(--krono-1000) 0 98.4%, #bbbbbb 0);
+     background-image: radial-gradient(circle farthest-side at 0% 50%, var(--krono-navy-1000) 23.5%, transparent 0), radial-gradient(circle farthest-side at 0% 50%, var(--krono-grid-dot) 24%, transparent 0), linear-gradient(var(--krono-navy-1000) 14%, transparent 0, transparent 85%, var(--krono-navy-1000) 0), linear-gradient(150deg, var(--krono-navy-1000) 24%, var(--krono-grid-dot) 0 26%, transparent 0 74%, var(--krono-grid-dot) 0 76%, var(--krono-navy-1000) 0), linear-gradient(30deg, var(--krono-navy-1000) 24%, var(--krono-grid-dot) 0 26%, transparent 0 74%, var(--krono-grid-dot) 0 76%, var(--krono-navy-1000) 0), linear-gradient(90deg, var(--krono-grid-dot) 1.6%, var(--krono-navy-1000) 0 98.4%, var(--krono-grid-dot) 0);
      background-position: 28px 41px, 26px 41px, 0 0, 0 0, 0 0, 0 0;
      background-size: 54px 81px;
-     mask-image: radial-gradient(ellipse at center, #55627034 0%, rgba(0, 0, 0, 0) 75%);
-     -webkit-mask-image: radial-gradient(ellipse at center, #55627034 0%, rgba(0, 0, 0, 0) 75%);
+     mask-image: radial-gradient(ellipse at center, var(--krono-grid-line) 0%, rgba(0, 0, 0, 0) 75%);
+     -webkit-mask-image: radial-gradient(ellipse at center, var(--krono-grid-line) 0%, rgba(0, 0, 0, 0) 75%);
      mask-size: 100% 100%;
      -webkit-mask-size: 100% 100%;
      mask-repeat: no-repeat;
@@ -569,19 +548,19 @@ tS style={{
 }
 
 ::-webkit-scrollbar-thumb {
-     background: linear-gradient(180deg, rgba(88, 98, 112, 0.5), rgba(88, 98, 112, 0.3));
+     background: linear-gradient(180deg, var(--krono-scrollbar-thumb), color-mix(in srgb, var(--krono-scrollbar-thumb) 60%, transparent));
      border-radius: 3px;
      transition: background 0.3s ease;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-     background: linear-gradient(180deg, rgba(88, 98, 112, 0.8), rgba(88, 98, 112, 0.6));
+     background: linear-gradient(180deg, var(--krono-scrollbar-thumb-hover), color-mix(in srgb, var(--krono-scrollbar-thumb-hover) 75%, transparent));
 }
 
 /* Firefox scrollbar */
 * {
      scrollbar-width: thin;
-     scrollbar-color: rgba(88, 98, 112, 0.5) transparent;
+     scrollbar-color: var(--krono-scrollbar-thumb) transparent;
 }
 
 /* ──── DASHBOARD ANIMATIONS ──── */
@@ -639,7 +618,7 @@ tS style={{
 
 /* ──── GRADIENT ANIMATIONS ──── */
 .gradient-shimmer {
-     background: linear-gradient(90deg, rgba(88, 98, 112, 0.3), transparent);
+     background: linear-gradient(90deg, color-mix(in srgb, var(--krono-scrollbar-thumb) 60%, transparent), transparent);
      animation: shimmer 2s infinite;
 }
 
@@ -655,7 +634,7 @@ tS style={{
 
 /* ──── HOVER/FOCUS STATES ──── */
 .dashboard-btn:focus-visible {
-     outline: 2px solid var(--krono-300);
+     outline: 2px solid var(--krono-blue-700);
      outline-offset: 2px;
 }
 

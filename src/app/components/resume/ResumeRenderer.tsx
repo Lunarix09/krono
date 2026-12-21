@@ -2,7 +2,8 @@
 
 import { EngagementType } from "@/utils/engagements";
 import MinimalResume from "./templates/MinimalResume";
-import { generateResumeFileName } from "@/utils/generateResumeFileName";
+import ModernResume from "./templates/ModernResume";
+import { generateResumePdf } from "@/utils/resumePdf";
 
 export type ResumeTemplate = 
      | "modern" 
@@ -114,7 +115,7 @@ export interface Project {
      url?: string;
 }
 
-const structureSections = {
+export const structureSections = {
      professional: [
           "profile",
           "experience",
@@ -150,109 +151,51 @@ const structureSections = {
 } satisfies Record<ResumeStructure, string[]>;
 
 export type StoredPdfResult = {
+     url: string;
+     token: string;
+     fileName: string;
+     pageCount: number;
      storagePath: string;
-     signedUrl: string;
 };
-   
+
+/* Génère un PDF texte (copiable, compatible OCR) à partir des données du CV,
+   puis l'enregistre en base. Le lien public est renvoyé dans storagePath. */
 export const generateAndStoreResumePdf = async (
      doc: { id: string; firstName: string; lastName: string },
-     resumeRef: React.RefObject<HTMLDivElement | null>
+     data: ResumeData
 ): Promise<StoredPdfResult> => {
-     const element = resumeRef.current;
-   
-     if (!element) {
-       throw new Error("La référence du CV est introuvable.");
-     }
-   
-     const html2pdf = (await import("html2pdf.js")).default;
-     const file_name = generateResumeFileName(doc.firstName, doc.lastName);
-   
-     const pdfBlob = await html2pdf()
-     .set({
-          margin: 0,
-          filename: `${file_name}`,
-          image: {
-               type: "jpeg",
-               quality: 0.98,
-          },
-          html2canvas: {
-               scale: 2,
-               useCORS: true,
-          },
-          jsPDF: {
-               unit: "mm",
-               format: "a4",
-               orientation: "portrait",
-          },
-          pagebreak: {
-               mode: ["css", "legacy"],
-          },
-     } as any)
-     .from(element)
-     .outputPdf("blob");
-   
-     const formData = new FormData();
-     formData.append("file", pdfBlob, `${file_name}`);
-     formData.append("documentId", doc.id);
-   
-     const response = await fetch("/api/documents/pdf", {
-       method: "POST",
-       body: formData,
-     });
-   
-     const result = await response.json();
-   
-     if (!response.ok) {
-       throw new Error(result.error || "Erreur lors du stockage du PDF.");
-     }
-   
-     return result;
-   };
+     const { blob, fileName, pageCount } = await generateResumePdf(data);
 
+     const formData = new FormData();
+     formData.append("file", blob, fileName);
+     formData.append("documentId", doc.id);
+     formData.append("pageCount", String(pageCount));
+
+     const response = await fetch("/api/documents/pdf", {
+          method: "POST",
+          body: formData,
+     });
+
+     const result = await response.json();
+
+     if (!response.ok) {
+          throw new Error(result.error || "Erreur lors du stockage du PDF.");
+     }
+
+     return { ...result, storagePath: result.url };
+};
+
+/* Ouvre le PDF déjà enregistré pour ce CV (lien public). */
 export const handleResumeDownload = async (
      doc: Record<string, any>,
-     resumeRef: React.RefObject<HTMLDivElement>
+     _resumeRef?: unknown
 ) => {
-     if (!resumeRef.current) return;
-
-     // 1. Enregistrer le téléchargement
-     const response = await fetch(`/api/documents/${doc.id}/download`, {
-     method: "POST",
-     });
-
-     if (!response.ok) {
-     throw new Error("Unable to register download");
+     const response = await fetch(`/api/documents/pdf?documentId=${encodeURIComponent(doc.id)}`);
+     const result = await response.json().catch(() => ({}));
+     if (!response.ok || !result.url) {
+          throw new Error("Aucun PDF disponible pour ce CV.");
      }
-
-     // 2. Générer le PDF
-     const html2pdf = (await import("html2pdf.js")).default;
-
-     await html2pdf()
-     .set({
-          margin: 0,
-          filename: `${doc.title || "resume"}.pdf`,
-          image: {
-               type: "jpeg",
-               quality: 0.98,
-          },
-          html2canvas: {
-               scale: 2,
-               useCORS: true,
-          },
-          jsPDF: {
-               unit: "mm",
-               format: "a4",
-               orientation: "portrait",
-          },
-
-          // html2pdf.js supporte cette option,
-          // mais les typings peuvent ne pas la déclarer.
-          pagebreak: {
-               mode: ["css", "legacy"],
-          },
-     } as any)
-     .from(resumeRef.current)
-     .save();
+     window.open(result.url, "_blank", "noopener,noreferrer");
 };
 
 interface ResumeRendererProps {
@@ -263,13 +206,14 @@ interface ResumeRendererProps {
 
 export function ResumeRenderer({ data, ref, isEditing }: ResumeRendererProps) {
      switch (data.template) {
-     // case "modern":
-     //      return <ModernResume 
-     //           data={data} 
-     //           ref={ref} 
-     //           isEditing={isEditing} 
-     //           handleResumeDownload={handleResumeDownload}
-     //      />;
+     case "modern":
+          return <ModernResume
+               data={data}
+               structure={structureSections[data.structure]}
+               ref={ref}
+               isEditing={isEditing}
+               handleDownload={handleResumeDownload}
+          />;
 
      case "minimal":
           return <MinimalResume 
