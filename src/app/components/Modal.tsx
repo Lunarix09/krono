@@ -10,12 +10,13 @@ interface ModalProps {
      buttonClassName?: string;
      closeBtnContent?: React.ReactNode ;
      closeBtnClassName?: string ;
+     closeOnBackdrop?: boolean;
      modalBackgroundActions?: ()=>void;
      isOpen?: boolean;
      setIsOpen?: (isOpen: boolean) => void;
 }
 
-const Modal = ({children, buttonContent, className, buttonClassName, closeBtnContent, closeBtnClassName, modalBackgroundActions, isOpen: externalIsOpen, setIsOpen}: ModalProps) => { //  isOpen:externalIsOpen signifie que la prop isOpen est renommée en externalIsOpen à l'intérieur du composant pour éviter les conflits avec l'état interne
+const Modal = ({children, buttonContent, className, buttonClassName, closeBtnContent, closeBtnClassName, closeOnBackdrop = true, modalBackgroundActions, isOpen: externalIsOpen, setIsOpen}: ModalProps) => { //  isOpen:externalIsOpen signifie que la prop isOpen est renommée en externalIsOpen à l'intérieur du composant pour éviter les conflits avec l'état interne
      const hasButtonContent = buttonContent != null;
      const [internalModalOpen, setInternalModalOpen] = React.useState<boolean>(!hasButtonContent);
      const [isClosing, setIsClosing] = React.useState<boolean>(false);
@@ -47,7 +48,7 @@ const Modal = ({children, buttonContent, className, buttonClassName, closeBtnCon
           <div className='fixed inset-0 transition-all duration-400 ease-in-out z-40' >
                <div 
                     className="fixed inset-0 backdrop-blur-[0.65px] bg-gray-900/72 -black/43 cursor-pointer "
-                    onClick={(e)=>{handleClose()}}
+                    onClick={(e)=>{ if (closeOnBackdrop) handleClose() }}
                     style={{opacity: isClosing ? 0.5 : 1}}
                ></div>
 

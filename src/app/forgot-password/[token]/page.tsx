@@ -21,11 +21,11 @@ export default function Page() {
 
      const resetBorder = (ref: React.RefObject<HTMLInputElement | null>) => {
          ref.current?.classList.remove('border-red-400')
-         ref.current?.classList.add('border-krono-700/85')
+         ref.current?.classList.add('border-krono-navy-700/85')
        }
      
        const setErrorBorder = (ref: React.RefObject<HTMLInputElement | null>) => {
-         ref.current?.classList.remove('border-krono-700/85')
+         ref.current?.classList.remove('border-krono-navy-700/85')
          ref.current?.classList.add('border-red-400')
        }
 
@@ -78,7 +78,7 @@ export default function Page() {
 
      return (
           <Wrapper>
-               <div className="flex flex-col justify-center items-center bg--krono-0/90 p-3 ">
+               <div className="flex flex-col justify-center items-center bg--krono-white/90 p-3 ">
                          
                     <div className="flex flex-col items-center justify-center gap-6 p-8 max-[425px]:p-5 w-[40vw] rounded-3xl md:max-[990px]:w-[58vw] max-md:min-[485px]:w-[70vw] max-[485px]:w-[95vw] bg-gray-100 shadow-xl shadow-black/20 font-dm_sans">
                          <form 
@@ -87,7 +87,7 @@ export default function Page() {
                               <label 
                                    htmlFor="password"
                                    className='col-span-2 col-start-1 flex flex-col'>
-                                   <div className=' flex flex-row text-[15px] text-krono-900/90 font-normal'><LockKeyhole size={18} strokeWidth={1.25} />&nbsp; Mot de passe <p className=' text-red-400 font-bold'>&nbsp; *</p> </div>
+                                   <div className=' flex flex-row text-[15px] text-krono-indigo-900/90 font-normal'><LockKeyhole size={18} strokeWidth={1.25} />&nbsp; Mot de passe <p className=' text-red-400 font-bold'>&nbsp; *</p> </div>
                                    <input 
                                         type="password" 
                                         name="password" 
@@ -96,7 +96,7 @@ export default function Page() {
                                         required
                                         placeholder='........'
                                         min={8}
-                                        className='focus:border-krono-700 focus:outline-0 text-[16px] text-krono-900 font-medium border-[1.8px] border-krono-700/85 p-1.5 rounded-xl placeholder:text-[40px] '
+                                        className='focus:border-krono-navy-700 focus:outline-0 text-[16px] text-krono-indigo-900 font-medium border-[1.8px] border-krono-navy-700/85 p-1.5 rounded-xl placeholder:text-[40px] '
                                         value={password}
                                         onChange={(e)=>{setPassword(e.target.value)}}
                                         onFocus={()=>{resetBorder(passWRef)}}
@@ -106,7 +106,7 @@ export default function Page() {
                               <label 
                                    htmlFor="confirm_password"
                                    className='col-span-2 col-start-1 flex flex-col'>
-                                   <div className=' flex flex-row text-[15px] text-krono-900/90 font-normal'><LockKeyhole size={18} strokeWidth={1.25} />&nbsp; Confirmer le mot de passe <p className=' text-red-400 font-bold'>&nbsp; *</p> </div>
+                                   <div className=' flex flex-row text-[15px] text-krono-indigo-900/90 font-normal'><LockKeyhole size={18} strokeWidth={1.25} />&nbsp; Confirmer le mot de passe <p className=' text-red-400 font-bold'>&nbsp; *</p> </div>
                                    <input 
                                         type="password" 
                                         name="password" 
@@ -115,7 +115,7 @@ export default function Page() {
                                         required
                                         placeholder='........'
                                         min={8}
-                                        className='focus:border-krono-700 focus:outline-0 text-[16px] text-krono-900 font-medium border-[1.8px] border-krono-700/85 p-1.5 rounded-xl placeholder:text-[40px]'
+                                        className='focus:border-krono-navy-700 focus:outline-0 text-[16px] text-krono-indigo-900 font-medium border-[1.8px] border-krono-navy-700/85 p-1.5 rounded-xl placeholder:text-[40px]'
                                         value={confirmPassword}
                                         onChange={(e)=>{setConfirmPassword(e.target.value)}}
                                         onFocus={()=>{resetBorder(cPassWRef)}}
@@ -124,7 +124,7 @@ export default function Page() {
                               </label>
 
                               <div className='col-span-2 col-start-1 flex flex-row items-center justify-center ' >
-                                   <button type="submit" className='w-[60%] text-[16px] active:text-[19px] text-white bg-krono-900/85 p-2 mt-4 rounded-xl cursor-pointer border-2 border-transparent hover:border-krono-700 hover:bg-krono-900 ' 
+                                   <button type="submit" className='w-[60%] text-[16px] active:text-[19px] text-white bg-krono-indigo-900/85 p-2 mt-4 rounded-xl cursor-pointer border-2 border-transparent hover:border-krono-navy-700 hover:bg-krono-indigo-900 ' 
                                    >Sauvegarder</button>
                               </div>
                          </form>

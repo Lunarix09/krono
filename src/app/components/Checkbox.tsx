@@ -42,8 +42,8 @@ export function Checkbox({
                onClick={() => onCheck(!check)}
                className={`inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-md border-[1.5px] cursor-pointer active:scale-110 transition-all 
                     ${check
-                         ? checkedClassName ?? "bg-krono-700 border-krono-700"
-                         : unCheckClassName ?? "bg-transparent border-krono-600/50"
+                         ? checkedClassName ?? "bg-krono-navy-700 border-krono-navy-700"
+                         : unCheckClassName ?? "bg-transparent border-krono-gray-500/50"
                     } 
                     ${className ?? ""}
                `}

@@ -3,8 +3,16 @@ import {
   uuid, jsonb, pgEnum, index, unique,
   uniqueIndex,
   inet,
-  real
+  real,
+  customType
 } from "drizzle-orm/pg-core"
+
+// Colonne binaire (bytea) pour stocker les PDF directement en base.
+const bytea = customType<{ data: Buffer; driverData: Buffer }>({
+  dataType() {
+    return "bytea";
+  },
+});
 import { relations, sql } from "drizzle-orm"
 import { StructuredJobContext } from "@/utils/ai/job-context/schema"
 
@@ -795,6 +803,85 @@ export const userAgreements = pgTable(
     versionIdx: index("user_agreements_version_idx").on(table.agreementVersion),
     // Recherche par statut
     statusIdx: index("user_agreements_status_idx").on(table.status),
+  }),
+);
+
+
+// ===================================================================
+// Resume PDFs : fichier PDF texte généré pour un CV, stocké en base.
+// Le jeton (token) donne le lien public partagé aux recruteurs.
+// ===================================================================
+
+export const resumePdfs = pgTable(
+  "resume_pdfs",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    documentId: uuid("document_id").notNull().unique().references(() => documents.id, { onDelete: "cascade" }),
+    userId: uuid("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
+    token: text("token").notNull().unique(),
+    fileName: text("file_name").notNull(),
+    mimeType: text("mime_type").notNull().default("application/pdf"),
+    pageCount: integer("page_count").notNull().default(1),
+    sizeBytes: integer("size_bytes").notNull().default(0),
+    viewsCount: integer("views_count").notNull().default(0),
+    content: bytea("content").notNull(),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (table) => [
+    index("resume_pdfs_user_idx").on(table.userId),
+    index("resume_pdfs_token_idx").on(table.token),
+  ],
+);
+
+// ===================================================================
+// Resume PDF Views : chaque consultation d'un lien PDF par un recruteur.
+// ===================================================================
+
+export const resumePdfViews = pgTable(
+  "resume_pdf_views",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    pdfId: uuid("pdf_id").notNull().references(() => resumePdfs.id, { onDelete: "cascade" }),
+    ipAddress: inet("ip_address"),
+    userAgent: text("user_agent"),
+    referer: text("referer"),
+    viewedAt: timestamp("viewed_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (table) => [
+    index("resume_pdf_views_pdf_idx").on(table.pdfId),
+    index("resume_pdf_views_viewed_idx").on(table.viewedAt),
+  ],
+);
+
+// ===================================================================
+// Contact Messages : messages reçus depuis le formulaire de contact.
+// ===================================================================
+
+export const contactMessageStatusEnum = pgEnum("contact_message_status", ["new", "read", "replied", "archived", "spam"]);
+
+export const contactMessages = pgTable(
+  "contact_messages",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    name: text("name").notNull(),
+    email: text("email").notNull(),
+    subject: text("subject").notNull(),
+    message: text("message").notNull(),
+    status: contactMessageStatusEnum("status").notNull().default("new"),
+    // Utilisateur connecté au moment de l'envoi, si disponible.
+    userId: uuid("user_id").references(() => users.id, {onDelete: "set null"}),
+    ipAddress: inet("ip_address"),
+    userAgent: text("user_agent"),
+    // Date d'envoi de l'email de notification (NULL si non envoyé).
+    emailSentAt: timestamp("email_sent_at", {withTimezone: true}),
+    createdAt: timestamp("created_at", {withTimezone: true}).defaultNow().notNull(),
+    updatedAt: timestamp("updated_at", {withTimezone: true}).defaultNow().notNull(),
+  },
+  (table) => ({
+    statusIdx: index("contact_messages_status_idx").on(table.status),
+    createdIdx: index("contact_messages_created_at_idx").on(table.createdAt),
+    userIdx: index("contact_messages_user_idx").on(table.userId),
   }),
 );
 

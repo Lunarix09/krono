@@ -17,6 +17,10 @@ import { AgreementStatus, getOfficialAgreementById, getOfficialsAgreements } fro
 import { PassWord } from './PassWord';
 import { deleteUserById, getUserById, updateUserById } from '@/utils/user';
 import { getUserAgreements, updateUserAgreementById } from '@/utils/userAgreements';
+import LegalModal, { LEGAL_CLOSE_CLASSNAME } from './LegalModal';
+import ContactModal from './ContactModal';
+import ConsentHistory from './ConsentHistory';
+import { PRIVACY_DOCUMENT, TERMS_DOCUMENT } from '@/content/legal';
 import DragAndDrop from './DragAndDrop';
 import { uploadFileToSupabase } from '@/utils/supaBase';
 import { createAvatarById, getAvatarsByUserId, updateAvatarById } from '@/utils/avatar';
@@ -530,6 +534,9 @@ const UserSettings:React.FC<UserSettingsProps> = ({
           load_data()
      },[])
 
+     const termsAgreement = userAgreements.find((item) => item?.agreement?.type === "terms_of_service");
+     const termsAcceptedAt = termsAgreement?.acceptedAt ? new Date(termsAgreement.acceptedAt) : null;
+
      return (
           <Modal
                buttonClassName=''
@@ -550,12 +557,12 @@ const UserSettings:React.FC<UserSettingsProps> = ({
                setIsOpen={(isOpen) => {
                     setOpenSettingModal(isOpen);
                }}
-               closeBtnClassName=' absolute max-[485px]:top-1 top-3 max-[485px]:right-1 right-3 p-1.5 bg-amber-400/50 hover:bg-amber-400/60 active:bg-amber-400/60 text-krono-750/90 hover:text-krono-750 active:text-krono-750 border-[1.3px] border-transparent hover:border-amber-400/75 active:border-amber-400/75 font-semibold rounded-lg cursor-pointer button'
+               closeBtnClassName=' absolute max-[485px]:top-1 top-3 max-[485px]:right-1 right-3 p-1.5 bg-amber-400/50 hover:bg-amber-400/60 active:bg-amber-400/60 text-krono-navy-800/90 hover:text-krono-navy-800 active:text-krono-navy-800 border-[1.3px] border-transparent hover:border-amber-400/75 active:border-amber-400/75 font-semibold rounded-lg cursor-pointer button'
                closeBtnContent={
                     <X size={20} strokeWidth={2} className=' ' />
                }
           >
-               <div className=' w-[65vw] h-[85vh] max-md:w-[95vw] max-[1080px]:md:w-[75VW] flex flex-col justify-start items-start backdrop-blur-sm text-krono-750/75 font-dm_sans rounded-2xl bg-krono-10/50 border[1.5px] borderkrono-10/30 overflow-hidden '
+               <div className=' w-[65vw] h-[85vh] max-md:w-[95vw] max-[1080px]:md:w-[75VW] flex flex-col justify-start items-start backdrop-blur-sm text-krono-navy-800/75 font-dm_sans rounded-2xl bg-krono-gray-200/50 border[1.5px] borderkrono-10/30 overflow-hidden '
                     style={{scrollbarWidth: "none"}}
                >
                     {/* <div className='slideintoright w-full text-[18px] p-2 ' >
@@ -566,7 +573,7 @@ const UserSettings:React.FC<UserSettingsProps> = ({
                     <div className=' w-full h-[1.35px] mb-2 bg-current/40 rounded-full ' /> */}
 
                     <div className=' w-full h-full flex max-md:flex-col justify-between max-md:justify-start items-start gap-2.5 rounded2xl overflow-hidden '>
-                         <div className=' w-[14rem] max-md:w-full h-full max-md:h-fit flex flex-col justify-start items-start gap-3 p-2 bg-krono-0/80 backdrop-blur-[2px] font-bricolage_grotesque md:rounded-r-xl'>
+                         <div className=' w-[14rem] max-md:w-full h-full max-md:h-fit flex flex-col justify-start items-start gap-3 p-2 bg-krono-white/80 backdrop-blur-[2px] font-bricolage_grotesque md:rounded-r-xl'>
                               <div className=' text-[20px] font-[450] ' >
                                    Paramètres
                               </div>
@@ -575,7 +582,7 @@ const UserSettings:React.FC<UserSettingsProps> = ({
                                    <div className=' slideinto-right flex md:flex-col gap-3 max-md:p-2 text-[16px] font-medium  max-md:overflow-x-auto max-md:snap-x max-md:snap-mandatory ' 
                                         // style= {{ scrollbarWidth:"none"}}                              
                                    >
-                                        <button type='button' className={` shrink-0 w-full max-md:w-auto flex justify-start items-start gap-2 p-2 rounded-lg ${section === "account" ? " text-krono-750/90 bg-slate-400/50" : " italic"} cursor-pointer button transition-all duration-300 ease `} 
+                                        <button type='button' className={` shrink-0 w-full max-md:w-auto flex justify-start items-start gap-2 p-2 rounded-lg ${section === "account" ? " text-krono-navy-800/90 bg-slate-400/50" : " italic"} cursor-pointer button transition-all duration-300 ease `} 
                                              onClick={()=>{
                                                   setSection("account");
                                              }}
@@ -585,7 +592,7 @@ const UserSettings:React.FC<UserSettingsProps> = ({
                                              </div> 
                                              <div>Compte</div> 
                                         </button>
-                                        <button type='button' className={` shrink-0 w-full max-md:w-auto flex justify-start items-start gap-2 p-2 rounded-lg ${section === "privacy_data" ? " text-krono-750/90 bg-slate-400/50" : " italic"} cursor-pointer button transition-all duration-300 ease `} 
+                                        <button type='button' className={` shrink-0 w-full max-md:w-auto flex justify-start items-start gap-2 p-2 rounded-lg ${section === "privacy_data" ? " text-krono-navy-800/90 bg-slate-400/50" : " italic"} cursor-pointer button transition-all duration-300 ease `} 
                                              onClick={()=>{
                                                   setSection("privacy_data");
                                              }}
@@ -595,7 +602,7 @@ const UserSettings:React.FC<UserSettingsProps> = ({
                                              </div>
                                              <div>Données et Confidentialité</div>
                                         </button>
-                                        <button type='button' className={` shrink-0 w-full max-md:w-auto flex justify-start items-center gap-2 p-2 text-start rounded-lg ${section === "about" ? " text-krono-750/90 bg-slate-400/50" : " italic"} cursor-pointer button transition-all duration-300 ease `} 
+                                        <button type='button' className={` shrink-0 w-full max-md:w-auto flex justify-start items-center gap-2 p-2 text-start rounded-lg ${section === "about" ? " text-krono-navy-800/90 bg-slate-400/50" : " italic"} cursor-pointer button transition-all duration-300 ease `} 
                                              onClick={()=>{
                                                   setSection("about");
                                              }}
@@ -617,24 +624,24 @@ const UserSettings:React.FC<UserSettingsProps> = ({
                                              <div className=' flex justify-center items-center p-1 border-[1.3px] border-cyan-500/80 rounded-full ' >
                                                   <span className=' w-2.5 h-2.5 rounded-full bg-cyan-500/80 ' />
                                              </div>
-                                             <div className=' w-full flex justify-start items-center gap-2 text-krono-0/80 ' >
+                                             <div className=' w-full flex justify-start items-center gap-2 text-krono-white/80 ' >
                                                   Informations du compte.
                                                   <div className='  min-w-0 flex-1 h-[1.35px] bg-cyan-500/80 rounded-full ' />
                                              </div> 
                                         </div>
                                         
                                         <ScrollReveal duration={0.8} ease="easeOut" className="w-full ">
-                                             <div className=' isolate relative w-full flex max-[485px]:flex-col justify-start items-center gap-3 p-3 bg-krono-0/80 rounded-xl ' >
+                                             <div className=' isolate relative w-full flex max-[485px]:flex-col justify-start items-center gap-3 p-3 bg-krono-white/80 rounded-xl ' >
                                                   <CompteBackground
-                                                       className=' absolute -top-12 right-0 w-full h-fit flex justify-end items-center text-krono-750/12 overflow-hidden -z-50'
+                                                       className=' absolute -top-12 right-0 w-full h-fit flex justify-end items-center text-krono-navy-800/12 overflow-hidden -z-50'
                                                        svgClassName=' relative -right-8 animate-[rotate_60s_linear_infinite] '
                                                   />
                                                   
-                                                  <div className={` shrink-0 relative isolate w-45 h-50 border-3 ${edit ? "border-amber-400/75" : "border-krono-600/90"} border-dashed rounded-squircle object-cover overflowhidden z-10 `} >
+                                                  <div className={` shrink-0 relative isolate w-45 h-50 border-3 ${edit ? "border-amber-400/75" : "border-krono-gray-500/90"} border-dashed rounded-squircle object-cover overflowhidden z-10 `} >
                                                        <Tooltip content={"Avatar Kröno"} type="onHover" position="top" align="start" gap={10} 
                                                             wrapperClassName=' w-full h-full '
-                                                            className=" w-fit bg-cover bg-krono-750/75 backdrop-blur-[3px] text-nowrap text-krono-0/90 font-[450] rounded-lg p-1.5 text-sm z-10"
-                                                            tailClassName="bg-linear-to-tl from-krono-750/75 from-48% to-30% to-transparent backdropblur-[1px] w-2.5 h-2.5 "
+                                                            className=" w-fit bg-cover bg-krono-navy-800/75 backdrop-blur-[3px] text-nowrap text-krono-white/90 font-[450] rounded-lg p-1.5 text-sm z-10"
+                                                            tailClassName="bg-linear-to-tl from-krono-navy-800/75 from-48% to-30% to-transparent backdropblur-[1px] w-2.5 h-2.5 "
                                                        >{!loading
                                                             ?    <Image 
                                                                       src={userImage && userImage?.image_url !== "" ? userImage.image_url : "/assets/default_avatar.png"} 
@@ -646,7 +653,7 @@ const UserSettings:React.FC<UserSettingsProps> = ({
                                                                  />                                                            
 
                                                             :    <div className=' w-full h-full flex justify-center items-center p-2 ' >
-                                                                      <Loader2 size={42} strokeWidth={2} className=' text-krono-100/90 animate-spin transition-all duration-300 ease ' />
+                                                                      <Loader2 size={42} strokeWidth={2} className=' text-krono-amber-400/90 animate-spin transition-all duration-300 ease ' />
                                                                  </div>
                                                        }
                                                        </Tooltip>
@@ -657,7 +664,7 @@ const UserSettings:React.FC<UserSettingsProps> = ({
                                                             }}
                                                        >
                                                             {!edit 
-                                                                 ?    <button type='button' className=' flex justify-start items-center gap-2 p-1 bg-krono-0/80 hover:bg-krono-0/90 active:bg-krono-0/90 rounded-b-lg rounded-tl-lg cursor-pointer transition-all duration-250 ease button ' >
+                                                                 ?    <button type='button' className=' flex justify-start items-center gap-2 p-1 bg-krono-white/80 hover:bg-krono-white/90 active:bg-krono-white/90 rounded-b-lg rounded-tl-lg cursor-pointer transition-all duration-250 ease button ' >
                                                                            <UserPen size={20} strokeWidth={2} className=' group-hover/pen:fill-current transition-all duration-300 ease-in-out' />
                                                                            {/* Editer */}
                                                                       </button>
@@ -683,7 +690,7 @@ const UserSettings:React.FC<UserSettingsProps> = ({
                                                        </div>
 
                                                        <DragAndDrop
-                                                            className={` absolute top-1/2 right-1/2 -translate-y-1/2 translate-x-1/2 w-full h-full text-[15px] font-medium ${edit ? " flex " : " hidden " } flex-col items-center justify-center gap4 border[1.5px] borderdashed borderkrono-600/10 roundedxl p2 cursor-pointer hoverborder-krono-600/30 rounded-[30%_30%_30%_30%_/30%_30%_30%_30%] overflow-hidden transition-all duration-300 ease-in-out z-10 `}
+                                                            className={` absolute top-1/2 right-1/2 -translate-y-1/2 translate-x-1/2 w-full h-full text-[15px] font-medium ${edit ? " flex " : " hidden " } flex-col items-center justify-center gap4 border[1.5px] borderdashed borderkrono-600/10 roundedxl p2 cursor-pointer hoverborder-krono-gray-500/30 rounded-[30%_30%_30%_30%_/30%_30%_30%_30%] overflow-hidden transition-all duration-300 ease-in-out z-10 `}
                                                             id='avatarImage'
                                                             multiple={true}
                                                             accept="image/*"
@@ -694,7 +701,7 @@ const UserSettings:React.FC<UserSettingsProps> = ({
                                                             }} 
                                                             filesSelected={avatar ?? []}
                                                             content={
-                                                                 <div className=" slide-top relative isolate w-full h-full flex flex-col justify-end items-center gap-4 p2 bg-krono-600/45 " >
+                                                                 <div className=" slide-top relative isolate w-full h-full flex flex-col justify-end items-center gap-4 p2 bg-krono-gray-500/45 " >
                                                                       {avatar && (avatar?.length > 0) 
                                                                            ?(   avatar?.map((file: File, index: number) => (
                                                                                      <div key={`${file.name}_${index}`} className=" relatie absolute top-1/2 right-1/2 -translate-y-1/2 translate-x-1/2 w-full h-full flex flex-col justify-center items-center gap1 z-0">
@@ -715,7 +722,7 @@ const UserSettings:React.FC<UserSettingsProps> = ({
                                                                                                />
                                                                                           </div>
                                                                                           
-                                                                                          <button type='button' className=' absolute top-4 right-4 text-red-400/80 hover:text-red-400 bg-krono-925/60 p-1.5 rounded-full cursor-pointer hover:scale-108 hover:rotate-90 transition-all duration-250 ease '
+                                                                                          <button type='button' className=' absolute top-4 right-4 text-red-400/80 hover:text-red-400 bg-krono-navy-900/60 p-1.5 rounded-full cursor-pointer hover:scale-108 hover:rotate-90 transition-all duration-250 ease '
                                                                                                onClick={(e)=>{
                                                                                                     setavatar(null);
                                                                                                }} 
@@ -730,13 +737,13 @@ const UserSettings:React.FC<UserSettingsProps> = ({
                                                                                 ))
                                                                            )
                                                                            :(
-                                                                                <div className=' absolute top-1/2 right-1/2 -translate-y-1/2 translate-x-1/2 wfull flex flex-row justify-center items-center p-px text-krono-0/90 textamber-400/75 z-0 button ' >
+                                                                                <div className=' absolute top-1/2 right-1/2 -translate-y-1/2 translate-x-1/2 wfull flex flex-row justify-center items-center p-px text-krono-white/90 textamber-400/75 z-0 button ' >
                                                                                      <ImageIcon size={40} strokeWidth={1.5} />
                                                                                 </div>
                                                                            )
                                                                       }
                                                                       
-                                                                      <div className=" w-full flex flex-row justify-center items-center gap-[0.3em] pb-3.5 p-1 text-[14px] text-krono-0/90 bg-krono-750/60 backdrop-blur-[1px] roundedlg z-0 " >
+                                                                      <div className=" w-full flex flex-row justify-center items-center gap-[0.3em] pb-3.5 p-1 text-[14px] text-krono-white/90 bg-krono-navy-800/60 backdrop-blur-[1px] roundedlg z-0 " >
                                                                            <div>
                                                                                 <ImageUp size={24} strokeWidth={1.5} />
                                                                            </div>
@@ -763,7 +770,7 @@ const UserSettings:React.FC<UserSettingsProps> = ({
 
                                                        <div className=' shrink-0 w-full flex flex-col justify-center items-center mt-4 text-[15px] ' >                                             
                                                             <button
-                                                                 className=" self-end shrink-0 flex flex-row justify-start items-center gap-2 p-2 uppercase font-medium rounded-lg bgred-300/45 hoverbg-red-300/55 bg-linear-to-br from-10% from-krono-750/45 to-amber-400/80 hover:scale-105 active:scale-105 backdrop-blur-[1px] hover:backdrop-blur-xs cursor-pointer shadow-md shadow-black/25 button active:shadow-none z-10 transition-all duration-250 ease-in-out button "
+                                                                 className=" self-end shrink-0 flex flex-row justify-start items-center gap-2 p-2 uppercase font-medium rounded-lg bgred-300/45 hoverbg-red-300/55 bg-linear-to-br from-10% from-krono-navy-800/45 to-amber-400/80 hover:scale-105 active:scale-105 backdrop-blur-[1px] hover:backdrop-blur-xs cursor-pointer shadow-md shadow-black/25 button active:shadow-none z-10 transition-all duration-250 ease-in-out button "
                                                                  onClick={onSignOut}
                                                             >
                                                                  <LogOut size={20} strokeWidth={2} className=' textred-400/70 ' />
@@ -782,7 +789,7 @@ const UserSettings:React.FC<UserSettingsProps> = ({
                                         </ScrollReveal>
                                         
                                         <ScrollReveal duration={0.8} ease="easeOut" className="w-full z-10 ">
-                                             <form className={` w-full grid grid-cols-2 max-md:grid-cols-1 gap-3 p-2 bg-krono-10/55 rounded-xl mt-4 `}
+                                             <form className={` w-full grid grid-cols-2 max-md:grid-cols-1 gap-3 p-2 bg-krono-gray-200/55 rounded-xl mt-4 `}
                                                   onSubmit={(e)=>{
                                                        e.preventDefault();
                                                        if (!user.name) {
@@ -803,7 +810,7 @@ const UserSettings:React.FC<UserSettingsProps> = ({
                                                   }}
                                              >
                                                   <label htmlFor='userName' 
-                                                       className=' md:col-span-2 w-full bg-krono-0/80 p-2 rounded-xl '
+                                                       className=' md:col-span-2 w-full bg-krono-white/80 p-2 rounded-xl '
                                                   >
                                                        <div className=' flex justify-start items-center gap-2 pl-1 mb-0.5 text-[15px] '>
                                                             <User size={18} strokeWidth={1.5} />
@@ -816,7 +823,7 @@ const UserSettings:React.FC<UserSettingsProps> = ({
                                                             placeholder="Tim oooo..."
                                                             // required 
                                                             ref={nameRef}
-                                                            className=' w-full font-medium focus:border-krono-600/90 focus:outline-0 border-[1.5px] border-krono-600/60 p-1.5 rounded-xl placeholder:font-normal '
+                                                            className=' w-full font-medium focus:border-krono-gray-500/90 focus:outline-0 border-[1.5px] border-krono-gray-500/60 p-1.5 rounded-xl placeholder:font-normal '
                                                             value={user.name}
                                                             onChange={(e) => {
                                                                  setUser(prev=>({...prev, ["name"]: e.target.value}));
@@ -835,9 +842,9 @@ const UserSettings:React.FC<UserSettingsProps> = ({
                                                        value={user.password}
                                                        onChange={(e) => setUser(prev => ({ ...prev, password: e.target.value }))}
                                                        loading={loading}
-                                                       labelClassName={`w-full bg-krono-0/80 p-2 rounded-xl `}
+                                                       labelClassName={`w-full bg-krono-white/80 p-2 rounded-xl `}
                                                        legendClassName={` justify-start items-center gap-2 pl-1 mb-0.5 text-[15px] `}
-                                                       className={`w-full font-medium focus:border-krono-600/90 focus:outline-0 border-[1.5px] border-krono-600/60 p-1.5 pr-9 rounded-xl placeholder:font-normal `}
+                                                       className={`w-full font-medium focus:border-krono-gray-500/90 focus:outline-0 border-[1.5px] border-krono-gray-500/60 p-1.5 pr-9 rounded-xl placeholder:font-normal `}
                                                        hideBntClassName={`absolute right-2 top-1/2 -translate-y-1/2 flex items-center justify-center text-current/60 hover:text-current transition-colors disabled:pointer-events-none disabled:opacity-40 cursor-pointer`}
                                                   />
 
@@ -848,15 +855,15 @@ const UserSettings:React.FC<UserSettingsProps> = ({
                                                        value={user.password2}
                                                        onChange={(e) => setUser(prev => ({ ...prev, password2: e.target.value }))}
                                                        loading={loading}
-                                                       labelClassName={`w-full bg-krono-0/80 p-2 rounded-xl `}
+                                                       labelClassName={`w-full bg-krono-white/80 p-2 rounded-xl `}
                                                        legendClassName={` justify-start items-center gap-2 pl-1 mb-0.5 text-[15px] `}
-                                                       className={`w-full font-medium focus:border-krono-600/90 focus:outline-0 border-[1.5px] border-krono-600/60 p-1.5 pr-9 rounded-xl placeholder:font-normal `}
+                                                       className={`w-full font-medium focus:border-krono-gray-500/90 focus:outline-0 border-[1.5px] border-krono-gray-500/60 p-1.5 pr-9 rounded-xl placeholder:font-normal `}
                                                        hideBntClassName={`absolute right-2 top-1/2 -translate-y-1/2 flex items-center justify-center text-current/60 hover:text-current transition-colors disabled:pointer-events-none disabled:opacity-40 cursor-pointer`}
                                                   />
 
                                                   <div ref={btnsRef} className={` slide-top w-full md:col-span-2 ${edit ? "" : ""} flex justify-end items-center gap-3 mt-2 font-medium `} >
                                                        <button type="button"
-                                                            className=' bg-amber-400/50 hover:bg-amber-400/60 text-center text-[16px] text-krono-0/80 hover:text-krono-0/90 p-2 rounded-lg hover:-translate-y-1 cursor-pointer button transition-all duration-250 ease button  '
+                                                            className=' bg-amber-400/50 hover:bg-amber-400/60 text-center text-[16px] text-krono-white/80 hover:text-krono-white/90 p-2 rounded-lg hover:-translate-y-1 cursor-pointer button transition-all duration-250 ease button  '
                                                             onClick={()=>{
                                                                  handleClose()
                                                             }}
@@ -869,7 +876,7 @@ const UserSettings:React.FC<UserSettingsProps> = ({
                                                        </button>
 
                                                        <button type="submit"
-                                                            className=' flex justify-center items-center gap-2.5 bg-krono-200/50 hover:bg-krono-200/65 text-center text-[16px] text-krono-0/80 hover:text-krono-0/90 p-2 rounded-lg hover:-translate-y-1 cursor-pointer button transition-all duration-250 ease button '
+                                                            className=' flex justify-center items-center gap-2.5 bg-krono-emerald-500/50 hover:bg-krono-emerald-500/65 text-center text-[16px] text-krono-white/80 hover:text-krono-white/90 p-2 rounded-lg hover:-translate-y-1 cursor-pointer button transition-all duration-250 ease button '
                                                             onClick={()=>{
                                                             }}
                                                             disabled={loading}
@@ -883,14 +890,14 @@ const UserSettings:React.FC<UserSettingsProps> = ({
                                              </form>
                                         </ScrollReveal>
 
-                                        <div className=' relative w-full flex flex-col justify-start items-center gap-3 p-2 pb-4  bg-krono-0/58 rounded-xl backdrop-blur-[1px] overflow-hidden ' >   
+                                        <div className=' relative w-full flex flex-col justify-start items-center gap-3 p-2 pb-4  bg-krono-white/58 rounded-xl backdrop-blur-[1px] overflow-hidden ' >   
                                              <div className=' w-full flex justify-start items-center gap-2 text-[17px] font-medium ' >
-                                                  <div className=' flex justify-center items-center p-1 border-[1.3px] border-krono-200/80 rounded-full ' >
-                                                       <span className=' w-2.5 h-2.5 rounded-full bg-krono-200/80 ' />
+                                                  <div className=' flex justify-center items-center p-1 border-[1.3px] border-krono-emerald-500/80 rounded-full ' >
+                                                       <span className=' w-2.5 h-2.5 rounded-full bg-krono-emerald-500/80 ' />
                                                   </div>
                                                   <div className=' w-full flex justify-start items-center gap-2 ' >
                                                        Sessions actives (<span className=' font-bricolage_grotesque text-xl font-semibold'>{userSessions.length ?? 0}</span>)
-                                                       <div className='  min-w-0 flex-1 h-[1.35px] bg-krono-200/80 rounded-full ' />
+                                                       <div className='  min-w-0 flex-1 h-[1.35px] bg-krono-emerald-500/80 rounded-full ' />
                                                   </div> 
                                              </div>
 
@@ -901,11 +908,11 @@ const UserSettings:React.FC<UserSettingsProps> = ({
                                                        buttonClassName=" selfend"
                                                        buttonContent={
                                                             <Tooltip content={"Révoquer toutes les autres sessions"} type="onHover" position="top" align="end" gap={5} 
-                                                                 className=" w-fit bg-krono-750/75 backdrop-blur-[3px] text-nowrap text-krono-0/90 font-[450] rounded-lg p-1.5 text-sm z-10"
-                                                                 tailClassName=" bg-linear-to-br from-transparent from-59% to-70% to-krono-750/75 backdropblur-[1px] w-2.5 h-2.5 "
+                                                                 className=" w-fit bg-krono-navy-800/75 backdrop-blur-[3px] text-nowrap text-krono-white/90 font-[450] rounded-lg p-1.5 text-sm z-10"
+                                                                 tailClassName=" bg-linear-to-br from-transparent from-59% to-70% to-krono-navy-800/75 backdropblur-[1px] w-2.5 h-2.5 "
                                                             >
                                                                  <button type="button"
-                                                                      className=' flex justify-center items-center gap-2 text[17px] py-1.5 px-2 bg-krono-400/45 backdrop-blur-[2px] rounded-xs cursor-pointer button transition-all duration-230 ease-in-out '
+                                                                      className=' flex justify-center items-center gap-2 text[17px] py-1.5 px-2 bg-krono-red-500/45 backdrop-blur-[2px] rounded-xs cursor-pointer button transition-all duration-230 ease-in-out '
                                                                       disabled={loading}
                                                                       style={loading ? { pointerEvents: "none", opacity: 0.5 } : {}}
                                                                  > 
@@ -930,7 +937,7 @@ const UserSettings:React.FC<UserSettingsProps> = ({
                                                             </div>
                                    
                                                             <div className=' w-full flex flex-row justify-center items-center gap-6 z-10 ' >
-                                                                 <button type='button' className='bg-red-500/15 hover:bg-red-500/20 border-[1.3px] border-transparent hover:border-red-500/75 hover:text-krono-10/90 text-red-400/60 font-semibold p-2 rounded-xl cursor-pointer button '
+                                                                 <button type='button' className='bg-red-500/15 hover:bg-red-500/20 border-[1.3px] border-transparent hover:border-red-500/75 hover:text-krono-gray-200/90 text-red-400/60 font-semibold p-2 rounded-xl cursor-pointer button '
                                                                       onClick={()=>{
                                                                            onRevokeOthersSessions()
                                                                       }}
@@ -952,21 +959,21 @@ const UserSettings:React.FC<UserSettingsProps> = ({
                                                             </div>
 
                                                             <div className={` absolute top-38 left-15 w-20 h-20 rounded-full blur-[15px] opacity0 bg-radial from-gray-200/25 to-transparent z-0 `} />
-                                                            <div className={` absolute -bottom-8 -right-8 w-45 h-35 rounded-full blur-[20px] opacity0 bg-radial from-krono-400/25 to-transparent z-0 `} />
+                                                            <div className={` absolute -bottom-8 -right-8 w-45 h-35 rounded-full blur-[20px] opacity0 bg-radial from-krono-red-500/25 to-transparent z-0 `} />
                                                        </div>                            
                                                   </Modal>
                                              </div>
 
                                              <Table
-                                                  className=' w-full text-[15px] font-normal border-collapse bg-krono-0/25 backdrop-blur-[1px] rounded-lg shadow-md shadow-black/30 overflow-hidden '
+                                                  className=' w-full text-[15px] font-normal border-collapse bg-krono-white/25 backdrop-blur-[1px] rounded-lg shadow-md shadow-black/30 overflow-hidden '
                                                   headRowChildren={[
-                                                       <div className=' font-medium p-1.5 max-[485px]:p-1 text-center borderborder-krono-600/90' >
+                                                       <div className=' font-medium p-1.5 max-[485px]:p-1 text-center borderborder-krono-gray-500/90' >
                                                             Appareil
                                                        </div>,
-                                                       <div className=' font-medium p-1.5 max-[485px]:p-1 text-center borderborder-krono-600/90' >
+                                                       <div className=' font-medium p-1.5 max-[485px]:p-1 text-center borderborder-krono-gray-500/90' >
                                                             Créée
                                                        </div>,
-                                                       <div className=' font-medium p-1.5 max-[485px]:p-1 text-center borderborder-krono-600/90' >
+                                                       <div className=' font-medium p-1.5 max-[485px]:p-1 text-center borderborder-krono-gray-500/90' >
                                                             Mise à jour
                                                        </div>
                                                   ]}
@@ -977,13 +984,13 @@ const UserSettings:React.FC<UserSettingsProps> = ({
                                                   }
                                                   tHeadClassName='  '
                                                   tBodyClassName=' '
-                                                  headRowClassName=' text-[16px] border-b border-b-krono-600/90 '
-                                                  headChildrenClassName=' font-medium text-center borderborder-krono-600/90 bg-krono-0/20 backdrop-blur-[1px] '
-                                                  headIndiceColumnClassName=' w-8 max-[485px]:w-6 font-medium text-center borderborder-krono-600/90 bg-krono-0/20 backdrop-blur-[1px] '
+                                                  headRowClassName=' text-[16px] border-b border-b-krono-gray-500/90 '
+                                                  headChildrenClassName=' font-medium text-center borderborder-krono-gray-500/90 bg-krono-white/20 backdrop-blur-[1px] '
+                                                  headIndiceColumnClassName=' w-8 max-[485px]:w-6 font-medium text-center borderborder-krono-gray-500/90 bg-krono-white/20 backdrop-blur-[1px] '
                                                   wrapperClassName=' max-h-[45vh] overflow-y-auto scrollbar-gutter:stable overflow-auto scroll-auto snap-y snap-mandatory '
-                                                  childrenClassName='  hover:bg-krono-600/20 focus-within:bg-krono-600/20 active:bg-krono-600/20 transition-transform duration-250 ease-in-out '
+                                                  childrenClassName='  hover:bg-krono-gray-500/20 focus-within:bg-krono-gray-500/20 active:bg-krono-gray-500/20 transition-transform duration-250 ease-in-out '
                                                   childrenRowClassName=' '
-                                                  indiceColumnClassName=' w-8 max-[485px]:w-6 font-[550] py-1.5 pl-1.5 pr-0.5 max-[485px]:py-1 max-[485px]:pl-1 text-center borderborder-krono-600/90 '
+                                                  indiceColumnClassName=' w-8 max-[485px]:w-6 font-[550] py-1.5 pl-1.5 pr-0.5 max-[485px]:py-1 max-[485px]:pl-1 text-center borderborder-krono-gray-500/90 '
                                                   withIndiceColumn
                                                   decreasingIndice
                                              >
@@ -995,8 +1002,8 @@ const UserSettings:React.FC<UserSettingsProps> = ({
                                                                            <div key={`${s.id}µ${s.createdAt}µAppareilµ${i}`} className=' relative text-center p-1.5 max-[485px]:p-1 overflowhidden ' >
                                                                                 {s.isCurrent &&(
                                                                                      <div className={` absolute top-1/2 -translate-y-1/2 left-1 flex flex-col justify-center items-center gap-2 `}>
-                                                                                          <div className={` w-3 h-3 flex justify-center items-center rounded-full bg-krono-200/80 }`}>
-                                                                                               <span className={` w-3 h-3 rounded-full transition-all duration-600 ease animate-ping z-10 bg-krono-200/80`} />
+                                                                                          <div className={` w-3 h-3 flex justify-center items-center rounded-full bg-krono-emerald-500/80 }`}>
+                                                                                               <span className={` w-3 h-3 rounded-full transition-all duration-600 ease animate-ping z-10 bg-krono-emerald-500/80`} />
                                                                                           </div>
                                                                                      </div>
                                                                                 )}
@@ -1013,7 +1020,7 @@ const UserSettings:React.FC<UserSettingsProps> = ({
                                                                                           <Tooltip 
                                                                                                content={                                                                                                                                                                                               
                                                                                                     <button type="button"
-                                                                                                         className=' flex justify-start items-center gap-2 text[17px] font-medium p-1.5 bg-krono-400/60 rounded-lg cursor-pointer button transition-all duration-230 ease-in-out '
+                                                                                                         className=' flex justify-start items-center gap-2 text[17px] font-medium p-1.5 bg-krono-red-500/60 rounded-lg cursor-pointer button transition-all duration-230 ease-in-out '
                                                                                                          onClick={()=>{
                                                                                                               onRevokeSession(s.id);
                                                                                                          }}
@@ -1029,7 +1036,7 @@ const UserSettings:React.FC<UserSettingsProps> = ({
                                                                                                tailClassName="bg-linear-to-tr from-transparent from-59% to-70% to-gray-400/80 backdropblur-[2px] w-2.5 h-2.5 -z-1 "
                                                                                           >    
                                                                                                <button type='button' 
-                                                                                                    className=' p0.5 cursor-pointer text-current hover:text-krono-750 hover:scale-130 active:scale-95 transition-all duration-250 ease-cubic-bezier ' 
+                                                                                                    className=' p0.5 cursor-pointer text-current hover:text-krono-navy-800 hover:scale-130 active:scale-95 transition-all duration-250 ease-cubic-bezier ' 
                                                                                                     onClick={()=>{
 
                                                                                                     }}
@@ -1063,7 +1070,7 @@ const UserSettings:React.FC<UserSettingsProps> = ({
                                                                       
                                                                  </div>,                                                            
                                                                  <div className=' w-full flex justify-center items-center p-2 ' >
-                                                                      <Loader2 size={36} strokeWidth={2} className=' text-krono-100/90 animate-spin transition-all duration-300 ease ' />
+                                                                      <Loader2 size={36} strokeWidth={2} className=' text-krono-amber-400/90 animate-spin transition-all duration-300 ease ' />
                                                                  </div>,
                                                                  <div className=' flex justify-center items-center gap-1 p-2 text-center ' >
                                                                       
@@ -1125,7 +1132,7 @@ const UserSettings:React.FC<UserSettingsProps> = ({
                                                                  </div>
                                         
                                                                  <div className=' w-full flex flex-row justify-center items-center gap-6 z-10 ' >
-                                                                      <button type='button' className='bg-red-500/15 hover:bg-red-500/20 border-[1.3px] border-transparent hover:border-red-500/75 hover:text-krono-10/90 text-red-400/60 font-semibold p-2 rounded-xl cursor-pointer button '
+                                                                      <button type='button' className='bg-red-500/15 hover:bg-red-500/20 border-[1.3px] border-transparent hover:border-red-500/75 hover:text-krono-gray-200/90 text-red-400/60 font-semibold p-2 rounded-xl cursor-pointer button '
                                                                            onClick={()=>{
                                                                                 onAccountDelete()
                                                                            }}
@@ -1147,7 +1154,7 @@ const UserSettings:React.FC<UserSettingsProps> = ({
                                                                  </div>
 
                                                                  <div className={` absolute top-38 left-15 w-20 h-20 rounded-full blur-[15px] opacity0 bg-radial from-gray-200/25 to-transparent z-0 `} />
-                                                                 <div className={` absolute -bottom-8 -right-8 w-45 h-35 rounded-full blur-[20px] opacity0 bg-radial from-krono-400/25 to-transparent z-0 `} />
+                                                                 <div className={` absolute -bottom-8 -right-8 w-45 h-35 rounded-full blur-[20px] opacity0 bg-radial from-krono-red-500/25 to-transparent z-0 `} />
                                                             </div>                            
                                                        </Modal>
                                                   </div>
@@ -1157,7 +1164,7 @@ const UserSettings:React.FC<UserSettingsProps> = ({
                               )}
                               {section === "privacy_data" && (
                                    <div className=' slidetop w-full flex flex-col justify-start items-start gap-6 pb-4 ' >
-                                        <div className=' relative w-full flex flex-col justify-start items-center gap-3 p-3 bg-krono-10/55 rounded-xl backdrop-blur-[1px] overflow-hidden ' >                                        
+                                        <div className=' relative w-full flex flex-col justify-start items-center gap-3 p-3 bg-krono-gray-200/55 rounded-xl backdrop-blur-[1px] overflow-hidden ' >                                        
                                              {/* <Shield size={32} strokeWidth={0.25} className=' absolute top-1/2 -translate-y-1/2 -right-6 w-1/2 h-1/2 fill-amber-400/35 blur-xs ' /> */}
                                              <SecurityBackground
                                                   className="absolute inset-0 h-full w-full textamber-300/50 isolate -z-10"
@@ -1177,7 +1184,7 @@ const UserSettings:React.FC<UserSettingsProps> = ({
                                              </ScrollReveal>
 
                                              <ScrollReveal duration={0.8} ease="easeOut" className="w-full ">
-                                                  <div className=' w-full flex flex-col justify-start items-start gap-2 p-2 text-[17px] rounded-xl bg-krono-0/80 backdrop-blur-[2px] ' >
+                                                  <div className=' w-full flex flex-col justify-start items-start gap-2 p-2 text-[17px] rounded-xl bg-krono-white/80 backdrop-blur-[2px] ' >
                                                        <div className=' flex justify-start items-center gap-2 text-[17px] font-medium font-bricolage_grotesque ' >
                                                             <div className=' p-1.5 bg-amber-300/30 backdrop-blur-[1px] rounded-lg '>
                                                                  <User size={20} strokeWidth={2} className='' />
@@ -1193,7 +1200,7 @@ const UserSettings:React.FC<UserSettingsProps> = ({
                                              </ScrollReveal>
 
                                              <ScrollReveal duration={0.8} ease="easeOut" className="w-full ">
-                                                  <div className=' w-full flex flex-col justify-start items-start gap-2 p-2 text-[17px] rounded-xl bg-krono-0/80 backdrop-blur-[2px] ' >
+                                                  <div className=' w-full flex flex-col justify-start items-start gap-2 p-2 text-[17px] rounded-xl bg-krono-white/80 backdrop-blur-[2px] ' >
                                                        <div className=' flex justify-start items-center gap-2 text-[17px] font-medium font-bricolage_grotesque ' >
                                                             <div className=' p-1.5 bg-cyan-400/30 backdrop-blur-[1px] rounded-lg '>
                                                                  <WandSparkles size={20} strokeWidth={2} className='' />
@@ -1209,9 +1216,9 @@ const UserSettings:React.FC<UserSettingsProps> = ({
                                              </ScrollReveal>
 
                                              <ScrollReveal duration={0.8} ease="easeOut" className="w-full ">
-                                                  <div className=' w-full flex flex-col justify-start items-start gap-2 p-2 text-[17px] rounded-xl bg-krono-0/80 backdrop-blur-[2px] ' >
+                                                  <div className=' w-full flex flex-col justify-start items-start gap-2 p-2 text-[17px] rounded-xl bg-krono-white/80 backdrop-blur-[2px] ' >
                                                        <div className=' flex justify-start items-center gap-2 text-[17px] font-medium font-bricolage_grotesque ' >
-                                                            <div className=' p-1.5 bg-krono-200/30 backdrop-blur-[1px] rounded-lg '>
+                                                            <div className=' p-1.5 bg-krono-emerald-500/30 backdrop-blur-[1px] rounded-lg '>
                                                                  <BriefcaseBusiness size={20} strokeWidth={2} className='' />
                                                             </div>
                                                             Contenus professionnels
@@ -1225,9 +1232,9 @@ const UserSettings:React.FC<UserSettingsProps> = ({
                                              </ScrollReveal>
 
                                              <ScrollReveal duration={0.8} ease="easeOut" className="w-full ">
-                                                  <div className=' w-full flex flex-col justify-start items-start gap-2 p-2 text-[17px] rounded-xl bg-krono-0/80 backdrop-blur-[2px] ' >
+                                                  <div className=' w-full flex flex-col justify-start items-start gap-2 p-2 text-[17px] rounded-xl bg-krono-white/80 backdrop-blur-[2px] ' >
                                                        <div className=' flex justify-start items-center gap-2 text-[17px] font-medium font-bricolage_grotesque ' >
-                                                            <div className=' p-1.5 bg-krono-50/30 backdrop-blur-[1px] rounded-lg '>
+                                                            <div className=' p-1.5 bg-krono-violet-500/30 backdrop-blur-[1px] rounded-lg '>
                                                                  <ChartColumn size={20} strokeWidth={2} className='' />
                                                             </div>
                                                             Analytique
@@ -1241,9 +1248,9 @@ const UserSettings:React.FC<UserSettingsProps> = ({
                                              </ScrollReveal>
 
                                              <ScrollReveal duration={0.8} ease="easeOut" className="w-full ">
-                                                  <div className=' w-full flex flex-col justify-start items-start gap-2 p-2 text-[17px] rounded-xl bg-krono-0/80 backdrop-blur-[2px] ' >
+                                                  <div className=' w-full flex flex-col justify-start items-start gap-2 p-2 text-[17px] rounded-xl bg-krono-white/80 backdrop-blur-[2px] ' >
                                                        <div className=' flex justify-start items-center gap-2 text-[17px] font-medium font-bricolage_grotesque ' >
-                                                            <div className=' p-1.5 bg-krono-250/20 backdrop-blur-[1px] rounded-lg '>
+                                                            <div className=' p-1.5 bg-krono-blue-500/20 backdrop-blur-[1px] rounded-lg '>
                                                                  <Info size={20} strokeWidth={2} className=' textkrono-250/90 ' />
                                                             </div>
                                                             En savoir plus
@@ -1252,89 +1259,86 @@ const UserSettings:React.FC<UserSettingsProps> = ({
                                                        <div className=' text-justify' >
                                                             Consultez notre Politique de confidentialité pour connaître en détail les données collectées, leur utilisation et vos droits. <br />
 
-                                                            <Link href={"/privacy-policy"} 
-                                                                 className=' text-krono-250/90 underline underline-offset-2'>
-                                                                 Voir la politique de confidentialité 
-                                                            </Link> 
+                                                                                                                        <LegalModal
+                                                                 document={PRIVACY_DOCUMENT}
+                                                                 closeBtnClassName={LEGAL_CLOSE_CLASSNAME}
+                                                                 buttonContent={
+                                                                      <span className=' text-krono-blue-500/90 underline underline-offset-2 cursor-pointer'>
+                                                                           Voir la politique de confidentialité
+                                                                      </span>
+                                                                 }
+                                                            /> 
                                                        </div>
                                                   </div>
                                              </ScrollReveal>
                                         </div>
                                         
-                                        <div className=' relative isolate w-full flex flex-col justify-start items-center gap-3 p-3 text-[16px] bg-krono-10/55 rounded-xl backdrop-blur-[1px] overflow-hidden ' >
+                                        <div className=' relative isolate w-full flex flex-col justify-start items-center gap-3 p-3 text-[16px] bg-krono-gray-200/55 rounded-xl backdrop-blur-[1px] overflow-hidden ' >
                                              <AccordsBackground
-                                                  className=' absolute inset-0 w-full h-full overflow-hidden text-krono-250/50 isolate -z-10 '
+                                                  className=' absolute inset-0 w-full h-full overflow-hidden text-krono-blue-500/50 isolate -z-10 '
                                                   svgClassName=' absolute top-1/2 -right-4 -translate-y-1/2 w-1/2 h-1/2 -rotate-12 text-current '
                                              />
 
                                              <ScrollReveal origin='right' duration={0.8} ease="easeOut" className="w-full z-10">
                                                   <div className=' w-full flex justify-start items-center gap-2 text-[17px] font-medium font-bricolage_grotesque ' >
-                                                       <div className=' flex justify-center items-center p-1 border-[1.3px] border-krono-0/90 rounded-full ' >
-                                                            <span className=' w-2.5 h-2.5 rounded-full bg-krono-0/90 ' />
+                                                       <div className=' flex justify-center items-center p-1 border-[1.3px] border-krono-white/90 rounded-full ' >
+                                                            <span className=' w-2.5 h-2.5 rounded-full bg-krono-white/90 ' />
                                                        </div>
                                                        <div className=' w-full flex justify-start items-center gap-2 ' >
                                                             Accords
-                                                            <div className='  min-w-0 flex-1 h-[1.35px] bg-krono-0/90 rounded-full ' />
+                                                            <div className='  min-w-0 flex-1 h-[1.35px] bg-krono-white/90 rounded-full ' />
                                                        </div> 
                                                   </div>
                                              </ScrollReveal>
 
                                              <ScrollReveal duration={0.5} ease="easeOut" className="w-full z-10 ">
-                                                  <div className=' w-full flex flex-col justify-start items-center gap-2 p-2 bg-krono-0/80 rounded-lg ' >
+                                                  <div className=' w-full flex flex-col justify-start items-center gap-2 p-2 bg-krono-white/80 rounded-lg ' >
                                                        <div className=' w-full flex justify-between items-center gap-2 ' >
                                                             <div className=' flex-1 flex justify-start items-center gap-2 ' >
-                                                                <div className=' p-1.5 bg-krono-250/15 backdrop-blur-[1px] rounded-lg '>
+                                                                <div className=' p-1.5 bg-krono-blue-500/15 backdrop-blur-[1px] rounded-lg '>
                                                                       <ScrollText size={20} strokeWidth={1.5} className=' ' />
                                                                  </div>
 
                                                                  Conditions d'utilisation 
                                                             </div>
                                                             
-                                                            <Link
-                                                                 href={"/"}
-                                                                 className=' flex justify-start items-center gap-2 p-1 text-[14px] text-krono-750 underline underline-offset-2 font-bricolage_grotesque bg-krono-250/20 hover:bg-krono-250/30 active:bg-krono-250/30 hover:scale-103 active:scale-103 transition-all duration-200 ease-cubic-bezier rounded-[5px] button '
-                                                            >
-                                                                 Lire
-                                                                 <Glasses size={16} strokeWidth={1.5} className=' ' />
-                                                            </Link>
+                                                            <LegalModal
+                                                                 document={TERMS_DOCUMENT}
+                                                                 closeBtnClassName={LEGAL_CLOSE_CLASSNAME}
+                                                                 buttonContent={
+                                                                      <span className=' flex justify-start items-center gap-2 p-1 text-[14px] text-krono-navy-800 underline underline-offset-2 font-bricolage_grotesque bg-krono-blue-500/20 hover:bg-krono-blue-500/30 active:bg-krono-blue-500/30 hover:scale-103 active:scale-103 transition-all duration-200 ease-cubic-bezier rounded-[5px] button cursor-pointer '>
+                                                                           Lire
+                                                                           <Glasses size={16} strokeWidth={1.5} className=' ' />
+                                                                      </span>
+                                                                 }
+                                                            />
                                                        </div>
 
                                                        <div className=' w-full flex justify-between items-center gap-3' >
                                                             <div className=' text-[15px] ' >
                                                                  <div className=' flex justify-start items-center gap-1 ' >
-                                                                      <span>version: </span>
+                                                                      <span>version :</span>
                                                                       <span className=' font-medium font-bricolage_grotesque' >
-                                                                           0.1.0
+                                                                           {TERMS_DOCUMENT.version}
                                                                       </span>  
                                                                  </div>
 
                                                                  <div className=' flex justify-start items-center gap-1' >
                                                                       Accepté le: 
                                                                       <span className=' font-medium font-bricolage_grotesque' >
-                                                                           15 juin 2026
+                                                                           {termsAcceptedAt && !Number.isNaN(termsAcceptedAt.getTime())
+                                                                                ? formatDate(termsAcceptedAt, termsAcceptedAt, 60, "", "")
+                                                                                : "—"}
                                                                       </span>
                                                                  </div>                                                                                                                                
                                                             </div>
 
-                                                            <Tooltip content={"Modifier"} type="onHover" position="left" align="end" gap={10} 
-                                                                 className=" w-fit bg-krono-750/80 backdrop-blur-[3px] text-nowrap text-krono-0/90 font-[450] rounded-lg p-1.5 text-sm z-10"
-                                                                 tailClassName=" bg-linear-to-tr from-transparent from-59% to-70% to-krono-750/80 backdropblur-[1px] w-2.5 h-2.5 "
-                                                            >
-                                                                 <Toggle
-                                                                      checked={false}
-                                                                      disabled={loading}
-                                                                      onChange={(checked)=>{
-                                                                           // setUserAgreements(prev=>(Array.isArray(prev) ? prev.map((uag, i)=>  ag.id === uag.id ({}) )))
-                                                                      }}
-                                                                      className={' bg-krono-200/75 p-0.5 rounded-full hadow-[inset_0_1.5px_1px_rgba(255,255,255,0.3),inset_0_-1.5px_2px_rgba(0,0,0,0.25)] mr-4 '}
-                                                                      uncheckClassName={' bg-krono-250/20 p-0.5 rounded-full shadow-[inset_0_1.5px_2px_rgba(0,0,0,0.45)] '}
-                                                                      triggerClassName={' h-5.5 w-5.5 bg-krono-0 rounded-full shadow-md shadow-black/35 transition-transform duration-300 ease-cubic-bezier mr-4 '}
-                                                                 />
-                                                            </Tooltip>
                                                        </div>
                                                   </div>
                                              </ScrollReveal>
                                         </div>
+
+                                        <ConsentHistory />
 
                                    </div>
                               )}
@@ -1359,13 +1363,13 @@ const UserSettings:React.FC<UserSettingsProps> = ({
                                         </div>
 
                                         <ScrollReveal duration={0.8} ease="easeOut" className="w-full ">
-                                             <div className=' relative w-full flex flex-col justify-start items-center gap-3 p-2 bg-krono-10/55 rounded-xl backdrop-blur-[1px] overflow-hidden ' >
-                                                  <div className=' w-full p-2 text-[17px] rounded-xl bg-krono-0/80 backdrop-blur-[2px] ' >
+                                             <div className=' relative w-full flex flex-col justify-start items-center gap-3 p-2 bg-krono-gray-200/55 rounded-xl backdrop-blur-[1px] overflow-hidden ' >
+                                                  <div className=' w-full p-2 text-[17px] rounded-xl bg-krono-white/80 backdrop-blur-[2px] ' >
                                                        Krōno est un espace dédié à la création et à la gestion de votre identité professionnelle.
                                                        <br />CV, portfolios, projets et candidatures sont réunis dans une expérience conçue pour vous aider à mieux présenter votre travail, selon chaque objectif professionnel.                                                  
                                                   </div>
 
-                                                  <div className=' w-full flex flex-col justify-start items-start gap-3 p-2 rounded-xl bg-krono-0/80 backdrop-blur-[2px] ' >
+                                                  <div className=' w-full flex flex-col justify-start items-start gap-3 p-2 rounded-xl bg-krono-white/80 backdrop-blur-[2px] ' >
                                                        <div className=' w-full flex justify-start items-center gap-2 p-2 border-b-[1.3px] border-current ' >
                                                             <div>Version: </div>                                            
                                                             <div className=' text-[18px] font-medium font-bricolage_grotesque' >0.1.0</div>                                            
@@ -1373,29 +1377,37 @@ const UserSettings:React.FC<UserSettingsProps> = ({
 
                                                        <div className=' w-full flex flex-col justify-start items-start gap-2.5 pl-4 pb-3 '>
                                                             <div className=' font-medium' >Ressources</div>
-                                                            <Link
-                                                                 href={"/contact"}
-                                                                 className=' a relative wfull flex justify-start items-center gap-2 text-krono-250/90 '
-                                                            >
-                                                                 <span className=' absolute top-1/2 -left-4 -translate-y-1/2 bg-krono-750 w-2 h-2 rounded-[3px] ' />
-                                                                 <div>Centre d'aide</div>
-                                                            </Link>
+                                                            <ContactModal
+                                                                 buttonClassName=''
+                                                                 buttonContent={
+                                                                      <span className=' relative flex justify-start items-center gap-2 text-krono-blue-500/90 underline underline-offset-2 cursor-pointer '>
+                                                                           <span className=' absolute top-1/2 -left-4 -translate-y-1/2 bg-krono-navy-800 w-2 h-2 rounded-[3px] ' />
+                                                                           Centre d'aide
+                                                                      </span>
+                                                                 }
+                                                            />
 
-                                                            <Link
-                                                                 href={"/privacy-policy"}
-                                                                 className=' a relative wfull flex justify-start items-center gap-2 text-krono-250/90 '
-                                                            >
-                                                                 <span className=' absolute top-1/2 -left-4 -translate-y-1/2 bg-krono-750 w-2 h-2 rounded-[3px] ' />
-                                                                 <div>Politique de Confidentialité</div>
-                                                            </Link>
+                                                            <LegalModal
+                                                                 document={PRIVACY_DOCUMENT}
+                                                                 closeBtnClassName={LEGAL_CLOSE_CLASSNAME}
+                                                                 buttonContent={
+                                                                      <span className=' relative flex justify-start items-center gap-2 text-krono-blue-500/90 underline underline-offset-2 cursor-pointer '>
+                                                                           <span className=' absolute top-1/2 -left-4 -translate-y-1/2 bg-krono-navy-800 w-2 h-2 rounded-[3px] ' />
+                                                                           Politique de Confidentialité
+                                                                      </span>
+                                                                 }
+                                                            />
 
-                                                            <Link
-                                                                 href={"/terms-of-services"}
-                                                                 className=' a relative wfull flex justify-start items-center gap-2 text-krono-250/90 '
-                                                            >
-                                                                 <span className=' absolute top-1/2 -left-4 -translate-y-1/2 bg-krono-750 w-2 h-2 rounded-[3px] ' />
-                                                                 <div>Conditions d'utilisation</div>
-                                                            </Link>
+                                                            <LegalModal
+                                                                 document={TERMS_DOCUMENT}
+                                                                 closeBtnClassName={LEGAL_CLOSE_CLASSNAME}
+                                                                 buttonContent={
+                                                                      <span className=' relative flex justify-start items-center gap-2 text-krono-blue-500/90 underline underline-offset-2 cursor-pointer '>
+                                                                           <span className=' absolute top-1/2 -left-4 -translate-y-1/2 bg-krono-navy-800 w-2 h-2 rounded-[3px] ' />
+                                                                           Conditions d'utilisation
+                                                                      </span>
+                                                                 }
+                                                            />
                                                        </div>
                                                   </div>
 
@@ -1438,11 +1450,11 @@ function UserMenu({
      return (
           <div className="user-pop-up w-full relative flex flex-col items-center justify-center gap-5 text-white/80 ">
                {isOpen && (
-                    <div className={`slide-top absolute bottom-[125%] left-[10%] ${compact ? 'w-[12rem]' : 'w-[12rem]'} grid grid-cols-1 gap-4 items-center justify-center bg-krono-700/40 backdrop-blur-sm border-[1.5px]border-krono-700/90 rounded-xl p-3 z-20 transition-all ease isolate overflow-hidden `}>
+                    <div className={`slide-top absolute bottom-[125%] left-[10%] ${compact ? 'w-[12rem]' : 'w-[12rem]'} grid grid-cols-1 gap-4 items-center justify-center bg-krono-navy-700/40 backdrop-blur-sm border-[1.5px]border-krono-navy-700/90 rounded-xl p-3 z-20 transition-all ease isolate overflow-hidden `}>
                          <div className="flex flex-col items-center justify-center gap-2 text-[14px] z-10 ">
                               <div className="flex flex-col gap-3 justify-start items-center font-bricolage_grotesque">
                                    {userImage?.image_url ? (
-                                        <div className=' w-26 h-28 rounded-squircle border-[1.3px] border-krono-600/90 object-cover overflow-hidden ' >
+                                        <div className=' w-26 h-28 rounded-squircle border-[1.3px] border-krono-gray-500/90 object-cover overflow-hidden ' >
                                              <Image 
                                                   src={userImage?.image_url} 
                                                   alt="User profile picture" 
@@ -1453,14 +1465,14 @@ function UserMenu({
                                         </div>                                        
                                    ) : (
                                         // <User size={26} className="border-2 rounded-full" />
-                                        <div className=' w-9 h-9 bg-krono-200/35 text-[18px] text-center flex items-center justify-center font-semibold rounded-full border[1.3px] ' >
+                                        <div className=' w-9 h-9 bg-krono-emerald-500/35 text-[18px] text-center flex items-center justify-center font-semibold rounded-full border[1.3px] ' >
                                              {user?.user_name?.charAt(0)}
                                         </div> 
                                    )}
                                    <div>{user?.user_name || 'User'}</div>
                               </div>
                               <div className=' ' >{user?.email || ''}</div>
-                              <div className="h-[1.5px] w-full bg-krono-0/60 mb-2" />
+                              <div className="h-[1.5px] w-full bg-krono-white/60 mb-2" />
                          </div>
 
                          <UserSettings
@@ -1469,14 +1481,14 @@ function UserMenu({
                               onSignOut={onSignOut}
                               onEdit={onEdit}
                               button={
-                                   <button type='button' className=" group/settings w-full flex flex-row justify-start gap-2 items-center p-1.5 text-[15px] bg-krono-700/45 rounded-xl cursor-pointer shadow-md shadow-black/25 active:translate-y-1 active:shadow-none border-[1.3px] border-transparent hover:border-amber-400/85 z-10">
+                                   <button type='button' className=" group/settings w-full flex flex-row justify-start gap-2 items-center p-1.5 text-[15px] bg-krono-navy-700/45 rounded-xl cursor-pointer shadow-md shadow-black/25 active:translate-y-1 active:shadow-none border-[1.3px] border-transparent hover:border-amber-400/85 z-10">
                                         <Settings size={20} strokeWidth={2} className="group-active/settings:rotate-45 group-hover/settings:rotate-45 transition-all duration-300 ease" />
                                         <div>Paramètres</div>
                                    </button>
                               }
                          />
 
-                         {/* <button type='button' className=" text-[15px] bg-krono-700/45 rounded-xl cursor-pointer shadow-md shadow-black/25 active:translate-y-1 active:shadow-none border-[1.3px] border-transparent hover:border-amber-400/85 z-10">
+                         {/* <button type='button' className=" text-[15px] bg-krono-navy-700/45 rounded-xl cursor-pointer shadow-md shadow-black/25 active:translate-y-1 active:shadow-none border-[1.3px] border-transparent hover:border-amber-400/85 z-10">
                               <Link href="/settings" className="w-full h-full group flex flex-row justify-start gap-2 items-center p-1.5">
                                    <Settings size={20} strokeWidth={2} className="group-active:rotate-45 transition-all duration-300 ease" />
                                    <div>Settings</div>
@@ -1484,7 +1496,7 @@ function UserMenu({
                          </button> */}
 
                          <button
-                              className="flex flex-row justify-start items-center gap-2 p-1.5 text-[15px] bg-linear-to-br from-10% from-krono-700 to-amber-400/80 hover:scale-105 active:scale-105 backdrop-blur-[1px] hover:backdrop-blur-xs rounded-lg cursor-pointer shadow-md shadow-black/25 button active:shadow-none transition-all duration-250 ease-in-out button z-10 "
+                              className="flex flex-row justify-start items-center gap-2 p-1.5 text-[15px] bg-linear-to-br from-10% from-krono-navy-700 to-amber-400/80 hover:scale-105 active:scale-105 backdrop-blur-[1px] hover:backdrop-blur-xs rounded-lg cursor-pointer shadow-md shadow-black/25 button active:shadow-none transition-all duration-250 ease-in-out button z-10 "
                               onClick={onSignOut}
                          >
                               <LogOut size={20} strokeWidth={2.25} />
@@ -1493,18 +1505,18 @@ function UserMenu({
 
                          <div className="absolute inset-0 h-full w-full bg-[linear-gradient(to_right,#55627034_0.8px,transparent_0.8px),linear-gradient(to_bottom,#55627034_0.8px,transparent_0.8px)] bg-size-[45px_45px] mask-[radial-gradient(ellipse_50%_75%_at_50%_8%,#000_88%,transparent_100%)] -z-50"/>
 
-                         <div className={` absolute -top-1 -right-2 w-20 h-20 rounded-full blur-[15px] opacity0 bg-radial from-krono-200/25 to-transparent -z-10 `} />
-                         <div className={` absolute -bottom-3 -left-5 w-25 h-25 rounded-full blur-[18px] opacity0 bg-radial from-krono-50/25 to-transparent -z-10 `} />
+                         <div className={` absolute -top-1 -right-2 w-20 h-20 rounded-full blur-[15px] opacity0 bg-radial from-krono-emerald-500/25 to-transparent -z-10 `} />
+                         <div className={` absolute -bottom-3 -left-5 w-25 h-25 rounded-full blur-[18px] opacity0 bg-radial from-krono-violet-500/25 to-transparent -z-10 `} />
                     </div>
                )}
 
                <button type='button'
-                    className=" group w-full min-w-11 relative button flex flex-row justify-between items-center gap-4 text-[16px] text-white/85 bg-krono-700/80 p-1 rounded-xl cursor-pointer font-bricolage_grotesque"
+                    className=" group w-full min-w-11 relative button flex flex-row justify-between items-center gap-4 text-[16px] text-white/85 bg-krono-navy-700/80 p-1 rounded-xl cursor-pointer font-bricolage_grotesque"
                     onClick={onToggle}
                >
                     <div className="flex flex-row justify-center items-center gap-2">
                          {userImage?.image_url ? (
-                              <div className=' w-9 h-9 rounded-full border-[1.5px] border-krono-600/90 object-cover overflow-hidden ' >
+                              <div className=' w-9 h-9 rounded-full border-[1.5px] border-krono-gray-500/90 object-cover overflow-hidden ' >
                                    <Image 
                                         src={userImage?.image_url} 
                                         alt="User profile picture" 
@@ -1515,7 +1527,7 @@ function UserMenu({
                               </div>
                          ) : (
                               // <User size={30} className="border-2 rounded-full" />
-                              <div className=' w-9 h-9 bg-krono-200/35 text-[16px] text-center flex items-center justify-center font-semibold rounded-full border[1.3px] ' >
+                              <div className=' w-9 h-9 bg-krono-emerald-500/35 text-[16px] text-center flex items-center justify-center font-semibold rounded-full border[1.3px] ' >
                                    { user?.user_name?.charAt(0)}
                               </div> 
                          )}
@@ -1570,8 +1582,8 @@ function NavList({ activeSection, thin, setThin, showLabels, spaces, currentSpac
                                    }}
                                    className={`group relative button flex flex-row justify-start items-center rounded-xl cursor-pointer border-[1.3px] transition-all p-1.5 gap-2 
                                         ${isActive
-                                             ? 'bg-krono-700/65 text-white/80 border-l-3 border-l-amber-400 border-amber-400/0'
-                                             : 'bg-krono-700/40 border-transparent hover:border-amber-400/85'
+                                             ? 'bg-krono-navy-700/65 text-white/80 border-l-3 border-l-amber-400 border-amber-400/0'
+                                             : 'bg-krono-navy-700/40 border-transparent hover:border-amber-400/85'
                                         }
                                    `}
                                    onMouseEnter={(e)=>{
@@ -1587,7 +1599,7 @@ function NavList({ activeSection, thin, setThin, showLabels, spaces, currentSpac
                                    {!thin && showLabels && <div>{sbe.name}</div>}
 
                                    {/* Tooltip */}
-                                   <div className=" hidden absolute left-[105%] text-amber-400/80 -white/80 font-medium text-nowrap text-[12px] p-1.25 rounded-[10px] bg-[#4e4e61]/80 krono-700/75 -amber-400/70 backdrop-blur-xs transition-all duration-200 z-10">
+                                   <div className=" hidden absolute left-[105%] text-amber-400/80 -white/80 font-medium text-nowrap text-[12px] p-1.25 rounded-[10px] bg-[#4e4e61]/80 krono-navy-700/75 -amber-400/70 backdrop-blur-xs transition-all duration-200 z-10">
                                         {sbe.name}
                                    </div>
                               </Link>
@@ -1599,8 +1611,8 @@ function NavList({ activeSection, thin, setThin, showLabels, spaces, currentSpac
                                         key={sbe.section}
                                         className={`group relative button flex flex-row justify-start items-center rounded-xl cursor-pointer border-[1.3px] transition-all p-1.5 gap-2 
                                              ${isActive
-                                                  ? 'bg-krono-700/65 text-white/80 border-l-3 border-l-amber-400 border-amber-400/0'
-                                                  : 'bg-krono-700/40 border-transparent hover:border-amber-400/85'
+                                                  ? 'bg-krono-navy-700/65 text-white/80 border-l-3 border-l-amber-400 border-amber-400/0'
+                                                  : 'bg-krono-navy-700/40 border-transparent hover:border-amber-400/85'
                                              }
                                         `}
                                         onClick={(e)=>{
@@ -1624,13 +1636,13 @@ function NavList({ activeSection, thin, setThin, showLabels, spaces, currentSpac
                                         </div>}
 
                                         {/* Tooltip */}
-                                        <div className=" hidden absolute left-[105%] text-amber-400/80 -white/80 font-medium text-nowrap text-[12px] p-1.25 rounded-[10px] bg-[#4e4e61]/80 krono-700/75 -amber-400/70 backdrop-blur-xs transition-all duration-200 z-10">
+                                        <div className=" hidden absolute left-[105%] text-amber-400/80 -white/80 font-medium text-nowrap text-[12px] p-1.25 rounded-[10px] bg-[#4e4e61]/80 krono-navy-700/75 -amber-400/70 backdrop-blur-xs transition-all duration-200 z-10">
                                              {sbe.name}
                                         </div>                                        
                                    </div>
                                    {!thin && isDrop && (
-                                        <div className=' slide-bottom relative w-full flex flex-col justify-start items-start gap-2.5 mt-1 bg-krono-750/50 rounded-2xl ' >
-                                             <div className={`absolute left-2.5 top-0 w-0.5 bg-krono-700/50 ${!thin && isDrop ? " h-[73%] " : " h-1 " } transition-all duration-300 ease `} />
+                                        <div className=' slide-bottom relative w-full flex flex-col justify-start items-start gap-2.5 mt-1 bg-krono-navy-800/50 rounded-2xl ' >
+                                             <div className={`absolute left-2.5 top-0 w-0.5 bg-krono-navy-700/50 ${!thin && isDrop ? " h-[73%] " : " h-1 " } transition-all duration-300 ease `} />
                                              
                                              <div className="relative max-h-20 w-full flex flex-col justify-start items-start gap-1.5 pl-6 overflow-auto"
                                                   style={{scrollbarWidth: "none"}}
@@ -1650,7 +1662,7 @@ function NavList({ activeSection, thin, setThin, showLabels, spaces, currentSpac
                                                                  <span className={`w-1.5 h-1.5 rounded-xs full -ml-4 transition-transform duration-300 transform 
                                                                       ${String(sp.id) === String(currentSpace) && showLabels
                                                                            ? "bg-amber-400 scale-110"
-                                                                           : "bg-krono-700 group-hover:bg-amber-400 group-hover:scale-110"
+                                                                           : "bg-krono-navy-700 group-hover:bg-amber-400 group-hover:scale-110"
                                                                       }
                                                                  `} />
                                                             {/* </span> */}
@@ -1673,7 +1685,7 @@ function NavList({ activeSection, thin, setThin, showLabels, spaces, currentSpac
                                                   buttonClassName=''
                                                   buttonContent ={
                                                        <button 
-                                                            className=' ml-6 wfull flex justify-center items-center gap-1 text-center text-[13px] font-medium text-krono-200/70 hover:text-krono-200/80 bg-krono-200/20 hover:bg-krono-200/25 rounded-lg border-[1.3px] border-transparent hover:border-krono-200/85 px-1.5 py-0.5 cursor-pointer active:translate-y-0.5 transition-all '
+                                                            className=' ml-6 wfull flex justify-center items-center gap-1 text-center text-[13px] font-medium text-krono-emerald-500/70 hover:text-krono-emerald-500/80 bg-krono-emerald-500/20 hover:bg-krono-emerald-500/25 rounded-lg border-[1.3px] border-transparent hover:border-krono-emerald-500/85 px-1.5 py-0.5 cursor-pointer active:translate-y-0.5 transition-all '
                                                             onClick={()=>{
                                                             }}
                                                        >
@@ -1684,7 +1696,7 @@ function NavList({ activeSection, thin, setThin, showLabels, spaces, currentSpac
                                                   isOpen={openCreateModal}
                                                   setIsOpen={setOpenCreateModal}
                                              >
-                                                  <div className=' w-[60vw] h-[80vh] max-md:w-[90vw] maxmdh-[88vh] flex flex-col justify-start items-center gap-3 p-3 bg-krono-950/10 backdrop-blur-sm text-krono-10 border-[1.5px] border-krono-700/90 rounded-2xl overflowauto snapy snapmandatory'
+                                                  <div className=' w-[60vw] h-[80vh] max-md:w-[90vw] maxmdh-[88vh] flex flex-col justify-start items-center gap-3 p-3 bg-krono-navy-1000/10 backdrop-blur-sm text-krono-gray-200 border-[1.5px] border-krono-navy-700/90 rounded-2xl overflowauto snapy snapmandatory'
                                                        style={{scrollbarWidth: "none"}}
                                                   >
                                                        <div className=' w-full text-center text-[16px] font-medium' >
@@ -1699,7 +1711,7 @@ function NavList({ activeSection, thin, setThin, showLabels, spaces, currentSpac
                                                                       e.preventDefault();
                                                                       setSection(prev=> prev === "sum" ? "positionnement" : prev === "positionnement" ? "identity" : prev === "identity" ? "goal" :"goal");
                                                                  }}
-                                                                 className={`w-10 flex justify-center items-center active:-translate-x-1.5 bg-krono-700/90 p-1.5 rounded-lg z-10 transition-all duration-300 ease cursor-pointer `}
+                                                                 className={`w-10 flex justify-center items-center active:-translate-x-1.5 bg-krono-navy-700/90 p-1.5 rounded-lg z-10 transition-all duration-300 ease cursor-pointer `}
                                                                  disabled={loading || section == "goal"}
                                                                  style={
                                                                       loading || section == "goal" ? {pointerEvents: 'none', opacity: 0.5} : {}
@@ -1709,10 +1721,10 @@ function NavList({ activeSection, thin, setThin, showLabels, spaces, currentSpac
                                                             </button>
                                                             
                                                             <div className=' w-full flex flex-col justify-start items-center gap-1.5 ' >
-                                                                 <div className=' w-full text-center text-[16px] text-krono-100 font-medium uppercase ' >{section === "goal" ? "1/4" : section === "identity" ? "2/4" : section === "positionnement" ? "3/4" : section === "sum" ? "4/4" : ""}</div>
+                                                                 <div className=' w-full text-center text-[16px] text-krono-amber-400 font-medium uppercase ' >{section === "goal" ? "1/4" : section === "identity" ? "2/4" : section === "positionnement" ? "3/4" : section === "sum" ? "4/4" : ""}</div>
                                                                  
                                                                  {/* Progress Bar */}
-                                                                 <div className=' w-full h-1.5 rounded-lg bg-krono-700 ' >                                                                 
+                                                                 <div className=' w-full h-1.5 rounded-lg bg-krono-navy-700 ' >                                                                 
                                                                       <div className={` h-full rounded-lg bg-amber-400/85 transition-all duration-300 ease ${section === "goal" ? " w-[25%] " : section === "identity" ? " w-[50%] " : section === "positionnement" ? " w-[75%] " : section === "sum" ? " w-full " : "" } `} />
                                                                  </div> 
                                                             </div>                                                            
@@ -1724,7 +1736,7 @@ function NavList({ activeSection, thin, setThin, showLabels, spaces, currentSpac
                                                                       e.preventDefault();
                                                                       setSection(prev=> prev === "goal" ? "identity" : prev === "identity" ? "positionnement" : prev === "positionnement" ? "sum" :"sum");
                                                                  }}
-                                                                 className={` w-10 flex justify-center items-center active:translate-x-1.5 z-10 text-krono-750 bg-krono-100/90 p-1.5 rounded-lg transition-all duration-300 ease cursor-pointer `}
+                                                                 className={` w-10 flex justify-center items-center active:translate-x-1.5 z-10 text-krono-navy-800 bg-krono-amber-400/90 p-1.5 rounded-lg transition-all duration-300 ease cursor-pointer `}
                                                                  disabled={loading || section == "sum"}
                                                                  style={
                                                                       loading || section == "sum" ? {pointerEvents: 'none', opacity: 0.5} : {}
@@ -1763,123 +1775,123 @@ function NavList({ activeSection, thin, setThin, showLabels, spaces, currentSpac
                                                                  <div ref={goalRef} className=' w3/4 flex flex-col justify-start items-center gap-4 ' >
                                                                       <div className=' w-full' >
                                                                            <div className=' flex items-center gap-2 text-[18px] font-medium text-start ' >
-                                                                               <Goal size={20} strokeWidth={2} className=' text-krono-100/90' /> Quel objectif visez-vous en créant cette identité?        
+                                                                               <Goal size={20} strokeWidth={2} className=' text-krono-amber-400/90' /> Quel objectif visez-vous en créant cette identité?        
                                                                            </div>
-                                                                           <div className=' text-[14px] text-start text-krono-600 ' >
+                                                                           <div className=' text-[14px] text-start text-krono-gray-500 ' >
                                                                                 Nous construirons une identité professionnelle adaptée à ce que vous voulez accomplir.
                                                                            </div>
                                                                       </div>
 
-                                                                      <div className={` w-full flex justify-between items-center gap-2 p-1.5 border-[1.3px] rounded-xl backdrop-blur-xs cursor-pointer ${newSpace.goal === "Décrocher un emploi" ? " border-transparent bg-krono-100/30" : " border-krono-700/90 bg-krono-700/60"}`} 
+                                                                      <div className={` w-full flex justify-between items-center gap-2 p-1.5 border-[1.3px] rounded-xl backdrop-blur-xs cursor-pointer ${newSpace.goal === "Décrocher un emploi" ? " border-transparent bg-krono-amber-400/30" : " border-krono-navy-700/90 bg-krono-navy-700/60"}`} 
                                                                            onClick={()=>{
                                                                                 setNewSpace(prev=>({...prev, goal:"Décrocher un emploi"}));
                                                                                 setOther(false)
                                                                            }}
                                                                       >
                                                                            <div className=' w-full flex justify-start items-center gap-3 text-[14px] ' >
-                                                                                <div className={` flex justify-center items-center rounded-full p-2.5 backdrop-blur-xs ${newSpace.goal === "Décrocher un emploi" ? " text-krono-100/90" : ""}`} >
+                                                                                <div className={` flex justify-center items-center rounded-full p-2.5 backdrop-blur-xs ${newSpace.goal === "Décrocher un emploi" ? " text-krono-amber-400/90" : ""}`} >
                                                                                      <Briefcase size={20} strokeWidth={1.5} />
                                                                                 </div>
                                                                                 <div className='  ' >
                                                                                      <div>Décrocher un emploi</div>
-                                                                                     <div className=' text-krono-600 ' >
+                                                                                     <div className=' text-krono-gray-500 ' >
                                                                                           Optimiser mon profil pour une candidature ou une recherche d'opportunité
                                                                                      </div>
                                                                                 </div>                                                                                                                                                                
                                                                            </div>
                                                                            
-                                                                           <div className={` flex justify-center items-center rounded-full p-1 backdrop-blur-xs border-[1.3px] ${newSpace.goal === "Décrocher un emploi" ? "bg-krono-100/65 text-krono-750/90 border-transparent" : " w-6 h-6 border-krono-700/90"}`} >
+                                                                           <div className={` flex justify-center items-center rounded-full p-1 backdrop-blur-xs border-[1.3px] ${newSpace.goal === "Décrocher un emploi" ? "bg-krono-amber-400/65 text-krono-navy-800/90 border-transparent" : " w-6 h-6 border-krono-navy-700/90"}`} >
                                                                                 {newSpace.goal === "Décrocher un emploi" && (
                                                                                      <Check size={18} strokeWidth={2} />   
                                                                                 )}
                                                                            </div>
                                                                       </div>
 
-                                                                      <div className={` w-full flex justify-between items-center p-1.5 border-[1.3px] rounded-xl backdrop-blur-xs cursor-pointer ${newSpace.goal === "Partager mon travail" ? " border-transparent bg-krono-100/30" : " border-krono-700/90 bg-krono-700/60"}`} 
+                                                                      <div className={` w-full flex justify-between items-center p-1.5 border-[1.3px] rounded-xl backdrop-blur-xs cursor-pointer ${newSpace.goal === "Partager mon travail" ? " border-transparent bg-krono-amber-400/30" : " border-krono-navy-700/90 bg-krono-navy-700/60"}`} 
                                                                            onClick={()=>{
                                                                                 setNewSpace(prev=>({...prev, goal:"Partager mon travail"}));
                                                                                 setOther(false)
                                                                            }}
                                                                       >
                                                                            <div className=' w-full flex justify-start items-center gap-3 text-[14px] ' >
-                                                                                <div className={` flex justify-center items-center rounded-full p-2.5 backdrop-blur-xs ${newSpace.goal === "Partager mon travail" ? " text-krono-100/90" : ""}`} >
+                                                                                <div className={` flex justify-center items-center rounded-full p-2.5 backdrop-blur-xs ${newSpace.goal === "Partager mon travail" ? " text-krono-amber-400/90" : ""}`} >
                                                                                      <Share2 size={20} strokeWidth={1.5} />
                                                                                 </div>
                                                                                 <div className='  ' >
                                                                                      <div>Partager mon travail</div>
-                                                                                     <div className=' text-krono-600 ' >                                                                                          
+                                                                                     <div className=' text-krono-gray-500 ' >                                                                                          
                                                                                           Exposer mes projets, réalisations et compétences au public
                                                                                      </div>
                                                                                 </div>
                                                                                                                                                                 
                                                                            </div>
                                                                            
-                                                                           <div className={` flex justify-center items-center rounded-full p-1 backdrop-blur-xs border-[1.3px] ${newSpace.goal === "Partager mon travail" ? "bg-krono-100/65 text-krono-750/90 border-transparent" : " w-6 h-6 border-krono-700/90"}`} >
+                                                                           <div className={` flex justify-center items-center rounded-full p-1 backdrop-blur-xs border-[1.3px] ${newSpace.goal === "Partager mon travail" ? "bg-krono-amber-400/65 text-krono-navy-800/90 border-transparent" : " w-6 h-6 border-krono-navy-700/90"}`} >
                                                                                 {newSpace.goal === "Partager mon travail" && (
                                                                                      <Check size={18} strokeWidth={2} />   
                                                                                 )}
                                                                            </div>
                                                                       </div>
                                                                       
-                                                                      <div className={` w-full flex justify-between items-center p-1.5 border-[1.3px] rounded-xl backdrop-blur-xs cursor-pointer ${newSpace.goal === "Développer mon activité" ? " border-transparent bg-krono-100/30" : " border-krono-700/90 bg-krono-700/60"}`} 
+                                                                      <div className={` w-full flex justify-between items-center p-1.5 border-[1.3px] rounded-xl backdrop-blur-xs cursor-pointer ${newSpace.goal === "Développer mon activité" ? " border-transparent bg-krono-amber-400/30" : " border-krono-navy-700/90 bg-krono-navy-700/60"}`} 
                                                                            onClick={()=>{
                                                                                 setNewSpace(prev=>({...prev, goal:"Développer mon activité"}));
                                                                                 setOther(false)
                                                                            }}
                                                                       >
                                                                            <div className=' w-full flex justify-start items-center gap-3 text-[14px] ' >
-                                                                                <div className={` flex justify-center items-center rounded-full p-2.5 backdrop-blur-xs ${newSpace.goal === "Développer mon activité" ? " text-krono-100/90" : ""}`} >
+                                                                                <div className={` flex justify-center items-center rounded-full p-2.5 backdrop-blur-xs ${newSpace.goal === "Développer mon activité" ? " text-krono-amber-400/90" : ""}`} >
                                                                                      <Rocket size={20} strokeWidth={1.5} />
                                                                                 </div>
                                                                                 <div className='  ' >
                                                                                      <div>Développer mon activité</div>
-                                                                                     <div className=' text-krono-600 ' >
+                                                                                     <div className=' text-krono-gray-500 ' >
                                                                                           Attirer des clients, missions, collaborations ou opportunités freelance
                                                                                      </div>
                                                                                 </div>                                                                                                                                                                
                                                                            </div>
                                                                            
-                                                                           <div className={` flex justify-center items-center rounded-full p-1 backdrop-blur-xs border-[1.3px] ${newSpace.goal === "Développer mon activité" ? "bg-krono-100/65 text-krono-750/90 border-transparent" : " w-6 h-6 border-krono-700/90"}`} >
+                                                                           <div className={` flex justify-center items-center rounded-full p-1 backdrop-blur-xs border-[1.3px] ${newSpace.goal === "Développer mon activité" ? "bg-krono-amber-400/65 text-krono-navy-800/90 border-transparent" : " w-6 h-6 border-krono-navy-700/90"}`} >
                                                                                 {newSpace.goal === "Développer mon activité" && (
                                                                                      <Check size={18} strokeWidth={2} />   
                                                                                 )}
                                                                            </div>
                                                                       </div>                                                                      
                                                                       
-                                                                      <div className={` w-full flex justify-between items-center p-1.5 border-[1.3px] rounded-xl backdrop-blur-xs cursor-pointer ${newSpace.goal === "Développer mon réseau" ? " border-transparent bg-krono-100/30" : " border-krono-700/90 bg-krono-700/60"}`} 
+                                                                      <div className={` w-full flex justify-between items-center p-1.5 border-[1.3px] rounded-xl backdrop-blur-xs cursor-pointer ${newSpace.goal === "Développer mon réseau" ? " border-transparent bg-krono-amber-400/30" : " border-krono-navy-700/90 bg-krono-navy-700/60"}`} 
                                                                            onClick={()=>{
                                                                                 setNewSpace(prev=>({...prev, goal:"Développer mon réseau"}));
                                                                                 setOther(false)
                                                                            }}
                                                                       >
                                                                            <div className=' flex justify-between items-center gap-4 text-[14px] ' >
-                                                                                <div className={` flex justify-start items-center rounded-full p-2.5 backdrop-blur-xs ${newSpace.goal === "Développer mon réseau" ? " text-krono-100/90" : ""}`} >
+                                                                                <div className={` flex justify-start items-center rounded-full p-2.5 backdrop-blur-xs ${newSpace.goal === "Développer mon réseau" ? " text-krono-amber-400/90" : ""}`} >
                                                                                      <NetworkGrow size={18} strokeWidth={2} className="" />                                                                                     
                                                                                 </div>
                                                                                 <div className='  ' >
                                                                                      <div>Développer mon réseau</div>
-                                                                                     <div className=' text-krono-600 ' >
+                                                                                     <div className=' text-krono-gray-500 ' >
                                                                                           Me présenter, rencontrer des professionnels et créer de nouvelles opportunités
                                                                                      </div>
                                                                                 </div>
                                                                                                                                                                 
                                                                            </div>
                                                                            
-                                                                           <div className={` w4 h4 flex justify-center items-center rounded-full p-1 backdrop-blur-xs border-[1.3px] ${newSpace.goal === "Développer mon réseau" ? "bg-krono-100/65 text-krono-750/90 border-transparent" : " w-6 h-6 border-krono-700/90"}`} >
+                                                                           <div className={` w4 h4 flex justify-center items-center rounded-full p-1 backdrop-blur-xs border-[1.3px] ${newSpace.goal === "Développer mon réseau" ? "bg-krono-amber-400/65 text-krono-navy-800/90 border-transparent" : " w-6 h-6 border-krono-navy-700/90"}`} >
                                                                                 {newSpace.goal === "Développer mon réseau" && (
                                                                                      <Check size={18} strokeWidth={2} />   
                                                                                 )}
                                                                            </div>
                                                                       </div>
                                                                       
-                                                                      <div className={` w-full flex justify-between items-center p-1.5 border-[1.3px] rounded-xl backdrop-blur-xs cursor-pointer ${other ? " border-transparent bg-krono-100/30" : " border-krono-700/90 bg-krono-700/60"}`} 
+                                                                      <div className={` w-full flex justify-between items-center p-1.5 border-[1.3px] rounded-xl backdrop-blur-xs cursor-pointer ${other ? " border-transparent bg-krono-amber-400/30" : " border-krono-navy-700/90 bg-krono-navy-700/60"}`} 
                                                                            onClick={()=>{
                                                                                 setOther(true);
                                                                                 setNewSpace(prev=>({...prev, goal:""}))
                                                                            }}
                                                                       >
                                                                            <div className=' flex justify-between items-center gap-4 text-[14px] ' >
-                                                                                <div className={` flex justify-start items-center rounded-full p-2.5 backdrop-blur-xs ${other ? " text-krono-100/90" : ""}`} >
+                                                                                <div className={` flex justify-start items-center rounded-full p-2.5 backdrop-blur-xs ${other ? " text-krono-amber-400/90" : ""}`} >
                                                                                      <LayoutPanelTop size={18} strokeWidth={2} className="" />                                                                                     
                                                                                 </div>
                                                                                 <div className='  ' >
@@ -1887,7 +1899,7 @@ function NavList({ activeSection, thin, setThin, showLabels, spaces, currentSpac
                                                                                 </div>                                                                                                                                                                
                                                                            </div>
                                                                            
-                                                                           <div className={` w4 h4 flex justify-center items-center rounded-full p-1 backdrop-blur-xs border-[1.3px] ${other ? "bg-krono-100/65 text-krono-750/90 border-transparent" : " w-6 h-6 border-krono-700/90"}`} >
+                                                                           <div className={` w4 h4 flex justify-center items-center rounded-full p-1 backdrop-blur-xs border-[1.3px] ${other ? "bg-krono-amber-400/65 text-krono-navy-800/90 border-transparent" : " w-6 h-6 border-krono-navy-700/90"}`} >
                                                                                 {other && (
                                                                                      <Check size={18} strokeWidth={2} />   
                                                                                 )}
@@ -1900,7 +1912,7 @@ function NavList({ activeSection, thin, setThin, showLabels, spaces, currentSpac
                                                                                 <textarea 
                                                                                      id='spaceGoal' 
                                                                                      placeholder="Décrivez l'objectif visé par cette identité"
-                                                                                     className=' w-full text-[15px] focus:border-krono-100/70 focus:outline-0 border-[1.5px] border-krono-700/80 p-1.5 rounded-xl placeholder:font-normal placeholder:text-[15px] '
+                                                                                     className=' w-full text-[15px] focus:border-krono-amber-400/70 focus:outline-0 border-[1.5px] border-krono-navy-700/80 p-1.5 rounded-xl placeholder:font-normal placeholder:text-[15px] '
                                                                                      // rows={5} 
                                                                                      value={newSpace.goal}
                                                                                      onChange={(e) => {
@@ -1927,20 +1939,20 @@ function NavList({ activeSection, thin, setThin, showLabels, spaces, currentSpac
                                                                                 <User2 size={20} strokeWidth={2} className=' text-cyan-500' /> Comment souhaitez-vous vous présenter ?        
                                                                            </div>
                                                                            
-                                                                           <div className=' text-[14px] text-start text-krono-600 ' >
+                                                                           <div className=' text-[14px] text-start text-krono-gray-500 ' >
                                                                                 Ce nom sera utilisé pour identifier votre espace.
                                                                            </div>                                                                  
                                                                       </div>
                                                                       
                                                                       <label htmlFor='spaceName' 
-                                                                           className=' w-full bg-krono-700/40 p-2 rounded-xl font-medium'>
+                                                                           className=' w-full bg-krono-navy-700/40 p-2 rounded-xl font-medium'>
                                                                            <div className=' flex pl-1 mb-0.5 text-[14px] '><span>Nom de votre identité</span><p className=' text-red-400 font-bold'>&nbsp; *</p></div>
                                                                                 <input 
                                                                                      type='text' 
                                                                                      id='spaceName' 
                                                                                      placeholder='Nommer cette identité, ex:Ingnieur Data...'
                                                                                      required
-                                                                                     className=' w-full text-[15px] focus:border-krono-700/95 focus:outline-0 border-[1.8px] border-krono-700/80 p-1.5 rounded-xl placeholder:font-normal placeholder:text-[15px] '
+                                                                                     className=' w-full text-[15px] focus:border-krono-navy-700/95 focus:outline-0 border-[1.8px] border-krono-navy-700/80 p-1.5 rounded-xl placeholder:font-normal placeholder:text-[15px] '
                                                                                      value={newSpace.name}
                                                                                      onChange={(e) => {
                                                                                           setNewSpace(prev=>({...prev, ["name"]: e.target.value}));
@@ -1961,24 +1973,24 @@ function NavList({ activeSection, thin, setThin, showLabels, spaces, currentSpac
                                                                                 Parlez-nous un peu de cette identité        
                                                                            </div>
                                                                            
-                                                                           <div className=' text-[14px] text-start text-krono-600 ' >
+                                                                           <div className=' text-[14px] text-start text-krono-gray-500 ' >
                                                                                 Cela permettra à Krōno de personnaliser vos recommandations.
                                                                            </div>  
                                                                       </div>
 
                                                                       <label htmlFor='title' 
-                                                                           className='w-full flex flex-col gap-4 bg-krono-700/40 border-[1.3px] border-krono-700/95 rounded-xl p-2 '>
+                                                                           className='w-full flex flex-col gap-4 bg-krono-navy-700/40 border-[1.3px] border-krono-navy-700/95 rounded-xl p-2 '>
                                                                            <div className=' flex pl-1 text-[13px] uppercase '><span>Titre</span><p className=' text-red-400 font-bold'>&nbsp; *</p></div>
                                                                            
                                                                            <div className=' w-full flex flex-col justify-start items-center gap-2.5 text-[14px] ' >
-                                                                                <div className=' w-full text-start text-krono-600/90 ' >
+                                                                                <div className=' w-full text-start text-krono-gray-500/90 ' >
                                                                                      Un de ces titre pourrait vous mettre sur la bonne piste
                                                                                 </div>
 
                                                                                 <div className='w-full flex flex-wrap gap-3.5 ' >
                                                                                      {["Ingénieur logiciel", "Chercheur en", "Artiste", "Développeur web", "Rédacteur web"].map((t, idx)=>(
                                                                                           <div key={`${t}_${idx}`} 
-                                                                                               className=" font-medium bg-krono-700/62 border-[1.3px] border-krono-700 rounded-full px-2 py-1 cursor-pointer button "
+                                                                                               className=" font-medium bg-krono-navy-700/62 border-[1.3px] border-krono-navy-700 rounded-full px-2 py-1 cursor-pointer button "
                                                                                                onClick={()=>{
                                                                                                     setNewSpace(prev=>({...prev, title:t}))
                                                                                                }}
@@ -1993,7 +2005,7 @@ function NavList({ activeSection, thin, setThin, showLabels, spaces, currentSpac
                                                                                 type='text' 
                                                                                 id='title' 
                                                                                 placeholder='Ingénieur / Chercheur / Artiste / Dev'
-                                                                                className=' w-full text-[15px] bg-krono-750/20 font-medium focus:border-krono-700/95 focus:outline-0 border-[1.8px] border-krono-700/60 p-1.5 rounded-xl placeholder:font-normal placeholder:text-[15px] '
+                                                                                className=' w-full text-[15px] bg-krono-navy-800/20 font-medium focus:border-krono-navy-700/95 focus:outline-0 border-[1.8px] border-krono-navy-700/60 p-1.5 rounded-xl placeholder:font-normal placeholder:text-[15px] '
                                                                                 required
                                                                                 value={newSpace.title}
                                                                                 onChange={(e) => {
@@ -2013,10 +2025,10 @@ function NavList({ activeSection, thin, setThin, showLabels, spaces, currentSpac
                                                                       </label>
 
                                                                       <label htmlFor='level' 
-                                                                           className='w-full flex flex-col gap-4 bg-krono-700/40 border-[1.3px] border-krono-700/95 rounded-xl p-2 '
+                                                                           className='w-full flex flex-col gap-4 bg-krono-navy-700/40 border-[1.3px] border-krono-navy-700/95 rounded-xl p-2 '
                                                                       >
                                                                            <div className=' flex pl-1 text-[13px] uppercase '><span>Niveau</span></div>
-                                                                           <div className=' w-full text-start text-krono-600/90 ' >
+                                                                           <div className=' w-full text-start text-krono-gray-500/90 ' >
                                                                                 Dans ce domaine, quel serait votre niveau ?
                                                                            </div>
 
@@ -2028,18 +2040,18 @@ function NavList({ activeSection, thin, setThin, showLabels, spaces, currentSpac
                                                                                      setNewSpace(prev => ({...prev, level:newLevel}));
                                                                                 }}
                                                                                 dropdownClassName={"w-full flex flex-row justify-center items-center "}
-                                                                                triggerClassName={" w-full flex flex-row justify-between items-center gap-2 text-[14px] bg-krono-750/15 border-[1.5px] border-krono-700/90 p-1.5 rounded-lg cursor-pointer transition duration-300 ease"}
-                                                                                ulClassName={"slide-top h-[9rem] bottom-full w-full flex flex-col gap-1 bg-krono-700/95 rounded-lg shadow-black/35 shadow-[0_5px_12px_-1px] shadowlg p-1 overflow-y-auto scroll-auto scrollbar-thin scrollbar-thumb-krono-600/50 scrollbar-track-krono-700/50 "}
-                                                                                liClassName={" w-full justify-between bg-krono-750/30 p-1.5 text-[12px] border-[1.3px] border-transparent hover:border-krono-10/30 rounded-lg transition duration-300 esae "}
-                                                                                liSelectedClassName={" w-full justify-between bg-krono-750/50 p-1.5 text-[13px] rounded-lg transition duration-300 esae "}
+                                                                                triggerClassName={" w-full flex flex-row justify-between items-center gap-2 text-[14px] bg-krono-navy-800/15 border-[1.5px] border-krono-navy-700/90 p-1.5 rounded-lg cursor-pointer transition duration-300 ease"}
+                                                                                ulClassName={"slide-top h-[9rem] bottom-full w-full flex flex-col gap-1 bg-krono-navy-700/95 rounded-lg shadow-black/35 shadow-[0_5px_12px_-1px] shadowlg p-1 overflow-y-auto scroll-auto scrollbar-thin scrollbar-thumb-krono-gray-500/50 scrollbar-track-krono-navy-700/50 "}
+                                                                                liClassName={" w-full justify-between bg-krono-navy-800/30 p-1.5 text-[12px] border-[1.3px] border-transparent hover:border-krono-gray-200/30 rounded-lg transition duration-300 esae "}
+                                                                                liSelectedClassName={" w-full justify-between bg-krono-navy-800/50 p-1.5 text-[13px] rounded-lg transition duration-300 esae "}
                                                                            />
                                                                       </label>
 
                                                                       <label htmlFor='occupation' 
-                                                                           className='w-full flex flex-col gap-4 bg-krono-700/40 border-[1.3px] border-krono-700/95 rounded-xl p-2 '>
+                                                                           className='w-full flex flex-col gap-4 bg-krono-navy-700/40 border-[1.3px] border-krono-navy-700/95 rounded-xl p-2 '>
                                                                            <div className=' flex pl-1 text-[13px] uppercase '><span>Occupation/Job</span></div>
                                                                            
-                                                                           <div className=' text-start text-[14px] text-krono-600/90 ' >
+                                                                           <div className=' text-start text-[14px] text-krono-gray-500/90 ' >
                                                                                 En une phrase, que faites-vous ?
                                                                            </div>
                                                                            
@@ -2047,7 +2059,7 @@ function NavList({ activeSection, thin, setThin, showLabels, spaces, currentSpac
                                                                                 type='occupation' 
                                                                                 id='title' 
                                                                                 placeholder='Je dev un produit saas scalable | Je même une thèse sur... | Je suis érudiant'
-                                                                                className=' w-full text-[15px] bg-krono-750/20 font-medium focus:border-krono-700/95 focus:outline-0 border-[1.8px] border-krono-700/60 p-1.5 rounded-xl placeholder:font-normal placeholder:text-[15px] '
+                                                                                className=' w-full text-[15px] bg-krono-navy-800/20 font-medium focus:border-krono-navy-700/95 focus:outline-0 border-[1.8px] border-krono-navy-700/60 p-1.5 rounded-xl placeholder:font-normal placeholder:text-[15px] '
                                                                                 required
                                                                                 value={newSpace.occupation}
                                                                                 onChange={(e) => {
@@ -2061,19 +2073,19 @@ function NavList({ activeSection, thin, setThin, showLabels, spaces, currentSpac
                                                                       </label>
 
                                                                       <label htmlFor='domains' 
-                                                                           className='w-full flex flex-col gap-4 bg-krono-700/40 border-[1.3px] border-krono-700/95 rounded-xl p-2 '
+                                                                           className='w-full flex flex-col gap-4 bg-krono-navy-700/40 border-[1.3px] border-krono-navy-700/95 rounded-xl p-2 '
                                                                       >
                                                                            <div className=' flex pl-1 text-[13px] uppercase '><span>Domaine(s)</span><p className=' text-red-400 font-bold'>&nbsp; *</p></div>
                                                                            
                                                                            <div className=' w-full flex flex-col justify-start items-center gap-2.5 text-[14px] ' >
-                                                                                <div className=' w-full text-start text-krono-600/90 ' >
+                                                                                <div className=' w-full text-start text-krono-gray-500/90 ' >
                                                                                      Un de ces tag pourrait vous inspirer
                                                                                 </div>
 
                                                                                 <div className='w-full flex flex-wrap gap-3.5 ' >
                                                                                      {newSpace.domains && newSpace.domains.map((d, idx)=>(
                                                                                           <div key={`${d}_${idx}`} 
-                                                                                               className=" flex flex-row justify-center items-center gap-1.5 font-medium bg-krono-700/62 border-[1.3px] border-krono-700 rounded-full px-2 py-1 "
+                                                                                               className=" flex flex-row justify-center items-center gap-1.5 font-medium bg-krono-navy-700/62 border-[1.3px] border-krono-navy-700 rounded-full px-2 py-1 "
                                                                                           >
                                                                                                <div>{d}</div>                                                                                                                                                                                    
                                                                                           
@@ -2100,7 +2112,7 @@ function NavList({ activeSection, thin, setThin, showLabels, spaces, currentSpac
                                                                                      type='text' 
                                                                                      id='domains' 
                                                                                      placeholder='Saas / Optique / Fresque / Cloud'
-                                                                                     className=' w-full text-[15px] bg-krono-750/20 font-medium focus:border-krono-700/95 focus:outline-0 border-[1.8px] border-krono-700/60 p-1.5 rounded-xl placeholder:font-normal placeholder:text-[15px] '
+                                                                                     className=' w-full text-[15px] bg-krono-navy-800/20 font-medium focus:border-krono-navy-700/95 focus:outline-0 border-[1.8px] border-krono-navy-700/60 p-1.5 rounded-xl placeholder:font-normal placeholder:text-[15px] '
                                                                                      value={currentDomain}
                                                                                      onChange={(e) => {
                                                                                           setCurrentDomain(e.currentTarget.value)
@@ -2144,11 +2156,11 @@ function NavList({ activeSection, thin, setThin, showLabels, spaces, currentSpac
                                                                       <div className=' w-full h-full flex flex-col justify-start items-start gap-4 '>
                                                                            <div className=' w-full text-[16px] text-center uppercase ' >Récap</div>
                                                                                 
-                                                                           <div className=' w-full flex flex-col justify-start items-start gap-3 p-2 rounded-xl border-[1.3px] border-krono-700/90 bg-krono-700/50 font-bricolage_grotesque ' >
+                                                                           <div className=' w-full flex flex-col justify-start items-start gap-3 p-2 rounded-xl border-[1.3px] border-krono-navy-700/90 bg-krono-navy-700/50 font-bricolage_grotesque ' >
                                                                                 {newSpace.name !== "" && (
                                                                                      <div className=' w-full flex gap-4 justify-start items-center' >
-                                                                                          <div className={`w-3 h-3 flex justify-center items-center rounded-full bg-krono-200/80 isolate relative`}>
-                                                                                               <span className={` absolutetop-1/2-translate-y-1/2left-1/2-translate-x-1/2 w-4 h-3 rounded-full transition-all duration-600 ease animate-ping z-10 bg-krono-200/80 `} />
+                                                                                          <div className={`w-3 h-3 flex justify-center items-center rounded-full bg-krono-emerald-500/80 isolate relative`}>
+                                                                                               <span className={` absolutetop-1/2-translate-y-1/2left-1/2-translate-x-1/2 w-4 h-3 rounded-full transition-all duration-600 ease animate-ping z-10 bg-krono-emerald-500/80 `} />
                                                                                           </div>
 
                                                                                           Espace: {newSpace.name}
@@ -2157,28 +2169,28 @@ function NavList({ activeSection, thin, setThin, showLabels, spaces, currentSpac
 
                                                                                 {newSpace.title !== "" && (
                                                                                      <div className=' w-full flex items-center gap-2' >
-                                                                                          <HatGlasses size={20} strokeWidth={2} className=' text-krono-100/90' />
+                                                                                          <HatGlasses size={20} strokeWidth={2} className=' text-krono-amber-400/90' />
                                                                                           {newSpace.title}{newSpace.level && ` • ${newSpace.level}`}
                                                                                      </div>
                                                                                 )}
 
                                                                                 {newSpace.occupation !== "" && (
                                                                                      <div className=' w-full flex items-center gap-2' >
-                                                                                          <Wrench size={20} strokeWidth={2} className=' text-krono-100/90' />
+                                                                                          <Wrench size={20} strokeWidth={2} className=' text-krono-amber-400/90' />
                                                                                           {newSpace.occupation}
                                                                                      </div>
                                                                                 )}
 
                                                                                 {newSpace.goal !== "" && (
                                                                                      <div className=' w-full flex items-center gap-2' >
-                                                                                          <Goal size={20} strokeWidth={2} className=' text-krono-100/90' />
+                                                                                          <Goal size={20} strokeWidth={2} className=' text-krono-amber-400/90' />
                                                                                           {newSpace.goal}
                                                                                      </div>
                                                                                 )}
 
                                                                                 {newSpace.domains.length > 0 && (
                                                                                      <div className=' w-full flex items-center gap-2' >
-                                                                                          <Tag size={20} strokeWidth={2} className=' text-krono-100/90' />
+                                                                                          <Tag size={20} strokeWidth={2} className=' text-krono-amber-400/90' />
                                                                                           {newSpace.domains.map((d, idx)=>(
                                                                                                <div key={`recap_${d}_${idx}`} >{`${d} •`}</div>
                                                                                           ))}
@@ -2189,7 +2201,7 @@ function NavList({ activeSection, thin, setThin, showLabels, spaces, currentSpac
                                                                       </div>
 
                                                                       <div className=' w-full flex flex-row justify-end items-center gap-4 text-[13px] '>
-                                                                           <button type='button' className=' bg-red-500/15 hover:bg-red-500/20 border-[1.3px] border-transparent hover:border-red-500/75 hover:text-krono-10/90 text-red-400/60 font-semibold py-2 px-4 rounded-xl cursor-pointer button ' 
+                                                                           <button type='button' className=' bg-red-500/15 hover:bg-red-500/20 border-[1.3px] border-transparent hover:border-red-500/75 hover:text-krono-gray-200/90 text-red-400/60 font-semibold py-2 px-4 rounded-xl cursor-pointer button ' 
                                                                                 onClick={()=>{
                                                                                      handleClose();
                                                                                 }}
@@ -2364,7 +2376,7 @@ function SideBar({ currentSection, currentSpace, ContainerClassName, SBclassName
                <div className="md:hidden z-30">
                     <button
                          className={`absolute top-[2vh] right-[3vw] p-1.5 font-medium button rounded-lg transition-all duration-300 ease cursor-pointer z-40
-                              ${sideBarOpen ? 'text-white bg-red-500/70' : 'text-krono-10/35'}`}
+                              ${sideBarOpen ? 'text-white bg-red-500/70' : 'text-krono-gray-200/35'}`}
                          onClick={() => setSideBarOpen(!sideBarOpen)}
                     >
                          <MenuIcon isOpen={sideBarOpen} setIsOpen={setSideBarOpen} size={28} strokeWidth={2.25} />
@@ -2373,11 +2385,11 @@ function SideBar({ currentSection, currentSpace, ContainerClassName, SBclassName
                     {sideBarOpen && (
                          <div className="fixed top-0 left-0 z-30 w-full h-full">
                               <div
-                                   className="fixed top-0 right-0 w-full h-full bg-krono-950/15 backdrop-blur-[3px] -z-20"
+                                   className="fixed top-0 right-0 w-full h-full bg-krono-navy-1000/15 backdrop-blur-[3px] -z-20"
                                    onClick={() => setSideBarOpen(false)}
                               />
 
-                              <div className={`h-full slide-into-right opacity-0 flex flex-col items-center justify-between bg-krono-750 krono-925 border-r-2 border-krono-900/60 rounded-r-2xl text-krono-10/90 font-roboto p-4 z-20 max-[485px]:w-[16rem] min-[485px]:max-md:w-[16rem] ${SBclassName}`}>
+                              <div className={`h-full slide-into-right opacity-0 flex flex-col items-center justify-between bg-krono-navy-800 krono-navy-900 border-r-2 border-krono-indigo-900/60 rounded-r-2xl text-krono-gray-200/90 font-roboto p-4 z-20 max-[485px]:w-[16rem] min-[485px]:max-md:w-[16rem] ${SBclassName}`}>
                                    <div className="grid grid-cols-1 gap-5 items-center justify-start text-[18px] w-full">
                                         {showLabels && (
                                              <button
@@ -2387,7 +2399,7 @@ function SideBar({ currentSection, currentSpace, ContainerClassName, SBclassName
                                                   <div>Kröno</div>
                                              </button>
                                         )}
-                                        <div className="h-[1.5px] w-full bg-krono-0/60 my-2" />
+                                        <div className="h-[1.5px] w-full bg-krono-white/60 my-2" />
                                         <NavList 
                                              activeSection={currentSection} 
                                              thin={false} 
@@ -2418,7 +2430,7 @@ function SideBar({ currentSection, currentSpace, ContainerClassName, SBclassName
 
                {/* --- Desktop --- */}
                <div
-                    className={`max-md:hidden h-screen flex flex-col items-center justify-between bg-krono-750 krono-925 border-r-2 border-krono-900/60 rounded-r-2xl text-krono-10/90 font-roboto p-4 z-30 transition-all duration-200 transform  ${!isThinSideBar ? 'max-w-[12rem]' : 'max-w-[4.3rem]'} ${SBclassName} `}
+                    className={`max-md:hidden h-screen flex flex-col items-center justify-between bg-krono-navy-800 krono-navy-900 border-r-2 border-krono-indigo-900/60 rounded-r-2xl text-krono-gray-200/90 font-roboto p-4 z-30 transition-all duration-200 transform  ${!isThinSideBar ? 'max-w-[12rem]' : 'max-w-[4.3rem]'} ${SBclassName} `}
                >
                     <div className="grid grid-cols-1 gap-4 items-center justify-start text-[18px] w-full">
                          <div className="flex flex-row items-center justify-around gap-4 font-medium">
@@ -2431,7 +2443,7 @@ function SideBar({ currentSection, currentSpace, ContainerClassName, SBclassName
                                    </button>
                               )}
                               <button
-                                   className="font-medium bg-krono-700/85 p-px rounded-lg cursor-pointer"
+                                   className="font-medium bg-krono-navy-700/85 p-px rounded-lg cursor-pointer"
                                    onClick={() => setIsThinSideBar((v) => !v)}
                                    title="Ouvrir"
                               >{isThinSideBar
@@ -2439,7 +2451,7 @@ function SideBar({ currentSection, currentSpace, ContainerClassName, SBclassName
                                    : <PanelLeftClose size={28} strokeWidth={1.5} />
                               }</button>
                          </div>
-                         <div className="h-[1.5px] w-full bg-krono-0/60 my-2" />
+                         <div className="h-[1.5px] w-full bg-krono-white/60 my-2" />
                          <NavList 
                               activeSection={currentSection} 
                               thin={isThinSideBar} 

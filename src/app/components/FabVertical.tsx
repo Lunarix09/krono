@@ -98,7 +98,7 @@ const FabVertical: React.FC<FabVerticalProps> = ({
                   le centrage horizontal de l'item avec le bouton principal */}
               <div className="group/item relative inline-flex">
                 <div
-                  className={`${itemClassName ? itemClassName : ' flex h-14 w-14 items-center justify-center rounded-full bg-krono-700 text-krono-0 shadow-lg shadow-black/30 border border-krono-0/10 transition-colors duration-200 hover:bg-krono-700/80 focus-within:ring-2 focus-within:ring-krono-0 '}
+                  className={`${itemClassName ? itemClassName : ' flex h-14 w-14 items-center justify-center rounded-full bg-krono-navy-700 text-krono-white shadow-lg shadow-black/30 border border-krono-white/10 transition-colors duration-200 hover:bg-krono-navy-700/80 focus-within:ring-2 focus-within:ring-krono-white '}
                   `}
                   onClick={() => {
                     item.onClick?.()
@@ -114,7 +114,7 @@ const FabVertical: React.FC<FabVerticalProps> = ({
                     ${tooltipSide === 'right' ? 'left-full ml-2 translate-x-1' : 'right-full mr-2 -translate-x-1'}
                     group-hover/item:opacity-100 group-hover/item:scale-100 group-hover/item:translate-x-0
                     group-focus-within/item:opacity-100 group-focus-within/item:scale-100 group-focus-within/item:translate-x-0
-                    ${tooltipClassName ? tooltipClassName : 'rounded-lg px-2.5 py-1 bg-krono-750/95 text-[11px] font-medium text-krono-0 shadow-md shadow-black/30 border border-krono-0/10 backdrop-blur-sm'}
+                    ${tooltipClassName ? tooltipClassName : 'rounded-lg px-2.5 py-1 bg-krono-navy-800/95 text-[11px] font-medium text-krono-white shadow-md shadow-black/30 border border-krono-white/10 backdrop-blur-sm'}
                   `}
                 >
                   {item.name}
@@ -133,7 +133,7 @@ const FabVertical: React.FC<FabVerticalProps> = ({
           className={`relative z-10 ${open ? 'rotate-45' : 'rotate-0'}
             ${mainContentContainerClassName
               ? mainContentContainerClassName
-              : 'h-16 w-16 flex items-center justify-center rounded-full bg-linear-to-br from-krono-200 to-krono-100 text-krono-750 text-xl font-semibold shadow-lg shadow-black/40 transition-transform duration-300 ease-out hover:scale-105 focus-visible:ring-offset-2 focus-visible:ring-offset-krono-750 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-krono-0'
+              : 'h-16 w-16 flex items-center justify-center rounded-full bg-linear-to-br from-krono-emerald-500 to-krono-amber-400 text-krono-navy-800 text-xl font-semibold shadow-lg shadow-black/40 transition-transform duration-300 ease-out hover:scale-105 focus-visible:ring-offset-2 focus-visible:ring-offset-krono-navy-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-krono-white'
             }
           `}
           onClick={() => setOpen((v) => !v)}

@@ -1,107 +1,20 @@
 import React from 'react'
-import { ResumeData, Skill } from '../ResumeRenderer'
-
-interface ResumeProps {
-  data: ResumeData;
-  structure: string[];
-  ref: React.RefObject<HTMLDivElement | null>
-  isEditing: boolean;
-  handleDownload?: (doc: Record<string, any>, resumeRef: React.RefObject<HTMLDivElement>) => Promise<void>;
-}
-
-
-
-// ---------- Helpers ----------
-
-function formatMonthYear(value?: string | Date | null): string {
-     if (!value) return ''
-     const d = typeof value === 'string' ? new Date(value) : value
-     if (isNaN(d.getTime())) return typeof value === 'string' ? value : ''
-     return d.toLocaleDateString('fr-FR', { month: 'short', year: 'numeric' })
-}
-
-function formatRange(start?: string | Date | null, end?: string | Date | null, isOngoing?: boolean): string {
-     const startLabel = formatMonthYear(start)
-     const endLabel = isOngoing ? 'Présent' : formatMonthYear(end)
-     return [startLabel, endLabel].filter(Boolean).join(' – ')
-}
-
-function bulletsFromDescription(description?: string): string[] {
-     if (!description) return [];
-
-     return description
-     .split('\n')
-     .map((line) => line.trim().replace(/^[-•*]\s*/, ''))
-     .filter(Boolean)
-}
-
-// ---------- Presentational bits ----------
-
-const SectionTitle = ({ children }: { children: React.ReactNode }) => (
-  <div
-     className=" w-full text-start text-[11px] font-bold uppercase tracking-[0.16em] mb-2 pb-1 border-b-[1.3px] "
-     style={{ color: 'var(--doc-color-heading)', borderColor: 'var(--doc-color-border)' }}
-  >
-     {children}
-  </div>
-)
-
-const RowHeader = ({
-     title,
-     meta,
-     subtitle,
-     location,
-}: {
-     title: React.ReactNode
-     meta?: string
-     subtitle?: React.ReactNode
-     location?: string
-}) => (
-     <div>
-          <div className="flex justify-between items-baseline flex-wrap gap-x-3">
-               <h3 className="text-[13px] font-semibold" style={{ color: 'var(--doc-color-heading)' }}>
-                    {title}
-               </h3>
-               {meta && (
-                    <span className="text-[11px] whitespace-nowrap" style={{ color: 'var(--doc-color-text-muted)' }}>
-                         {meta}
-                    </span>
-               )}
-          </div>
-          {(subtitle || location) && (
-               <div className="flex justify-start items-baseline flex-wrap gap-x-2 font-medium ">
-               {subtitle && (
-                    <p className="text-[12.5px] italic" style={{ color: 'var(--doc-color-text-muted)' }}>
-                    {subtitle}
-                    </p>
-               )}
-               {location && (
-                    <span className="text-[11px]" style={{ color: 'var(--doc-color-text-muted)' }}>
-                    • &nbsp;{location}
-                    </span>
-               )}
-               </div>
-          )}
-     </div>
-)
-
-const Bullets = ({ items }: { items: string[] }) => {
-     if (!items.length) return null
-     return (
-     <ul
-          className="list-disc list-outside pl-4 mt-1.5 space-y-0.5 text-[12.5px] leading-snug"
-          style={{ color: 'var(--doc-color-text)' }}
-     >
-          {items.map((line, i) => (
-               <li key={i}>{line}</li>
-          ))}
-     </ul>
-     )
-}
+import {
+     Bullets,
+     ResumeProps,
+     RowHeader,
+     SectionTitle,
+     bulletsFromDescription,
+     formatMonthYear,
+     formatRange,
+     formatSkillFeatures,
+     normalizeThemeSlug,
+     splitSkills,
+} from './shared'
 
 // ---------- Component ----------
 
-const MinimalResume = ({ data, structure, ref, isEditing, handleDownload }: ResumeProps) => {
+const MinimalResume = ({ data, structure, ref }: ResumeProps) => {
      const {
           profile,
           experiences = [],
@@ -119,7 +32,9 @@ const MinimalResume = ({ data, structure, ref, isEditing, handleDownload }: Resu
      const SECTION_ORDER = [...structure] as const
 
      type SectionKey = typeof SECTION_ORDER[number];
-     
+
+     const { hardSkills, softSkills } = splitSkills(skills)
+     const themeSlug = normalizeThemeSlug(data.colorTheme)
 
      const renderSection = (key: SectionKey): React.ReactNode => {
           switch (key) {
@@ -161,7 +76,7 @@ const MinimalResume = ({ data, structure, ref, isEditing, handleDownload }: Resu
                               )}
                               {profile.summary && (
                                    <div className=' w-full flex flex-col justify-start items-start gap-2 my-3 ' >
-                                        <SectionTitle>
+                                        <SectionTitle tone="heading">
                                              <span className=' pb-px pl-1  border-l-2'
                                                   style={{ 
                                                        borderColor: 'var(--doc-color-border)'
@@ -184,7 +99,7 @@ const MinimalResume = ({ data, structure, ref, isEditing, handleDownload }: Resu
                     if (!experiences.length) return null
                     return (
                          <section key="experience" className="mb-5">
-                              <SectionTitle>
+                              <SectionTitle tone="heading">
                                    <span className=' pb-px pl-1  border-l-2'
                                         style={{ 
                                              borderColor: 'var(--doc-color-border)'
@@ -215,7 +130,7 @@ const MinimalResume = ({ data, structure, ref, isEditing, handleDownload }: Resu
                     if (!educations.length && educations.some((ed)=> !ed.isCertification)) return null
                     return (
                          <section key="education" className="mb-5">
-                              <SectionTitle>
+                              <SectionTitle tone="heading">
                                    <span className=' pb-px pl-1  border-l-2'
                                         style={{ 
                                              borderColor: 'var(--doc-color-border)'
@@ -242,7 +157,7 @@ const MinimalResume = ({ data, structure, ref, isEditing, handleDownload }: Resu
                     if (!awards.length) return null
                     return (
                          <section key="awards" className="mb-5">
-                              <SectionTitle>
+                              <SectionTitle tone="heading">
                                    <span className=' pb-px pl-1  border-l-2'
                                         style={{ 
                                              borderColor: 'var(--doc-color-border)'
@@ -285,7 +200,7 @@ const MinimalResume = ({ data, structure, ref, isEditing, handleDownload }: Resu
                     if (!engagements.length) return null
                     return (
                          <section key="leadership" className="mb-5">
-                              <SectionTitle>
+                              <SectionTitle tone="heading">
                                    <span className=' pb-px pl-1  border-l-2'
                                         style={{ 
                                              borderColor: 'var(--doc-color-border)'
@@ -314,7 +229,7 @@ const MinimalResume = ({ data, structure, ref, isEditing, handleDownload }: Resu
                     if (!skills.length) return null
                     return (
                          <section key="skills" className="mb-5">
-                              <SectionTitle>
+                              <SectionTitle tone="heading">
                                    <span className=' pb-px pl-1  border-l-2'
                                         style={{ 
                                              borderColor: 'var(--doc-color-border)'
@@ -324,27 +239,27 @@ const MinimalResume = ({ data, structure, ref, isEditing, handleDownload }: Resu
                                    </span>                                   
                               </SectionTitle>
                               <div className="flex flex-col gap-1.5">
-                                   {skills.filter((s) => s.type === "hard").map(({id, name, type, level, features}, idx) => (
-                                        <div key={id} className="flex flex-wrap gap-x-2 text-[12.5px]">
+                                   {hardSkills.map((skill) => (
+                                        <div key={skill.id} className="flex flex-wrap gap-x-2 text-[12.5px]">
                                              <span className="font-semibold shrink-0" style={{ color: 'var(--doc-color-heading)' }}>
-                                                  {name} :
+                                                  {skill.name} :
                                              </span>
                                              <span style={{ color: 'var(--doc-color-text)' }}>
-                                                  {features?.split(",").map((item) => item).join(', ')}
+                                                  {formatSkillFeatures(skill)}
                                              </span>
                                         </div>
                                    ))}
                               </div>
                               <div className="flex justify-start items-center gap-1.5 text-[12.5px] ">
-                                   {skills && skills.some((s) => s.type !== "hard") && 
+                                   {softSkills.length > 0 && (
                                         <span className="font-semibold shrink-0" style={{ color: 'var(--doc-color-heading)' }}>
                                              Qualités :
                                         </span>
-                                   }
-                                   {skills.filter((s) => s.type !== "hard").map(({id, name, type, level, features}, idx) => (
-                                        <div key={id} className="flex flex-wrap gap-x-2 text-[12.5px]">
+                                   )}
+                                   {softSkills.map((skill) => (
+                                        <div key={skill.id} className="flex flex-wrap gap-x-2 text-[12.5px]">
                                              <span style={{ color: 'var(--doc-color-text)' }}>
-                                                  {features?.split(",").map((item) => item).join(', ')}
+                                                  {formatSkillFeatures(skill)}
                                              </span>
                                         </div>
                                    ))}
@@ -357,7 +272,7 @@ const MinimalResume = ({ data, structure, ref, isEditing, handleDownload }: Resu
                     if (!interests.length) return null
                     return (
                          <section key="interests" className="mb-5">
-                              <SectionTitle>Centres d'intérêt</SectionTitle>
+                              <SectionTitle tone="heading">Centres d'intérêt</SectionTitle>
                               <p className="text-[12.5px]" style={{ color: 'var(--doc-color-text)' }}>
                                    {interests.join('  ,  ')}
                               </p>
@@ -369,7 +284,7 @@ const MinimalResume = ({ data, structure, ref, isEditing, handleDownload }: Resu
                     if (!projects.length) return null
                     return (
                          <section key="projects" className="mb-5">
-                              <SectionTitle>Projets</SectionTitle>
+                              <SectionTitle tone="heading">Projets</SectionTitle>
                               <div className="flex flex-col gap-3">
                                    {projects.map((proj) => (
                                         <div key={proj.id}>
@@ -393,7 +308,7 @@ const MinimalResume = ({ data, structure, ref, isEditing, handleDownload }: Resu
                     if (!reference.length) return null
                     return (
                          <section key="references" className="mb-5">
-                              <SectionTitle>Références</SectionTitle>
+                              <SectionTitle tone="heading">Références</SectionTitle>
                               <div className="flex flex-col gap-2.5">
                                    {reference.map((ref) => (
                                         <div key={ref.id} className="text-[12.5px]">
@@ -424,8 +339,7 @@ const MinimalResume = ({ data, structure, ref, isEditing, handleDownload }: Resu
      return (
           <div
                ref={ref}
-               // data-color-theme={data.colorTheme ?? "ocean-blue"}
-               data-color-theme={"ocean-blue"}
+               data-color-theme={themeSlug}
                className=" w-[90vw] max-w-[820px] mx-auto flex flex-col px-8 py-8"
                style={{
                     backgroundColor: 'var(--doc-color-bg)',

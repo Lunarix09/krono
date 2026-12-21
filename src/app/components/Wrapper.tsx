@@ -3,6 +3,7 @@ import React from 'react'
 import { ToastContainer } from 'react-toastify'
 import NavBar from './NavBar'
 import Footer from './Footer'
+import CookieBanner from './CookieBanner'
 
 type WrapperProps = {
     children: React.ReactNode
@@ -35,6 +36,7 @@ const Wrapper = ({ children }: WrapperProps) => {
             {/* <div className="mb-[12vh] w-full" /> */}
 
             <Footer />
+            <CookieBanner />
         </div>
     )
 }

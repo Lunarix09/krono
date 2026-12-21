@@ -90,30 +90,10 @@ interface PortfolioRendererProps {
      isEditing: boolean;
 }
 
-export function PortfolioRenderer({
-     data,
-     isEditing,
-}: PortfolioRendererProps) {
-     switch (data.template) {
-          case "modern":
-               return (
-                    <ModernPortfolio
-                         data={data}
-                         isEditing={isEditing}
-                         handleDownload={handleDownload}
-                    />
-               );
-
-          case "minimal":
-               return (
-                    <MinimalPortfolio
-                         data={data}
-                         isEditing={isEditing}
-                         handleDownload={handleDownload}
-                    />
-               );
-
-          default:
-               return null;
-     }
+export function PortfolioRenderer(props: PortfolioRendererProps) {
+     // Les templates portfolio (ModernPortfolio, MinimalPortfolio) ne sont pas
+     // encore implémentés. On retourne null pour que l'aperçu reste vide
+     // sans casser la compilation.
+     void props;
+     return null;
 }

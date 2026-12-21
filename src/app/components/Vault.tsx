@@ -47,7 +47,7 @@ const Vault:React.FC<VaultProps> = ({
                }}
                modalBackgroundActions={handleClose}
           >
-               <div className=' w-[60vw] h-[65vh] max-md:w-[88vw] max-mdh-[88vh] flex flex-col justify-start items-center gap-3 max-[485px]:gap-2 max[485px]:px-2 max[485px]:pb-2 max[485px]:pt-8 p-2.5 bg-krono-950/10 backdrop-blur-sm text-krono-10 border-[1.5px] border-krono-700/90 rounded-2xl overflow-auto snap-y snap-mandatory ' >
+               <div className=' w-[60vw] h-[65vh] max-md:w-[88vw] max-mdh-[88vh] flex flex-col justify-start items-center gap-3 max-[485px]:gap-2 max[485px]:px-2 max[485px]:pb-2 max[485px]:pt-8 p-2.5 bg-krono-navy-1000/10 backdrop-blur-sm text-krono-gray-200 border-[1.5px] border-krono-navy-700/90 rounded-2xl overflow-auto snap-y snap-mandatory ' >
                     <div className=' text-[16px] font-medium text-center ' >Réutiliser vos ressources</div>
 
                     <div className=' w-full h-full flex flex-col justify-start items-center gap-2.5 overflow-auto snap-y snap-mandatory '  >
@@ -58,7 +58,7 @@ const Vault:React.FC<VaultProps> = ({
                                         || childSelected.some((s) => s?.id && s.id === childId);
 
                                    return (
-                                        <button type="button" key={`${child?.created_at}_${i}`} className=' group w-full flex flex-row justify-between items-center gap-3 p-2 bg-krono-700/50 border-[1.3px] border-krono-700 rounded-lg cursor-pointer ' 
+                                        <button type="button" key={`${child?.created_at}_${i}`} className=' group w-full flex flex-row justify-between items-center gap-3 p-2 bg-krono-navy-700/50 border-[1.3px] border-krono-navy-700 rounded-lg cursor-pointer ' 
                                              onClick={()=>{
                                                   setChildSelected(prev=> !prev.includes(child) ? [...prev, child] : [...prev.filter(p=>p.id !== child.id)])
                                              }}
@@ -68,8 +68,8 @@ const Vault:React.FC<VaultProps> = ({
                                              </div>
                                              
                                              <div className={` isolate relative w-6 h-6`}>
-                                                  <span className={` absolute top-1/2 -translate-y-1/2 left-1/2 -translate-x-1/2 w-2.5 h-2.5 rounded-full transition-all duration-300 ease z-0 ${isSelected ? "bg-krono-200/80" : "bg-krono-600/80" }`} />
-                                                  <span className={` absolute top-1/2 -translate-y-1/2 left-1/2 -translate-x-1/2 w-4.5 h-4.5 rounded-full transition-all duration-300 ease group-active:animate-ping z-10 ${isSelected ? "bg-krono-200/80" : "bg-krono-600/85" }`} />
+                                                  <span className={` absolute top-1/2 -translate-y-1/2 left-1/2 -translate-x-1/2 w-2.5 h-2.5 rounded-full transition-all duration-300 ease z-0 ${isSelected ? "bg-krono-emerald-500/80" : "bg-krono-gray-500/80" }`} />
+                                                  <span className={` absolute top-1/2 -translate-y-1/2 left-1/2 -translate-x-1/2 w-4.5 h-4.5 rounded-full transition-all duration-300 ease group-active:animate-ping z-10 ${isSelected ? "bg-krono-emerald-500/80" : "bg-krono-gray-500/85" }`} />
                                              </div>
                                         </button> 
                                    )
@@ -99,7 +99,7 @@ const Vault:React.FC<VaultProps> = ({
                     
 
                     <div className=' w-full flex flex-row justify-end max-[485px]:justify-center items-center gap-4 text-[14px] font-semibold mt-3 '>
-                         <button type='button' className=' bg-krono-100/15 hover:bg-krono-100/30 border-[1.3px]border-tranchildathover:border-red-500/75 hover:text-white text-krono-100/80 py-2 px-4 rounded-xl cursor-pointer button ' 
+                         <button type='button' className=' bg-krono-amber-400/15 hover:bg-krono-amber-400/30 border-[1.3px]border-tranchildathover:border-red-500/75 hover:text-white text-krono-amber-400/80 py-2 px-4 rounded-xl cursor-pointer button ' 
                               onClick={()=>{
                                    handleClose();
                               }}
@@ -119,7 +119,7 @@ const Vault:React.FC<VaultProps> = ({
                               //      loading ? {pointerEvents: 'none', opacity: 0.5} : {}
                               // }
                          >
-                              <Replace size={18} strokeWidth={2} className=" text-krono-100/90" /> Réutiliser
+                              <Replace size={18} strokeWidth={2} className=" text-krono-amber-400/90" /> Réutiliser
                               {/*  Impoter*/}
                          </button>
                     </div>                       

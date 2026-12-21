@@ -117,7 +117,7 @@ export default function Page() {
 
      return (
           <Wrapper>
-               <div className=" h-[70vh] flex flex-col justify-center items-center text-krono-0 bg-krono-0/20 p-3 ">
+               <div className=" h-[70vh] flex flex-col justify-center items-center text-krono-white bg-krono-white/20 p-3 ">
                     <div className='text-center my-2 text-2xl'>Mot de passe oublier?</div>     
                     <div className="flex flex-col items-center justify-center gap-6 p-8 max-[425px]:p-5 text-center mx-[10vw] w-[40vw] md:max-[990px]:w-[50vw] max-md:min-[485px]:w-[70vw] max-[485px]:w-[95vw] rounded-3xl bg-gray-100 shadow-xl shadow-black/20 ">
                          
@@ -125,14 +125,14 @@ export default function Page() {
                               ?<form 
                                    onSubmit={(e)=>{handleSubmit(e)}} 
                                    className='w-full relative grid grid-cols-1 gap-4 ' >
-                                   <div className='text-2xl text-center text-krono-900 font-medium font-bricolage_grotesque '>
+                                   <div className='text-2xl text-center text-krono-indigo-900 font-medium font-bricolage_grotesque '>
                                         Saissez votre address email.
                                    </div>
                                    
                                    <label 
                                         htmlFor="Email"
                                         className='flex flex-col'>
-                                        <div className=' flex flex-row text-[15px] text-krono-900/95 font-normal'>Email<p className=' text-red-400 font-bold'>&nbsp; *</p></div>
+                                        <div className=' flex flex-row text-[15px] text-krono-indigo-900/95 font-normal'>Email<p className=' text-red-400 font-bold'>&nbsp; *</p></div>
                                         <input 
                                              type="text" 
                                              name="email" 
@@ -140,7 +140,7 @@ export default function Page() {
                                              ref={emailRef}
                                              required
                                              placeholder='ex: user@domaine.com'
-                                             className='focus:border-krono-700 focus:outline-0 text-[16px] text-krono-900 font-medium border-[1.8px] p-1.5 rounded-xl'
+                                             className='focus:border-krono-navy-700 focus:outline-0 text-[16px] text-krono-indigo-900 font-medium border-[1.8px] p-1.5 rounded-xl'
                                              value={email}
                                              onChange={(e)=>{setEmail(e.target.value.trim()) }}
                                         />
@@ -150,25 +150,25 @@ export default function Page() {
                                         disabled={loading} 
                                         type="submit"
                                         ref={btnQueryResetRef} 
-                                        className={`w-[50%] text-[18px] active:text-[20px] font-medium text-center text-krono-0 bg-krono-700/90 rounded-xl p-2 mx-auto cursor-pointer ${loading ? "cursor-not-allowed opacity-50" : "hover:bg-krono-700"}`}>
+                                        className={`w-[50%] text-[18px] active:text-[20px] font-medium text-center text-krono-white bg-krono-navy-700/90 rounded-xl p-2 mx-auto cursor-pointer ${loading ? "cursor-not-allowed opacity-50" : "hover:bg-krono-navy-700"}`}>
                                         Envoyer
                                    </button>
                               </form>
                               
                               :<div className='flex flex-col items-center justify-center gap-5' >
-                                   <div className='text-[22px] text-center text-krono-900 font-medium font-bricolage_grotesque '>Saissez le code de vérification envoyé à votre address email, pour continuer.</div>
+                                   <div className='text-[22px] text-center text-krono-indigo-900 font-medium font-bricolage_grotesque '>Saissez le code de vérification envoyé à votre address email, pour continuer.</div>
                                    <form 
                                         onSubmit={(e)=>{handleSubmitCode(e)}} 
                                         className='relative grid grid-cols-1 gap-4 ' >
                                         <label 
                                              htmlFor="codeNumber"
                                              className='col-span-2 col-start-1 flex flex-col'>
-                                             <div className=' flex flex-row text-[15px] text-krono-900/90 font-normal'>Code de vérification<p className=' text-red-400 font-bold'>&nbsp; *</p></div>
+                                             <div className=' flex flex-row text-[15px] text-krono-indigo-900/90 font-normal'>Code de vérification<p className=' text-red-400 font-bold'>&nbsp; *</p></div>
                                              <input 
                                                   type="text" 
                                                   id='codeNumber'
                                                   required
-                                                  className='focus:border-krono-700 focus:outline-0 text-[16px] text-krono-900 font-medium p-1.5 rounded-xl tracking-widest '
+                                                  className='focus:border-krono-navy-700 focus:outline-0 text-[16px] text-krono-indigo-900 font-medium p-1.5 rounded-xl tracking-widest '
                                                   value={verificationCode}
                                                   onChange={(e)=>{setVerificationCode(e.target.value.trim())}}
                                              />
@@ -178,7 +178,7 @@ export default function Page() {
                                              disabled={loading} 
                                              type="submit"
                                              ref={btnQueryResetRef} 
-                                             className={`w-[50%] text-[16px] active:text-[18px] font-medium text-center text-krono-0 bg-krono-700/90 hover:bg-krono-700 rounded-xl py-2 px-0.5 mx-auto ${loading ? "cursor-not-allowed opacity-50" : "cursor-pointer"}`}>
+                                             className={`w-[50%] text-[16px] active:text-[18px] font-medium text-center text-krono-white bg-krono-navy-700/90 hover:bg-krono-navy-700 rounded-xl py-2 px-0.5 mx-auto ${loading ? "cursor-not-allowed opacity-50" : "cursor-pointer"}`}>
                                              Véifier
                                         </button>
                                    
@@ -190,7 +190,7 @@ export default function Page() {
                                              setCoolDown(30);
                                              handleSubmit(e);
                                         }}
-                                        className={`my-3 text-[18px] font-normal text-center text-krono-900/90 hover:text-krono-900 hover:text-[19px] tracking-wider underline underline-offset-1 ${coolDown > 0 ? "cursor-not-allowed opacity-50" : " cursor-pointer"}`}>
+                                        className={`my-3 text-[18px] font-normal text-center text-krono-indigo-900/90 hover:text-krono-indigo-900 hover:text-[19px] tracking-wider underline underline-offset-1 ${coolDown > 0 ? "cursor-not-allowed opacity-50" : " cursor-pointer"}`}>
                                         <div>Renvoyer ({sent && (coolDown)}s)</div>
                                    </button>
                               </div>

@@ -88,7 +88,7 @@ const Body = () => {
 
      return (
           <MouseHalo opacity={0.1} diameter={125} >
-               <div className=" relative scroll-hihding w-full flex flex-col justify-center items-center gap-4 text-krono-10/90 p-3 ">
+               <div className=" relative scroll-hihding w-full flex flex-col justify-center items-center gap-4 text-krono-gray-200/90 p-3 ">
                     <div className="absolute inset-0 h-full w-full bg-[linear-gradient(to_right,#55627034_1px,transparent_1px),linear-gradient(to_bottom,#55627034_1.3px,transparent_1.3px)] bg-size-[56px_56px] mask-[radial-gradient(ellipse_50%_90%_at_50%_50%,#000_88%,transparent_100%)] -z-50"/>
                     
                     {/* dot grid */}
@@ -102,19 +102,19 @@ const Body = () => {
                          <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:40px_40px]"></div>
                     </div> */}
 
-                    <div ref={haloRef1} className=" absolute top-[6%] left-1/2 -translate-x-1/2 w-[35%] max-[485]:w-[95%] h-120 rounded-full blur-[28px] opacity-0 -z-10 bg-radial from-krono-200 to-transparent " />
+                    <div ref={haloRef1} className=" absolute top-[6%] left-1/2 -translate-x-1/2 w-[35%] max-[485]:w-[95%] h-120 rounded-full blur-[28px] opacity-0 -z-10 bg-radial from-krono-emerald-500 to-transparent " />
                     <div className="absolute top-1/2 -translate-y-1/2 left-1/2 -translate-x-1/2 w-[86%] max-[485]:w-full h-full rounded-full blur-[28px] opacity-25 -z-20 bg-radial from-gray-100/27 to-transparent " />
                     
-                    <div ref={bannerRef1} className=" opacity-0 hover:-rotate-3 hover:scale-102 max-[485px]:w-[85vw] flex flex-row justify-center items-center gap-1.5 text-center text-[16px] mb-2 rounded-2xl p-1 bg-krono-210/40 transition-all duration-500 ease ">
+                    <div ref={bannerRef1} className=" opacity-0 hover:-rotate-3 hover:scale-102 max-[485px]:w-[85vw] flex flex-row justify-center items-center gap-1.5 text-center text-[16px] mb-2 rounded-2xl p-1 bg-krono-emerald-600/40 transition-all duration-500 ease ">
                          <Zap size={20} strokeWidth={2} className=" text-amber-400" />
                          <div>Créer votre présence professionel en ligne</div>
                          <Zap size={20} strokeWidth={2} className=" text-amber-400" />
                     </div>
 
-                    <div ref={heroTextRef} className="flex flex-col justify-center items-center gap-2.5 text-7xl max-[565px]:text-5xl max-[385px]:text-[40px] text-krono-0 font-bold">
+                    <div ref={heroTextRef} className="flex flex-col justify-center items-center gap-2.5 text-7xl max-[565px]:text-5xl max-[385px]:text-[40px] text-krono-white font-bold">
                          {/* <div className="text-center opacity-0 ">Votre portfolio</div>
                          <div className="text-center opacity-0 ">Votre CV</div>
-                         <div className="text-center opacity-0 bg-linear-to-r from-krono-210 to-krono-200 bg-clip-text text-transparent ">Votre identité</div> */}
+                         <div className="text-center opacity-0 bg-linear-to-r from-krono-emerald-600 to-krono-emerald-500 bg-clip-text text-transparent ">Votre identité</div> */}
 
                          <TextReveal
                               text='Votre portfolio'
@@ -129,7 +129,7 @@ const Body = () => {
                          <TextReveal
                               text='Votre identité'
                               className=' text-center '
-                              charClassName=' bg-linear-to-r from-krono-210 to-krono-200 bg-clip-text text-transparent '
+                              charClassName=' bg-linear-to-r from-krono-emerald-600 to-krono-emerald-500 bg-clip-text text-transparent '
                               thr={1}
                          />
                     </div>
@@ -144,7 +144,7 @@ const Body = () => {
                          <Modal
                               buttonClassName=''
                               buttonContent= {
-                                   <button className=" get-started group/get-started active:translate-y-px shadow-md active:shadow-none shadow-black/15 flex flex-row justify-center items-center gap-0.5 p-2 border-[1.5px]border-r-krono-0 hover:scale-104 text-krono-0 hover:text-white rounded-xl cursor-pointer transition-all duration-300 ease-in-out ">
+                                   <button className=" get-started group/get-started active:translate-y-px shadow-md active:shadow-none shadow-black/15 flex flex-row justify-center items-center gap-0.5 p-2 border-[1.5px]border-r-krono-white hover:scale-104 text-krono-white hover:text-white rounded-xl cursor-pointer transition-all duration-300 ease-in-out ">
                                         <div>Essayez-maintenant</div>
                                         <ArrowRight size={20} strokeWidth={2} className=' group-hover/get-started:translate-x-2 transition-all duration-300 ease-cubic-bezier ' />
                                    </button>
@@ -165,7 +165,7 @@ const Body = () => {
 
                </div>
 
-               <div className=" relative scroll-hihding w-full flex flex-col justify-center items-center gap-4 text-krono-0 text-[16px] mt-20 p-3 ">
+               <div className=" relative scroll-hihding w-full flex flex-col justify-center items-center gap-4 text-krono-white text-[16px] mt-20 p-3 ">
                
                     <div className="flex flex-col justify-center items-center gap-4 ">
                          {/* <div className=" text-green-400 text-[18px] font-medium uppercase ">Aperçu</div> */}
@@ -181,7 +181,7 @@ const Body = () => {
                               Des designs qui se démarquent.
                          </div>
 
-                         <div className=" text-krono-10 mt-5 ">
+                         <div className=" text-krono-gray-200 mt-5 ">
                               text text text text text text
                          </div>
                     </div>
@@ -193,7 +193,7 @@ const Body = () => {
 
                </div>
 
-               <div id='features' className=" w-full scroll-hihding flex flex-col justify-center items-center gap-4 text-krono-0 text-[16px] pt-20 p-3 ">
+               <div id='features' className=" w-full scroll-hihding flex flex-col justify-center items-center gap-4 text-krono-white text-[16px] pt-20 p-3 ">
                     <div className=" flex flex-col justify-center items-center gap-4">
                          {/* <div className=" text-cyan-500 text-[18px] font-medium uppercase ">Fonctionnalités</div> */}
                          <TextReveal
@@ -208,14 +208,14 @@ const Body = () => {
                               Tout ce dont vous aurez besoin
                          </div>
 
-                         <div className=" text-krono-10 mt-5 text-center ">
+                         <div className=" text-krono-gray-200 mt-5 text-center ">
                               Des outils puissants et intutif pour construire votre présence professionelle ligne.
                          </div>
                     </div>
                     
-                    <div className=" w-[75vw] max-[485px]:w-[85vw] text-krono-10 grid grid-cols-2 max-md:grid-cols-1 gap-5 mt-12">
-                         <div ref={cardRef1} className=" group opacity-0 flex flex-col justify-center items-start gap-4 border border-krono-700 bg-krono-900/75 hover:bg-krono-50 hover:scale-101 p-4 rounded-2xl transition-all duration-300 ease ">
-                              <div className=" group-hover:rotate-25 group-hover:shadow-[1px_0px_12px_#00000035] bg-krono-50 rounded-xl p-1 transition-all duration-300 ease">
+                    <div className=" w-[75vw] max-[485px]:w-[85vw] text-krono-gray-200 grid grid-cols-2 max-md:grid-cols-1 gap-5 mt-12">
+                         <div ref={cardRef1} className=" group opacity-0 flex flex-col justify-center items-start gap-4 border border-krono-navy-700 bg-krono-indigo-900/75 hover:bg-krono-violet-500 hover:scale-101 p-4 rounded-2xl transition-all duration-300 ease ">
+                              <div className=" group-hover:rotate-25 group-hover:shadow-[1px_0px_12px_#00000035] bg-krono-violet-500 rounded-xl p-1 transition-all duration-300 ease">
                                    <Palette size={30} strokeWidth={2} className=" " />
                               </div>
 
@@ -228,8 +228,8 @@ const Body = () => {
                               </div>
                          </div>
 
-                         <div ref={cardRef2} className=" group opacity-0 flex flex-col justify-center items-start gap-4 border border-krono-700 bg-krono-900/75 hover:bg-krono-250 hover:scale-101 p-4 rounded-2xl transition-all duration-300 ease ">
-                              <div className=" group-hover:rotate-25 group-hover:shadow-[1px_0px_12px_#00000035] bg-krono-250 rounded-xl p-1 transition-all duration-300 ease">
+                         <div ref={cardRef2} className=" group opacity-0 flex flex-col justify-center items-start gap-4 border border-krono-navy-700 bg-krono-indigo-900/75 hover:bg-krono-blue-500 hover:scale-101 p-4 rounded-2xl transition-all duration-300 ease ">
+                              <div className=" group-hover:rotate-25 group-hover:shadow-[1px_0px_12px_#00000035] bg-krono-blue-500 rounded-xl p-1 transition-all duration-300 ease">
                                    <Layers3 size={30} strokeWidth={2} className=" " />
                               </div>
 
@@ -242,8 +242,8 @@ const Body = () => {
                               </div>
                          </div>
 
-                         <div ref={cardRef3} className=" group opacity-0 flex flex-col justify-center items-start gap-4 border border-krono-700 bg-krono-900/75 hover:bg-krono-350 hover:scale-101 p-4 rounded-2xl transition-all duration-300 ease ">
-                              <div className=" group-hover:rotate-25 group-hover:shadow-[1px_0px_12px_#00000035] bg-krono-350 rounded-xl p-1 transition-all duration-300 ease">
+                         <div ref={cardRef3} className=" group opacity-0 flex flex-col justify-center items-start gap-4 border border-krono-navy-700 bg-krono-indigo-900/75 hover:bg-krono-rose-500 hover:scale-101 p-4 rounded-2xl transition-all duration-300 ease ">
+                              <div className=" group-hover:rotate-25 group-hover:shadow-[1px_0px_12px_#00000035] bg-krono-rose-500 rounded-xl p-1 transition-all duration-300 ease">
                                    <Share2 size={30} strokeWidth={2} className=" " />
                               </div>
 
@@ -256,8 +256,8 @@ const Body = () => {
                               </div>
                          </div>
 
-                         <div ref={cardRef4} className=" group opacity-0 flex flex-col justify-center items-start gap-4 border border-krono-700 bg-krono-900/75 hover:bg-krono-110 hover:scale-101 p-4 rounded-2xl transition-all duration-300 ease ">
-                              <div className=" group-hover:rotate-25 group-hover:shadow-[1px_0px_12px_#00000035] bg-krono-110 rounded-xl p-1 transition-all duration-300 ease">
+                         <div ref={cardRef4} className=" group opacity-0 flex flex-col justify-center items-start gap-4 border border-krono-navy-700 bg-krono-indigo-900/75 hover:bg-krono-orange-500 hover:scale-101 p-4 rounded-2xl transition-all duration-300 ease ">
+                              <div className=" group-hover:rotate-25 group-hover:shadow-[1px_0px_12px_#00000035] bg-krono-orange-500 rounded-xl p-1 transition-all duration-300 ease">
                                    <Download size={30} strokeWidth={2} className=" " />
                               </div>
 
@@ -270,8 +270,8 @@ const Body = () => {
                               </div>
                          </div>
 
-                         <div ref={cardRef5} className=" group opacity-0 flex flex-col justify-center items-start gap-4 border border-krono-700 bg-krono-900/75 hover:bg-krono-200 hover:scale-101 p-4 rounded-2xl transition-all duration-300 ease ">
-                              <div className=" group-hover:rotate-25 group-hover:shadow-[1px_0px_12px_#00000035] bg-krono-200 rounded-xl p-1 transition-all duration-300 ease">
+                         <div ref={cardRef5} className=" group opacity-0 flex flex-col justify-center items-start gap-4 border border-krono-navy-700 bg-krono-indigo-900/75 hover:bg-krono-emerald-500 hover:scale-101 p-4 rounded-2xl transition-all duration-300 ease ">
+                              <div className=" group-hover:rotate-25 group-hover:shadow-[1px_0px_12px_#00000035] bg-krono-emerald-500 rounded-xl p-1 transition-all duration-300 ease">
                                    <Globe size={30} strokeWidth={2} className=" " />
                               </div>
 
@@ -284,8 +284,8 @@ const Body = () => {
                               </div>
                          </div>
 
-                         <div ref={cardRef6} className=" group opacity-0 flex flex-col justify-center items-start gap-4 border border-krono-700 bg-krono-900/75 hover:bg-krono-300 hover:scale-101 p-4 rounded-2xl transition-all duration-300 ease ">
-                              <div className=" group-hover:rotate-25 group-hover:shadow-[1px_0px_12px_#00000035] bg-krono-300 rounded-xl p-1 transition-all duration-300 ease">
+                         <div ref={cardRef6} className=" group opacity-0 flex flex-col justify-center items-start gap-4 border border-krono-navy-700 bg-krono-indigo-900/75 hover:bg-krono-blue-700 hover:scale-101 p-4 rounded-2xl transition-all duration-300 ease ">
+                              <div className=" group-hover:rotate-25 group-hover:shadow-[1px_0px_12px_#00000035] bg-krono-blue-700 rounded-xl p-1 transition-all duration-300 ease">
                                    <Lock size={30} strokeWidth={2} className=" " />
                               </div>
 
@@ -300,7 +300,7 @@ const Body = () => {
                     </div>
                </div>
 
-               <div className=" relative scroll-hihding w-full flex flex-col justify-center items-center gap-14 text-krono-0 text-[16px] py-20 px-3 ">
+               <div className=" relative scroll-hihding w-full flex flex-col justify-center items-center gap-14 text-krono-white text-[16px] py-20 px-3 ">
                
                     <div className="flex flex-col justify-center items-center gap-4 ">
                          <TextReveal
@@ -317,40 +317,40 @@ const Body = () => {
                     </div>
                
                     <div className=" relative grid grid-cols-3 max-md:grid-cols-1 gap-4 justify-center items-center mt12">
-                         {/* <div ref={hrRef} className=" absolute opacity-0 top-[6vh] max-md:top-[3vh] left-[13vw] w-[65vw] h-0.5 max-md:w-0.5 max-md:h-[75%] max-md:left-0 bg-linear max-md:-translatex-1/2 text-transparent bg-linear-to-r max-md:bg-linear-to-b from-violet-400 via-krono-350 to-krono-200 -z-20 " /> */}
+                         {/* <div ref={hrRef} className=" absolute opacity-0 top-[6vh] max-md:top-[3vh] left-[13vw] w-[65vw] h-0.5 max-md:w-0.5 max-md:h-[75%] max-md:left-0 bg-linear max-md:-translatex-1/2 text-transparent bg-linear-to-r max-md:bg-linear-to-b from-violet-400 via-krono-rose-500 to-krono-emerald-500 -z-20 " /> */}
 
-                         <div ref={cardRef7} className=" opacity-0 w-[85%] max-md:w-full flex flex-col justify-center items-center gap-4 text-krono-0 text-[16px] ">
+                         <div ref={cardRef7} className=" opacity-0 w-[85%] max-md:w-full flex flex-col justify-center items-center gap-4 text-krono-white text-[16px] ">
                               <div className=" flex bg-linear-to-br from-blue-400 to-violet-400 w-15 h-15 text-center text-xl font-medium align-middle justify-center items-center p-2 rounded-xl  ">
                                    <div>01</div>
                               </div>
 
                               <div className=" text-[18px] font-medium text-center">Créer votre compte</div>
 
-                              <div className=" text-krono-600 text-center">
+                              <div className=" text-krono-gray-500 text-center">
                                    Inscrivez-vous rapidement en quelques secondes.
                               </div>
                          </div>
                          
-                         <div ref={cardRef8} className=" opacity-0 w-[85%] max-[485px]:w-full flex flex-col justify-center items-center gap-4 text-krono-0 text-[16px] ">
-                              <div className=" flex bg-linear-to-br from-krono-350 to-krono-400 w-15 h-15 text-center text-xl font-medium align-middle justify-center items-center p-2 rounded-xl  ">
+                         <div ref={cardRef8} className=" opacity-0 w-[85%] max-[485px]:w-full flex flex-col justify-center items-center gap-4 text-krono-white text-[16px] ">
+                              <div className=" flex bg-linear-to-br from-krono-rose-500 to-krono-red-500 w-15 h-15 text-center text-xl font-medium align-middle justify-center items-center p-2 rounded-xl  ">
                                    <div>02</div>
                               </div>
 
                               <div className=" text-[18px] font-medium text-center ">Personnaliser</div>
 
-                              <div className=" text-krono-600 text-center">
+                              <div className=" text-krono-gray-500 text-center">
                                    Choisissez votre modèle, thème et enregistrez vos infos.
                               </div>
                          </div>
 
-                         <div ref={cardRef9} className=" opacity-0 w-[85%] max-[485px]:w-full flex flex-col justify-center items-center gap-4 text-krono-0 text-[16px] ">
-                              <div className=" flex bg-linear-to-br from-krono-200 to-krono-210 w-15 h-15 text-center text-xl font-medium align-middle justify-center items-center p-2 rounded-xl  ">
+                         <div ref={cardRef9} className=" opacity-0 w-[85%] max-[485px]:w-full flex flex-col justify-center items-center gap-4 text-krono-white text-[16px] ">
+                              <div className=" flex bg-linear-to-br from-krono-emerald-500 to-krono-emerald-600 w-15 h-15 text-center text-xl font-medium align-middle justify-center items-center p-2 rounded-xl  ">
                                    <div>03</div>
                               </div>
 
                               <div className=" text-[18px] font-medium text-center ">Partger</div>
 
-                              <div className=" text-krono-600 text-center">
+                              <div className=" text-krono-gray-500 text-center">
                                    Envoyer un lien unique aux recruteurs du monde entier.
                               </div>
 
@@ -360,7 +360,7 @@ const Body = () => {
                     <div className="absolute inset-0 h-full w-full bg-[radial-gradient(#55627034_1.8px,transparent_1.8px)] bg-size-[18px_18px] mask-[radial-gradient(ellipse_50%_95%_at_50%_50%,#000_88%,transparent_100%)]  -z-50"/>
                </div>
 
-               <div className="relative scroll-hihding w-full flex flex-col justify-center items-center gap-9 py-25 text-krono-0 pt-20 p-3 ">
+               <div className="relative scroll-hihding w-full flex flex-col justify-center items-center gap-9 py-25 text-krono-white pt-20 p-3 ">
                     <div ref={bannerRef2} className=" slide-top flex flex-row justify-center items-center gap-1.5 text-center text-[16px] hover:-rotate-6 rounded-2xl p-1 bg-orange-400/35 border border-orange-400/75 animate-bounce transition-all duration-300 ease ">
                          <Star size={20} strokeWidth={2} className=" text-amber-400" />
                          <div>Près à vous démarquer?</div>
@@ -372,13 +372,13 @@ const Body = () => {
                          <TextReveal
                               text='le meilleur'
                               className='text-reveal text-center '
-                              charClassName=' bg-linear-to-r from-krono-210 to-krono-200 bg-clip-text text-transparent '
+                              charClassName=' bg-linear-to-r from-krono-emerald-600 to-krono-emerald-500 bg-clip-text text-transparent '
                               thr={1}
                          />
-                         {/* <div className="text-center bg-linear-to-r from-krono-210 to-krono-200 bg-clip-text text-transparent ">le meilleur</div> */}
+                         {/* <div className="text-center bg-linear-to-r from-krono-emerald-600 to-krono-emerald-500 bg-clip-text text-transparent ">le meilleur</div> */}
                     </div>
 
-                    <div className=' text-krono-10 text-[16px] text-center ' >Rejoignez Kröno, pour une nouvelle aventure!</div>
+                    <div className=' text-krono-gray-200 text-[16px] text-center ' >Rejoignez Kröno, pour une nouvelle aventure!</div>
 
                     <button className=" active:translate-y-px shadow-md active:shadow-none shadow-black/15 flex flex-row justify-center items-center gap-0.5 align-middle hover:gap-1 py-2 px-3 hover:scale-102 rounded-2xl bg-linear-to-r from-green-600 to-green-500 cursor-pointer  mt-3 ">
                          <Stars size={20} strokeWidth={2} />
@@ -387,7 +387,7 @@ const Body = () => {
                     </button>
 
 
-                    <div ref={haloRef2} className=" absolute top-0 left-0 w-full h-full inset-0 bg-linear-to-r from-krono-50 via-krono-200 to-krono-250 blur-[28px] opacity-0 -z-20 " />
+                    <div ref={haloRef2} className=" absolute top-0 left-0 w-full h-full inset-0 bg-linear-to-r from-krono-violet-500 via-krono-emerald-500 to-krono-blue-500 blur-[28px] opacity-0 -z-20 " />
                     <div className="absolute inset-0 h-full w-full bg-[radial-gradient(#55627034_1.8px,transparent_1.8px)] bg-size-[22px_22px] mask-[radial-gradient(ellipse_50%_90%_at_50%_50%,#000_88%,transparent_100%)] -z-50"/>               
 
                </div>

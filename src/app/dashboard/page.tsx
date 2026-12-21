@@ -239,13 +239,13 @@ const page = () => {
                     {/* Content */}
                     {loading 
                     ? (
-                         <div className=' h-screen w-full fixed top-0 right-0 flex justify-center items-center bg-krono-950/50 backdrop-blur-[1px] z30 ' >
-                              <Loader2 size={46} strokeWidth={2} className=' text-krono-100/90 animate-spin transition-all duration-300 ease ' />
+                         <div className=' h-screen w-full fixed top-0 right-0 flex justify-center items-center bg-krono-navy-1000/50 backdrop-blur-[1px] z30 ' >
+                              <Loader2 size={46} strokeWidth={2} className=' text-krono-amber-400/90 animate-spin transition-all duration-300 ease ' />
                          </div>
                     )
 
                     :(
-                         <div className=' w-full h-screen flex flex-col justify-start items-start gap-8 p-6 max-[960px]:p-2 max-[960px]:pt-7 text-krono-10 font-dm_sans overflow-auto scroll-auto '>   
+                         <div className=' w-full h-screen flex flex-col justify-start items-start gap-8 p-6 max-[960px]:p-2 max-[960px]:pt-7 text-krono-gray-200 font-dm_sans overflow-auto scroll-auto '>   
                          {/* <div className="absolute inset-0 h-full w-full bg-[linear-gradient(to_right,#55627034_1px,transparent_1px),linear-gradient(to_bottom,#55627034_1.3px,transparent_1.3px)] bg-size-[56px_56px] mask-[radial-gradient(ellipse_50%_90%_at_50%_50%,#000_88%,transparent_100%)] -z-50"/> */}
                          
                               <div className=' shrink-0 w-full flex flex-col justify-center max-[485px]:items-center items-start gap-3 relative my-3'>
@@ -269,7 +269,7 @@ const page = () => {
                                                   buttonClassName=''
                                                   buttonContent ={
                                                        <button 
-                                                            className='slide-left flex flex-row justify-start items-center gap-[0.3em] text-center text-[16px] font-medium text-krono-200/70 hover:text-krono-200/80 bg-krono-200/20 hover:bg-krono-200/25 rounded-lg border border-transparent hover:border-krono-200/85 py-1.75 px-2.25 cursor-pointer button transition-all duration-300 ease '
+                                                            className='slide-left flex flex-row justify-start items-center gap-[0.3em] text-center text-[16px] font-medium text-krono-emerald-500/70 hover:text-krono-emerald-500/80 bg-krono-emerald-500/20 hover:bg-krono-emerald-500/25 rounded-lg border border-transparent hover:border-krono-emerald-500/85 py-1.75 px-2.25 cursor-pointer button transition-all duration-300 ease '
                                                             onClick={()=>{
                                                             }}
                                                             disabled={loading}
@@ -286,7 +286,7 @@ const page = () => {
                                                        setOpenModals(prev => ({...prev, [`create_new_space`]: isOpen}));
                                                   }}
                                              >
-                                                  <div className=' w-[60vw] h-[80vh] max-md:w-[90vw] maxmdh-[88vh] flex flex-col justify-start items-center gap-3 p-3 bg-krono-950/10 backdrop-blur-sm text-krono-10 border-[1.5px] border-krono-700/90 rounded-2xl overflowauto snapy snapmandatory'
+                                                  <div className=' w-[60vw] h-[80vh] max-md:w-[90vw] maxmdh-[88vh] flex flex-col justify-start items-center gap-3 p-3 bg-krono-navy-1000/10 backdrop-blur-sm text-krono-gray-200 border-[1.5px] border-krono-navy-700/90 rounded-2xl overflowauto snapy snapmandatory'
                                                        style={{scrollbarWidth: "none"}}
                                                   >
                                                        <div className=' w-full flex justify-between items-center gap-4 text-center text-[16px] font-medium '>
@@ -297,7 +297,7 @@ const page = () => {
                                                                       e.preventDefault();
                                                                       setSection(prev=> prev === "sum" ? "positionnement" : prev === "positionnement" ? "identity" : prev === "identity" ? "goal" :"goal");
                                                                  }}
-                                                                 className={`w-10 flex justify-center items-center active:-translate-x-1.5 bg-krono-700/90 p-1.5 rounded-lg z-10 transition-all duration-300 ease cursor-pointer `}
+                                                                 className={`w-10 flex justify-center items-center active:-translate-x-1.5 bg-krono-navy-700/90 p-1.5 rounded-lg z-10 transition-all duration-300 ease cursor-pointer `}
                                                                  disabled={loading || section == "goal"}
                                                                  style={
                                                                       loading || section == "goal" ? {pointerEvents: 'none', opacity: 0.5} : {}
@@ -307,10 +307,10 @@ const page = () => {
                                                             </button>
                                                             
                                                             <div className=' w-full flex flex-col justify-start items-center gap-1.5 ' >
-                                                                 <div className=' w-full text-center text-[16px] text-krono-100 font-medium uppercase ' >{section === "goal" ? "1/4" : section === "identity" ? "2/4" : section === "positionnement" ? "3/4" : section === "sum" ? "4/4" : ""}</div>
+                                                                 <div className=' w-full text-center text-[16px] text-krono-amber-400 font-medium uppercase ' >{section === "goal" ? "1/4" : section === "identity" ? "2/4" : section === "positionnement" ? "3/4" : section === "sum" ? "4/4" : ""}</div>
                                                                  
                                                                  {/* Progress Bar */}
-                                                                 <div className=' w-full h-1.5 rounded-lg bg-krono-700 ' >                                                                 
+                                                                 <div className=' w-full h-1.5 rounded-lg bg-krono-navy-700 ' >                                                                 
                                                                       <div className={` h-full rounded-lg bg-amber-400/85 transition-all duration-300 ease ${section === "goal" ? " w-[25%] " : section === "identity" ? " w-[50%] " : section === "positionnement" ? " w-[75%] " : section === "sum" ? " w-full " : "" } `} />
                                                                  </div> 
                                                             </div>                                                            
@@ -322,7 +322,7 @@ const page = () => {
                                                                       e.preventDefault();
                                                                       setSection(prev=> prev === "goal" ? "identity" : prev === "identity" ? "positionnement" : prev === "positionnement" ? "sum" :"sum");
                                                                  }}
-                                                                 className={` w-10 flex justify-center items-center active:translate-x-1.5 z-10 text-krono-750 bg-krono-100/90 p-1.5 rounded-lg transition-all duration-300 ease cursor-pointer `}
+                                                                 className={` w-10 flex justify-center items-center active:translate-x-1.5 z-10 text-krono-navy-800 bg-krono-amber-400/90 p-1.5 rounded-lg transition-all duration-300 ease cursor-pointer `}
                                                                  disabled={loading || section == "sum"}
                                                                  style={
                                                                       loading || section == "sum" ? {pointerEvents: 'none', opacity: 0.5} : {}
@@ -349,126 +349,126 @@ const page = () => {
                                                                  <div ref={goalRef} className=' w3/4 flex flex-col justify-start items-center gap-4 ' >
                                                                       <div className=' w-full' >
                                                                            <div className=' flex items-center gap-2 text-[18px] font-medium text-start ' >
-                                                                                <Goal size={20} strokeWidth={2} className=' text-krono-100/90' /> Quel objectif visez-vous en créant cette identité?        
+                                                                                <Goal size={20} strokeWidth={2} className=' text-krono-amber-400/90' /> Quel objectif visez-vous en créant cette identité?        
                                                                            </div>
 
-                                                                           <div className=' text-[14px] text-start text-krono-600 ' >
+                                                                           <div className=' text-[14px] text-start text-krono-gray-500 ' >
                                                                                 Nous construirons une identité professionnelle adaptée à ce que vous voulez accomplir.
                                                                            </div>
                                                                       </div>
 
-                                                                      <div className={` w-full flex justify-between items-center gap-2 p-1.5 border-[1.3px] rounded-xl backdrop-blur-xs cursor-pointer ${newSpace.goal === "Décrocher un emploi" ? " border-transparent bg-krono-100/30" : " border-krono-700/90 bg-krono-700/60"}`} 
+                                                                      <div className={` w-full flex justify-between items-center gap-2 p-1.5 border-[1.3px] rounded-xl backdrop-blur-xs cursor-pointer ${newSpace.goal === "Décrocher un emploi" ? " border-transparent bg-krono-amber-400/30" : " border-krono-navy-700/90 bg-krono-navy-700/60"}`} 
                                                                            onClick={()=>{
                                                                                 setNewSpace(prev=>({...prev, goal:"Décrocher un emploi"}));
                                                                                 setOther(false)
                                                                            }}
                                                                       >
                                                                            <div className=' w-full flex justify-start items-center gap-3 text-[14px] ' >
-                                                                                <div className={` flex justify-center items-center rounded-full p-2.5 backdrop-blur-xs ${newSpace.goal === "Décrocher un emploi" ? " text-krono-100/90" : ""}`} >
+                                                                                <div className={` flex justify-center items-center rounded-full p-2.5 backdrop-blur-xs ${newSpace.goal === "Décrocher un emploi" ? " text-krono-amber-400/90" : ""}`} >
                                                                                      <Briefcase size={20} strokeWidth={1.5} />
                                                                                 </div>
 
                                                                                 <div className='  ' >
                                                                                      <div>Décrocher un emploi</div>
 
-                                                                                     <div className=' text-krono-600 ' >
+                                                                                     <div className=' text-krono-gray-500 ' >
                                                                                           Optimiser mon profil pour une candidature ou une recherche d'opportunité
                                                                                      </div>
                                                                                 </div>                                                                                                                                                                
                                                                            </div>
                                                                                 
-                                                                           <div className={` flex justify-center items-center rounded-full p-1 backdrop-blur-xs border-[1.3px] ${newSpace.goal === "Décrocher un emploi" ? "bg-krono-100/65 text-krono-750/90 border-transparent" : " w-6 h-6 border-krono-700/90"}`} >
+                                                                           <div className={` flex justify-center items-center rounded-full p-1 backdrop-blur-xs border-[1.3px] ${newSpace.goal === "Décrocher un emploi" ? "bg-krono-amber-400/65 text-krono-navy-800/90 border-transparent" : " w-6 h-6 border-krono-navy-700/90"}`} >
                                                                                 {newSpace.goal === "Décrocher un emploi" && (
                                                                                      <Check size={18} strokeWidth={2} />   
                                                                                 )}
                                                                            </div>
                                                                       </div>
 
-                                                                      <div className={` w-full flex justify-between items-center p-1.5 border-[1.3px] rounded-xl backdrop-blur-xs cursor-pointer ${newSpace.goal === "Partager mon travail" ? " border-transparent bg-krono-100/30" : " border-krono-700/90 bg-krono-700/60"}`} 
+                                                                      <div className={` w-full flex justify-between items-center p-1.5 border-[1.3px] rounded-xl backdrop-blur-xs cursor-pointer ${newSpace.goal === "Partager mon travail" ? " border-transparent bg-krono-amber-400/30" : " border-krono-navy-700/90 bg-krono-navy-700/60"}`} 
                                                                            onClick={()=>{
                                                                                 setNewSpace(prev=>({...prev, goal:"Partager mon travail"}));
                                                                                 setOther(false)
                                                                            }}
                                                                       >
                                                                            <div className=' w-full flex justify-start items-center gap-3 text-[14px] ' >
-                                                                                <div className={` flex justify-center items-center rounded-full p-2.5 backdrop-blur-xs ${newSpace.goal === "Partager mon travail" ? " text-krono-100/90" : ""}`} >
+                                                                                <div className={` flex justify-center items-center rounded-full p-2.5 backdrop-blur-xs ${newSpace.goal === "Partager mon travail" ? " text-krono-amber-400/90" : ""}`} >
                                                                                      <Share2 size={20} strokeWidth={1.5} />
                                                                                 </div>
 
                                                                                 <div className='  ' >
                                                                                      <div>Partager mon travail</div>
-                                                                                     <div className=' text-krono-600 ' >                                                                                          
+                                                                                     <div className=' text-krono-gray-500 ' >                                                                                          
                                                                                           Exposer mes projets, réalisations et compétences au public
                                                                                      </div>
                                                                                 </div>                                                                                                                      
                                                                            </div>
                                                                            
-                                                                           <div className={` flex justify-center items-center rounded-full p-1 backdrop-blur-xs border-[1.3px] ${newSpace.goal === "Partager mon travail" ? "bg-krono-100/65 text-krono-750/90 border-transparent" : " w-6 h-6 border-krono-700/90"}`} >
+                                                                           <div className={` flex justify-center items-center rounded-full p-1 backdrop-blur-xs border-[1.3px] ${newSpace.goal === "Partager mon travail" ? "bg-krono-amber-400/65 text-krono-navy-800/90 border-transparent" : " w-6 h-6 border-krono-navy-700/90"}`} >
                                                                                 {newSpace.goal === "Partager mon travail" && (
                                                                                      <Check size={18} strokeWidth={2} />   
                                                                                 )}
                                                                            </div>
                                                                       </div>
                                                                       
-                                                                      <div className={` w-full flex justify-between items-center p-1.5 border-[1.3px] rounded-xl backdrop-blur-xs cursor-pointer ${newSpace.goal === "Développer mon activité" ? " border-transparent bg-krono-100/30" : " border-krono-700/90 bg-krono-700/60"}`} 
+                                                                      <div className={` w-full flex justify-between items-center p-1.5 border-[1.3px] rounded-xl backdrop-blur-xs cursor-pointer ${newSpace.goal === "Développer mon activité" ? " border-transparent bg-krono-amber-400/30" : " border-krono-navy-700/90 bg-krono-navy-700/60"}`} 
                                                                            onClick={()=>{
                                                                                 setNewSpace(prev=>({...prev, goal:"Développer mon activité"}));
                                                                                 setOther(false)
                                                                            }}
                                                                       >
                                                                            <div className=' w-full flex justify-start items-center gap-3 text-[14px] ' >
-                                                                                <div className={` flex justify-center items-center rounded-full p-2.5 backdrop-blur-xs ${newSpace.goal === "Développer mon activité" ? " text-krono-100/90" : ""}`} >
+                                                                                <div className={` flex justify-center items-center rounded-full p-2.5 backdrop-blur-xs ${newSpace.goal === "Développer mon activité" ? " text-krono-amber-400/90" : ""}`} >
                                                                                      <Rocket size={20} strokeWidth={1.5} />
                                                                                 </div>
                                                                                 <div className='  ' >
                                                                                      <div>Développer mon activité</div>
-                                                                                     <div className=' text-krono-600 ' >
+                                                                                     <div className=' text-krono-gray-500 ' >
                                                                                           Attirer des clients, missions, collaborations ou opportunités freelance
                                                                                      </div>
                                                                                 </div>                                                                                                                                                                
                                                                            </div>
                                                                            
-                                                                           <div className={` flex justify-center items-center rounded-full p-1 backdrop-blur-xs border-[1.3px] ${newSpace.goal === "Développer mon activité" ? "bg-krono-100/65 text-krono-750/90 border-transparent" : " w-6 h-6 border-krono-700/90"}`} >
+                                                                           <div className={` flex justify-center items-center rounded-full p-1 backdrop-blur-xs border-[1.3px] ${newSpace.goal === "Développer mon activité" ? "bg-krono-amber-400/65 text-krono-navy-800/90 border-transparent" : " w-6 h-6 border-krono-navy-700/90"}`} >
                                                                                 {newSpace.goal === "Développer mon activité" && (
                                                                                      <Check size={18} strokeWidth={2} />   
                                                                                 )}
                                                                            </div>
                                                                       </div>                                                                      
                                                                       
-                                                                      <div className={` w-full flex justify-between items-center p-1.5 border-[1.3px] rounded-xl backdrop-blur-xs cursor-pointer ${newSpace.goal === "Développer mon réseau" ? " border-transparent bg-krono-100/30" : " border-krono-700/90 bg-krono-700/60"}`} 
+                                                                      <div className={` w-full flex justify-between items-center p-1.5 border-[1.3px] rounded-xl backdrop-blur-xs cursor-pointer ${newSpace.goal === "Développer mon réseau" ? " border-transparent bg-krono-amber-400/30" : " border-krono-navy-700/90 bg-krono-navy-700/60"}`} 
                                                                            onClick={()=>{
                                                                                 setNewSpace(prev=>({...prev, goal:"Développer mon réseau"}));
                                                                                 setOther(false)
                                                                            }}
                                                                       >
                                                                            <div className=' flex justify-between items-center gap-4 text-[14px] ' >
-                                                                                <div className={` flex justify-start items-center rounded-full p-2.5 backdrop-blur-xs ${newSpace.goal === "Développer mon réseau" ? " text-krono-100/90" : ""}`} >
+                                                                                <div className={` flex justify-start items-center rounded-full p-2.5 backdrop-blur-xs ${newSpace.goal === "Développer mon réseau" ? " text-krono-amber-400/90" : ""}`} >
                                                                                      <NetworkGrow size={18} strokeWidth={2} className="" />                                                                                     
                                                                                 </div>
 
                                                                                 <div className='  ' >
                                                                                      <div>Développer mon réseau</div>
-                                                                                     <div className=' text-krono-600 ' >
+                                                                                     <div className=' text-krono-gray-500 ' >
                                                                                           Me présenter, rencontrer des professionnels et créer de nouvelles opportunités
                                                                                      </div>
                                                                                 </div>                                                                                                                  
                                                                            </div>
                                                                            
-                                                                           <div className={` w4 h4 flex justify-center items-center rounded-full p-1 backdrop-blur-xs border-[1.3px] ${newSpace.goal === "Développer mon réseau" ? "bg-krono-100/65 text-krono-750/90 border-transparent" : " w-6 h-6 border-krono-700/90"}`} >
+                                                                           <div className={` w4 h4 flex justify-center items-center rounded-full p-1 backdrop-blur-xs border-[1.3px] ${newSpace.goal === "Développer mon réseau" ? "bg-krono-amber-400/65 text-krono-navy-800/90 border-transparent" : " w-6 h-6 border-krono-navy-700/90"}`} >
                                                                                 {newSpace.goal === "Développer mon réseau" && (
                                                                                      <Check size={18} strokeWidth={2} />   
                                                                                 )}
                                                                            </div>
                                                                       </div>
                                                                       
-                                                                      <div className={` w-full flex justify-between items-center p-1.5 border-[1.3px] rounded-xl backdrop-blur-xs cursor-pointer ${other ? " border-transparent bg-krono-100/30" : " border-krono-700/90 bg-krono-700/60"}`} 
+                                                                      <div className={` w-full flex justify-between items-center p-1.5 border-[1.3px] rounded-xl backdrop-blur-xs cursor-pointer ${other ? " border-transparent bg-krono-amber-400/30" : " border-krono-navy-700/90 bg-krono-navy-700/60"}`} 
                                                                            onClick={()=>{
                                                                                 setOther(true);
                                                                                 setNewSpace(prev=>({...prev, goal:""}))
                                                                            }}
                                                                       >
                                                                            <div className=' flex justify-between items-center gap-4 text-[14px] ' >
-                                                                                <div className={` flex justify-start items-center rounded-full p-2.5 backdrop-blur-xs ${other ? " text-krono-100/90" : ""}`} >
+                                                                                <div className={` flex justify-start items-center rounded-full p-2.5 backdrop-blur-xs ${other ? " text-krono-amber-400/90" : ""}`} >
                                                                                      <LayoutPanelTop size={18} strokeWidth={2} className="" />                                                                                     
                                                                                 </div>
                                                                                 <div className='  ' >
@@ -476,7 +476,7 @@ const page = () => {
                                                                                 </div>                                                                                                                                                                
                                                                            </div>
                                                                                 
-                                                                           <div className={` w4 h4 flex justify-center items-center rounded-full p-1 backdrop-blur-xs border-[1.3px] ${other ? "bg-krono-100/65 text-krono-750/90 border-transparent" : " w-6 h-6 border-krono-700/90"}`} >
+                                                                           <div className={` w4 h4 flex justify-center items-center rounded-full p-1 backdrop-blur-xs border-[1.3px] ${other ? "bg-krono-amber-400/65 text-krono-navy-800/90 border-transparent" : " w-6 h-6 border-krono-navy-700/90"}`} >
                                                                                 {other && (
                                                                                      <Check size={18} strokeWidth={2} />   
                                                                                 )}
@@ -492,7 +492,7 @@ const page = () => {
                                                                                 <textarea 
                                                                                      id='spaceGoal' 
                                                                                      placeholder="Décrivez l'objectif visé par cette identité"
-                                                                                     className=' w-full text-[15px] focus:border-krono-100/70 focus:outline-0 border-[1.5px] border-krono-700/80 p-1.5 rounded-xl placeholder:font-normal placeholder:text-[15px] '
+                                                                                     className=' w-full text-[15px] focus:border-krono-amber-400/70 focus:outline-0 border-[1.5px] border-krono-navy-700/80 p-1.5 rounded-xl placeholder:font-normal placeholder:text-[15px] '
                                                                                      // rows={5} 
                                                                                      value={newSpace.goal}
                                                                                      onChange={(e) => {
@@ -515,13 +515,13 @@ const page = () => {
                                                                                 <User2 size={20} strokeWidth={2} className=' text-cyan-500' /> Comment souhaitez-vous vous présenter ?        
                                                                            </div>
                                                                            
-                                                                           <div className=' text-[14px] text-start text-krono-600 ' >
+                                                                           <div className=' text-[14px] text-start text-krono-gray-500 ' >
                                                                                 Ce nom sera utilisé pour identifier votre espace.
                                                                            </div>                                                                  
                                                                       </div>
                                                                       
                                                                       <label htmlFor='spaceName' 
-                                                                           className=' w-full bg-krono-700/40 p-2 rounded-xl font-medium'
+                                                                           className=' w-full bg-krono-navy-700/40 p-2 rounded-xl font-medium'
                                                                       >
                                                                            <div className=' flex pl-1 mb-0.5 text-[14px] '><span>Nom de votre identité</span><p className=' text-red-400 font-bold'>&nbsp; *</p></div>
                                                                            <input 
@@ -529,7 +529,7 @@ const page = () => {
                                                                                 id='spaceName' 
                                                                                 placeholder='Nommer cette identité, ex:Ingnieur Data...'
                                                                                 required
-                                                                                className=' w-full text-[15px] focus:border-krono-700/95 focus:outline-0 border-[1.8px] border-krono-700/80 p-1.5 rounded-xl placeholder:font-normal placeholder:text-[15px] '
+                                                                                className=' w-full text-[15px] focus:border-krono-navy-700/95 focus:outline-0 border-[1.8px] border-krono-navy-700/80 p-1.5 rounded-xl placeholder:font-normal placeholder:text-[15px] '
                                                                                 value={newSpace.name}
                                                                                 onChange={(e) => {
                                                                                      setNewSpace(prev=>({...prev, ["name"]: e.target.value}));
@@ -550,25 +550,25 @@ const page = () => {
                                                                                 Parlez-nous un peu de cette identité        
                                                                            </div>
                                                                                 
-                                                                           <div className=' text-[14px] text-start text-krono-600 ' >
+                                                                           <div className=' text-[14px] text-start text-krono-gray-500 ' >
                                                                                 Cela permettra à Krōno de personnaliser vos recommandations.
                                                                            </div>  
                                                                       </div>
 
                                                                       <label htmlFor='title' 
-                                                                           className='w-full flex flex-col gap-4 bg-krono-700/40 border-[1.3px] border-krono-700/95 rounded-xl p-2 '
+                                                                           className='w-full flex flex-col gap-4 bg-krono-navy-700/40 border-[1.3px] border-krono-navy-700/95 rounded-xl p-2 '
                                                                       >
                                                                            <div className=' flex pl-1 text-[13px] uppercase '><span>Titre</span><p className=' text-red-400 font-bold'>&nbsp; *</p></div>
                                                                            
                                                                            <div className=' w-full flex flex-col justify-start items-center gap-2.5 text-[14px] ' >
-                                                                                <div className=' w-full text-start text-krono-600/90 ' >
+                                                                                <div className=' w-full text-start text-krono-gray-500/90 ' >
                                                                                      Un de ces titre pourrait vous mettre sur la bonne piste
                                                                                 </div>
 
                                                                                 <div className='w-full flex flex-wrap gap-3.5 ' >
                                                                                      {["Ingénieur logiciel", "Chercheur en", "Artiste", "Développeur web", "Rédacteur web"].map((t, idx)=>(
                                                                                      <div key={`${t}_${idx}`} 
-                                                                                          className=" font-medium bg-krono-700/62 border-[1.3px] border-krono-700 rounded-full px-2 py-1 cursor-pointer button "
+                                                                                          className=" font-medium bg-krono-navy-700/62 border-[1.3px] border-krono-navy-700 rounded-full px-2 py-1 cursor-pointer button "
                                                                                           onClick={()=>{
                                                                                           setNewSpace(prev=>({...prev, title:t}))
                                                                                           }}
@@ -583,7 +583,7 @@ const page = () => {
                                                                                 type='text' 
                                                                                 id='title' 
                                                                                 placeholder='Ingénieur / Chercheur / Artiste / Dev'
-                                                                                className=' w-full text-[15px] bg-krono-750/20 font-medium focus:border-krono-700/95 focus:outline-0 border-[1.8px] border-krono-700/60 p-1.5 rounded-xl placeholder:font-normal placeholder:text-[15px] '
+                                                                                className=' w-full text-[15px] bg-krono-navy-800/20 font-medium focus:border-krono-navy-700/95 focus:outline-0 border-[1.8px] border-krono-navy-700/60 p-1.5 rounded-xl placeholder:font-normal placeholder:text-[15px] '
                                                                                 required
                                                                                 value={newSpace.title}
                                                                                 onChange={(e) => {
@@ -603,10 +603,10 @@ const page = () => {
                                                                       </label>
 
                                                                       <label htmlFor='level' 
-                                                                           className='w-full flex flex-col gap-4 bg-krono-700/40 border-[1.3px] border-krono-700/95 rounded-xl p-2 '
+                                                                           className='w-full flex flex-col gap-4 bg-krono-navy-700/40 border-[1.3px] border-krono-navy-700/95 rounded-xl p-2 '
                                                                       >
                                                                            <div className=' flex pl-1 text-[13px] uppercase '><span>Niveau</span></div>
-                                                                           <div className=' w-full text-start text-krono-600/90 ' >
+                                                                           <div className=' w-full text-start text-krono-gray-500/90 ' >
                                                                                 Dans ce domaine, quel serait votre niveau ?
                                                                            </div>
 
@@ -618,19 +618,19 @@ const page = () => {
                                                                                      setNewSpace(prev => ({...prev, level:newLevel}));
                                                                                 }}
                                                                                 dropdownClassName={"w-full flex flex-row justify-center items-center "}
-                                                                                triggerClassName={" w-full flex flex-row justify-between items-center gap-2 text-[14px] bg-krono-750/15 border-[1.5px] border-krono-700/90 p-1.5 rounded-lg cursor-pointer transition duration-300 ease"}
-                                                                                ulClassName={"slide-top h-[9rem] bottom-full w-full flex flex-col gap-1 bg-krono-700/95 rounded-lg shadow-black/35 shadow-[0_5px_12px_-1px] shadowlg p-1 overflow-y-auto scroll-auto scrollbar-thin scrollbar-thumb-krono-600/50 scrollbar-track-krono-700/50 "}
-                                                                                liClassName={" w-full justify-between bg-krono-750/30 p-1.5 text-[12px] border-[1.3px] border-transparent hover:border-krono-10/30 rounded-lg transition duration-300 esae "}
-                                                                                liSelectedClassName={" w-full justify-between bg-krono-750/50 p-1.5 text-[13px] rounded-lg transition duration-300 esae "}
+                                                                                triggerClassName={" w-full flex flex-row justify-between items-center gap-2 text-[14px] bg-krono-navy-800/15 border-[1.5px] border-krono-navy-700/90 p-1.5 rounded-lg cursor-pointer transition duration-300 ease"}
+                                                                                ulClassName={"slide-top h-[9rem] bottom-full w-full flex flex-col gap-1 bg-krono-navy-700/95 rounded-lg shadow-black/35 shadow-[0_5px_12px_-1px] shadowlg p-1 overflow-y-auto scroll-auto scrollbar-thin scrollbar-thumb-krono-gray-500/50 scrollbar-track-krono-navy-700/50 "}
+                                                                                liClassName={" w-full justify-between bg-krono-navy-800/30 p-1.5 text-[12px] border-[1.3px] border-transparent hover:border-krono-gray-200/30 rounded-lg transition duration-300 esae "}
+                                                                                liSelectedClassName={" w-full justify-between bg-krono-navy-800/50 p-1.5 text-[13px] rounded-lg transition duration-300 esae "}
                                                                            />
                                                                       </label>
 
                                                                       <label htmlFor='occupation' 
-                                                                           className='w-full flex flex-col gap-4 bg-krono-700/40 border-[1.3px] border-krono-700/95 rounded-xl p-2 '
+                                                                           className='w-full flex flex-col gap-4 bg-krono-navy-700/40 border-[1.3px] border-krono-navy-700/95 rounded-xl p-2 '
                                                                       >
                                                                            <div className=' flex pl-1 text-[13px] uppercase '><span>Occupation/Job</span></div>
                                                                            
-                                                                           <div className=' text-start text-[14px] text-krono-600/90 ' >
+                                                                           <div className=' text-start text-[14px] text-krono-gray-500/90 ' >
                                                                                 En une phrase, que faites-vous ?
                                                                            </div>
                                                                            
@@ -638,7 +638,7 @@ const page = () => {
                                                                                 type='occupation' 
                                                                                 id='title' 
                                                                                 placeholder='Je dev un produit saas scalable | Je même une thèse sur... | Je suis érudiant'
-                                                                                className=' w-full text-[15px] bg-krono-750/20 font-medium focus:border-krono-700/95 focus:outline-0 border-[1.8px] border-krono-700/60 p-1.5 rounded-xl placeholder:font-normal placeholder:text-[15px] '
+                                                                                className=' w-full text-[15px] bg-krono-navy-800/20 font-medium focus:border-krono-navy-700/95 focus:outline-0 border-[1.8px] border-krono-navy-700/60 p-1.5 rounded-xl placeholder:font-normal placeholder:text-[15px] '
                                                                                 required
                                                                                 value={newSpace.occupation}
                                                                                 onChange={(e) => {
@@ -652,20 +652,20 @@ const page = () => {
                                                                       </label>
 
                                                                       <label htmlFor='domains' 
-                                                                           className='w-full flex flex-col gap-4 bg-krono-700/40 border-[1.3px] border-krono-700/95 rounded-xl p-2 '
+                                                                           className='w-full flex flex-col gap-4 bg-krono-navy-700/40 border-[1.3px] border-krono-navy-700/95 rounded-xl p-2 '
                                                                            
                                                                       >
                                                                            <div className=' flex pl-1 text-[13px] uppercase '><span>Domaine(s)</span><p className=' text-red-400 font-bold'>&nbsp; *</p></div>
                                                                       
                                                                            <div className=' w-full flex flex-col justify-start items-center gap-2.5 text-[14px] ' >
-                                                                           <div className=' w-full text-start text-krono-600/90 ' >
+                                                                           <div className=' w-full text-start text-krono-gray-500/90 ' >
                                                                                 Un de ces tag pourrait vous inspirer
                                                                            </div>
 
                                                                            <div className='w-full flex flex-wrap gap-3.5 ' >
                                                                                 {newSpace.domains && newSpace.domains.map((d, idx)=>(
                                                                                      <div key={`${d}_${idx}`} 
-                                                                                          className=" flex flex-row justify-center items-center gap-1.5 font-medium bg-krono-700/62 border-[1.3px] border-krono-700 rounded-full px-2 py-1 "
+                                                                                          className=" flex flex-row justify-center items-center gap-1.5 font-medium bg-krono-navy-700/62 border-[1.3px] border-krono-navy-700 rounded-full px-2 py-1 "
                                                                                      >
                                                                                           <div>{d}</div>                                                                                                                                                                                    
                                                                                      
@@ -692,7 +692,7 @@ const page = () => {
                                                                                      type='text' 
                                                                                      id='domains' 
                                                                                      placeholder='Saas / Optique / Fresque / Cloud'
-                                                                                     className=' w-full text-[15px] bg-krono-750/20 font-medium focus:border-krono-700/95 focus:outline-0 border-[1.8px] border-krono-700/60 p-1.5 rounded-xl placeholder:font-normal placeholder:text-[15px] '
+                                                                                     className=' w-full text-[15px] bg-krono-navy-800/20 font-medium focus:border-krono-navy-700/95 focus:outline-0 border-[1.8px] border-krono-navy-700/60 p-1.5 rounded-xl placeholder:font-normal placeholder:text-[15px] '
                                                                                      value={currentDomain}
                                                                                      onChange={(e) => {
                                                                                           setCurrentDomain(e.currentTarget.value)
@@ -735,11 +735,11 @@ const page = () => {
                                                                       <div className=' w-full h-full flex flex-col justify-start items-start gap-4 '>
                                                                            <div className=' w-full text-[16px] text-center uppercase ' >Récap</div>
                                                                                      
-                                                                           <div className=' w-full flex flex-col justify-start items-start gap-3 p-2 rounded-xl border-[1.3px] border-krono-700/90 bg-krono-700/50 font-bricolage_grotesque ' >
+                                                                           <div className=' w-full flex flex-col justify-start items-start gap-3 p-2 rounded-xl border-[1.3px] border-krono-navy-700/90 bg-krono-navy-700/50 font-bricolage_grotesque ' >
                                                                                 {newSpace.name !== "" && (
                                                                                      <div className=' w-full flex gap-4 justify-start items-center' >
-                                                                                          <div className={`w-3 h-3 flex justify-center items-center rounded-full bg-krono-200/80 isolate relative`}>
-                                                                                               <span className={` absolutetop-1/2-translate-y-1/2left-1/2-translate-x-1/2 w-4 h-3 rounded-full transition-all duration-600 ease animate-ping z-10 bg-krono-200/80 `} />
+                                                                                          <div className={`w-3 h-3 flex justify-center items-center rounded-full bg-krono-emerald-500/80 isolate relative`}>
+                                                                                               <span className={` absolutetop-1/2-translate-y-1/2left-1/2-translate-x-1/2 w-4 h-3 rounded-full transition-all duration-600 ease animate-ping z-10 bg-krono-emerald-500/80 `} />
                                                                                           </div>
 
                                                                                           Espace: {newSpace.name}
@@ -748,28 +748,28 @@ const page = () => {
 
                                                                                 {newSpace.title !== "" && (
                                                                                      <div className=' w-full flex items-center gap-2' >
-                                                                                          <HatGlasses size={20} strokeWidth={2} className=' text-krono-100/90' />
+                                                                                          <HatGlasses size={20} strokeWidth={2} className=' text-krono-amber-400/90' />
                                                                                           {newSpace.title}{newSpace.level && ` • ${newSpace.level}`}
                                                                                      </div>
                                                                                 )}
 
                                                                                 {newSpace.occupation !== "" && (
                                                                                      <div className=' w-full flex items-center gap-2' >
-                                                                                          <Wrench size={20} strokeWidth={2} className=' text-krono-100/90' />
+                                                                                          <Wrench size={20} strokeWidth={2} className=' text-krono-amber-400/90' />
                                                                                           {newSpace.occupation}
                                                                                      </div>
                                                                                 )}
 
                                                                                 {newSpace.goal !== "" && (
                                                                                      <div className=' w-full flex items-center gap-2' >
-                                                                                          <Goal size={20} strokeWidth={2} className=' text-krono-100/90' />
+                                                                                          <Goal size={20} strokeWidth={2} className=' text-krono-amber-400/90' />
                                                                                           {newSpace.goal}
                                                                                      </div>
                                                                                 )}
 
                                                                                 {newSpace.domains.length > 0 && (
                                                                                      <div className=' w-full flex items-center gap-2' >
-                                                                                          <Tag size={20} strokeWidth={2} className=' text-krono-100/90' />
+                                                                                          <Tag size={20} strokeWidth={2} className=' text-krono-amber-400/90' />
                                                                                           {newSpace.domains.map((d, idx)=>(
                                                                                                <div key={`recap_${d}_${idx}`} >{`${d} •`}</div>
                                                                                           ))}
@@ -779,7 +779,7 @@ const page = () => {
                                                                       </div>
 
                                                                       <div className=' w-full flex flex-row justify-end items-center gap-4 text-[13px] '>
-                                                                           <button type='button' className=' bg-red-500/15 hover:bg-red-500/20 border-[1.3px] border-transparent hover:border-red-500/75 hover:text-krono-10/90 text-red-400/60 font-semibold py-2 px-4 rounded-xl cursor-pointer button ' 
+                                                                           <button type='button' className=' bg-red-500/15 hover:bg-red-500/20 border-[1.3px] border-transparent hover:border-red-500/75 hover:text-krono-gray-200/90 text-red-400/60 font-semibold py-2 px-4 rounded-xl cursor-pointer button ' 
                                                                                 onClick={()=>{
                                                                                      handleClose();
                                                                                 }}
@@ -806,7 +806,7 @@ const page = () => {
                                    </div>
                                    
                                    <div className=' w-full flex justify-center items-center font-bricolage_grotesque ' >
-                                        <div className=" slide-top flex flex-row justify-center items-center gap-1.5 text-center text-[16px] hover:-rotate-2 rounded-2xl p-1 bg-yellow-400/25 border border-krono-100/65 animate-bounce transition-all duration-300 ease ">
+                                        <div className=" slide-top flex flex-row justify-center items-center gap-1.5 text-center text-[16px] hover:-rotate-2 rounded-2xl p-1 bg-yellow-400/25 border border-krono-amber-400/65 animate-bounce transition-all duration-300 ease ">
                                              <Zap size={22} strokeWidth={1.5} className=' text-transparent fill-amber-400' />
                                              <div>Voici ce qui se passe dans vos différentes identités professionnelles !</div>
                                              <Zap size={22} strokeWidth={1.5} className=" text-transparent fill-amber-400" />
@@ -818,7 +818,7 @@ const page = () => {
                                    
                               </div>
 
-                              <div className=' shrink-0 w-full grid grid-cols-2 max-[880px]:grid-cols-1 gap-4 p-4 min-[485px]:max-md:p-2 max-[485px]:p-1.5 justify-start items-start bg-krono-750/83 border-[1.3px] border-krono-700/90 rounded-2xl ' >
+                              <div className=' shrink-0 w-full grid grid-cols-2 max-[880px]:grid-cols-1 gap-4 p-4 min-[485px]:max-md:p-2 max-[485px]:p-1.5 justify-start items-start bg-krono-navy-800/83 border-[1.3px] border-krono-navy-700/90 rounded-2xl ' >
                                         
                                    <div className=' min-[880px]:col-span-2 w-full flex flex-col justify-center items-start gap-3 ' >                                   
                                         <div className=' w-full flex flex-row justify-between items-center gap-2.5 ' >
@@ -828,7 +828,7 @@ const page = () => {
                                              </div>
                                         </div>
                                         
-                                        <div className=' w-full flex flex-col justify-start items-center gap-3 p-2 border-[1.3px] border-dashed border-krono-700/90 rounded-xl  ' >
+                                        <div className=' w-full flex flex-col justify-start items-center gap-3 p-2 border-[1.3px] border-dashed border-krono-navy-700/90 rounded-xl  ' >
                                              {!loading 
                                              ? lastOpeningSpaces.length > 0 && lastOpeningSpaces.slice(0, 1).map((act, i) => {
                                                   const cv = mainCvs.find(cv=> cv.id === act.resume_id);
@@ -836,11 +836,11 @@ const page = () => {
                                                   
                                                   return (
                                                        <div key={`${act.created_at}µ${act.id}_${i}`} 
-                                                            className=' w-full grid grid-cols-2 max-md:grid-cols-1 gap-2.5 p-1.5 bg-krono-700/50 border-[1.3px] border-krono-700/90 rounded-lg ' 
+                                                            className=' w-full grid grid-cols-2 max-md:grid-cols-1 gap-2.5 p-1.5 bg-krono-navy-700/50 border-[1.3px] border-krono-navy-700/90 rounded-lg ' 
                                                        >
-                                                            <div className='md:col-span-2 w-full flex flex-row max-md:flex-col justify-between items-center max-md:items-start gap-3 p-1.5 bg-krono-700/50 border-[1.3px] border-krono-700 rounded-lg ' >
+                                                            <div className='md:col-span-2 w-full flex flex-row max-md:flex-col justify-between items-center max-md:items-start gap-3 p-1.5 bg-krono-navy-700/50 border-[1.3px] border-krono-navy-700 rounded-lg ' >
                                                                  <div className=' flex flex-row justify-center items-center gap-2 text-[15px] ' >
-                                                                      <div className=' p-2 bg-krono-200/25 text-krono-200/75 rounded-lg  '>
+                                                                      <div className=' p-2 bg-krono-emerald-500/25 text-krono-emerald-500/75 rounded-lg  '>
                                                                            <Drama size={22} strokeWidth={2} />
                                                                       </div>
                                                                       
@@ -852,12 +852,12 @@ const page = () => {
                                                                  <div className=' flex flex-row justify-between items-center gap-3 ' >                        
                                                                       <div className=' flex flex-row justify-center items-center gap-1.5 ' >
                                                                                 <Eye size={16} strokeWidth={1.5} className=' text-slate-400' />
-                                                                           <div className=' text-[13px] text-krono-0/60 ' >
+                                                                           <div className=' text-[13px] text-krono-white/60 ' >
                                                                                 {formatDate(new Date(act?.updated_at), new Date(act?.last_opening), undefined, undefined, "Visité le : ")}
                                                                            </div>
                                                                       </div>
 
-                                                                      <Link className=' flex flex-row justify-center items-center gap-1.5 p-1.5 text-[14px] font-medium hover:text-krono-750/90 bg-slate-400/80 hover:bg-slate-400/90 backdrop-blur-[1px] rounded-lg cursor-pointer hover:-translate-y-1 transition-all duration-300 ease ' 
+                                                                      <Link className=' flex flex-row justify-center items-center gap-1.5 p-1.5 text-[14px] font-medium hover:text-krono-navy-800/90 bg-slate-400/80 hover:bg-slate-400/90 backdrop-blur-[1px] rounded-lg cursor-pointer hover:-translate-y-1 transition-all duration-300 ease ' 
                                                                            href={`/spaces/${act.id}`}
                                                                       >
                                                                            <div className=' text-[15px]' >Continuer</div>
@@ -866,16 +866,16 @@ const page = () => {
                                                                  </div>
                                                             </div>
 
-                                                            <div className=' group/r_icon isolate relative w-full flex flex-col justify-start items-start gap-3 p-2 bg-krono-700/50 border-[1.3px] border-krono-700/90 rounded-lg overflow-hidden ' >
+                                                            <div className=' group/r_icon isolate relative w-full flex flex-col justify-start items-start gap-3 p-2 bg-krono-navy-700/50 border-[1.3px] border-krono-navy-700/90 rounded-lg overflow-hidden ' >
                                                                  <div className='w-full flex justify-start items-center gap-2 text-start text[15px] z-10 '>
                                                                       <div className=' p-1.5 bg-amber-400/25 text-amber-400/75 rounded-lg  '><FileText size={20} strokeWidth={1.5}/></div>
                                                                       <div>CV Principal</div>
-                                                                      <div className={`${cv ? cv.is_published ? " text-krono-200" : "text-krono-100/80 line-through " : "text-red-400/70"}`} >
+                                                                      <div className={`${cv ? cv.is_published ? " text-krono-emerald-500" : "text-krono-amber-400/80 line-through " : "text-red-400/70"}`} >
                                                                            {cv ? "publique" : "Aucun CV associé"}
                                                                       </div>
                                                                  </div>
 
-                                                                 <div className='w-full gap-1.5 flex items-center justify-start text-start text-[14px] text-krono-600/90 z-10 '>
+                                                                 <div className='w-full gap-1.5 flex items-center justify-start text-start text-[14px] text-krono-gray-500/90 z-10 '>
                                                                       <Calendar size={14} strokeWidth={1.5} className=' text-slate-400' />
                                                                       <div className=' flex justify-start items-center ' >
                                                                            {cv && `Dernière modification: ${new Date(cv?.updated_at).toLocaleString().split(" ")[0].split(",")[0]}`}
@@ -883,14 +883,14 @@ const page = () => {
                                                                  </div>
 
                                                                  <div className=' w-full flex justify-between items-center gap-3 z-10 ' >
-                                                                      <div className=' flex justify-center items-center gap-1.5 p-2 text-[14px] font-medium bg-krono-10/15 max-[485px]:bg-krono-10/35 backdrop-blur-[1px] rounded-lg ' >
+                                                                      <div className=' flex justify-center items-center gap-1.5 p-2 text-[14px] font-medium bg-krono-gray-200/15 max-[485px]:bg-krono-gray-200/35 backdrop-blur-[1px] rounded-lg ' >
                                                                            <div>score ATS estimé: </div>
-                                                                           <div className={` text-krono-200 text-[16px] font-bold animate-bounce `} >85%</div>
+                                                                           <div className={` text-krono-emerald-500 text-[16px] font-bold animate-bounce `} >85%</div>
                                                                       </div>                        
 
                                                                       {cv &&
                                                                            <Link href={`/spaces/${act.id}/resume/${cv?.id}`}
-                                                                                className=' flex justify-center items-center gap-2 px-2 py-1 bg-krono-750/50 max-[485px]:bg-krono-750/65 backdrop-blur-[1px] rounded-lg cursor-pointer button border-[1.3px] border-transparent hover:border-current hover:-translate-y-1 transition-all duration-300 ease z-0 ' 
+                                                                                className=' flex justify-center items-center gap-2 px-2 py-1 bg-krono-navy-800/50 max-[485px]:bg-krono-navy-800/65 backdrop-blur-[1px] rounded-lg cursor-pointer button border-[1.3px] border-transparent hover:border-current hover:-translate-y-1 transition-all duration-300 ease z-0 ' 
                                                                            >
                                                                                 <PencilLine size={16} strokeWidth={1.5} className=' fill-current' />
                                                                                 <div className=' text-[16px] ' >
@@ -908,18 +908,18 @@ const page = () => {
                                                                  <div className=" absolute -bottom-20 -right-16 w-58 h-30 rounded-full blur-[40px] opacity0 bg-radial from-amber-400/70 to-transparent z-0 " />
                                                             </div>
 
-                                                            <div className=' group/p_icon isolate relative w-full flex flex-col justify-start items-start gap-3 p-2 bg-krono-700/50 border-[1.3px] border-krono-700/90 rounded-lg overflow-hidden ' >
+                                                            <div className=' group/p_icon isolate relative w-full flex flex-col justify-start items-start gap-3 p-2 bg-krono-navy-700/50 border-[1.3px] border-krono-navy-700/90 rounded-lg overflow-hidden ' >
                                                                  <div className='w-full flex justify-start items-center gap-2 text-start text[15px] z-10 '>
-                                                                      <div className=' p-1.5 bg-krono-250/25 text-krono-250/75 rounded-lg  '>
+                                                                      <div className=' p-1.5 bg-krono-blue-500/25 text-krono-blue-500/75 rounded-lg  '>
                                                                            <BriefcaseBusiness size={20} strokeWidth={1.5}/>
                                                                       </div>
                                                                       <div>Portfolio</div>
-                                                                      <div className={`${ptf ? ptf.is_published ? " text-krono-200" : "text-krono-100/80 line-through " : "text-red-400/70"}`} >
+                                                                      <div className={`${ptf ? ptf.is_published ? " text-krono-emerald-500" : "text-krono-amber-400/80 line-through " : "text-red-400/70"}`} >
                                                                            {ptf ? "publique" : "Aucun portfolio associé"}
                                                                       </div>
                                                                  </div>
 
-                                                                 <div className='w-full gap-1.5 flex items-center justify-start text-start text-[14px] text-krono-600/90 z-10 '>
+                                                                 <div className='w-full gap-1.5 flex items-center justify-start text-start text-[14px] text-krono-gray-500/90 z-10 '>
                                                                       <Calendar size={14} strokeWidth={1.5} className=' text-slate-400' />
                                                                       <div className=' flex justify-start items-center ' >
                                                                            {ptf && `Dernière modification: ${new Date(ptf.updated_at).toLocaleString().split(" ")[0].split(",")[0]}`}
@@ -927,14 +927,14 @@ const page = () => {
                                                                  </div>
 
                                                                  <div className=' w-full flex justify-between items-center gap-3 z-10 ' >
-                                                                      <div className=' flex justify-center items-center gap-2 p-2 text-[14px] font-medium bg-krono-10/15 max-[485px]:bg-krono-10/35 backdrop-blur-[1px] rounded-lg '>
+                                                                      <div className=' flex justify-center items-center gap-2 p-2 text-[14px] font-medium bg-krono-gray-200/15 max-[485px]:bg-krono-gray-200/35 backdrop-blur-[1px] rounded-lg '>
                                                                            <div><FolderOpen size={18} strokeWidth={2} /></div>
-                                                                           <div className={` text-krono-200 text-[16px] font-bold animate-bounce `} >{ptf?.meta_data?.projectsId?.length ?? 0}</div>
+                                                                           <div className={` text-krono-emerald-500 text-[16px] font-bold animate-bounce `} >{ptf?.meta_data?.projectsId?.length ?? 0}</div>
                                                                       </div>
 
                                                                       {ptf &&
                                                                            <Link href={`/spaces/${act.id}/portfolio/${ptf?.id}`}
-                                                                                className=' flex justify-center items-center gap-2 px-2 py-1 bg-krono-750/50 max-[485px]:bg-krono-750/65 backdrop-blur-[1px] rounded-lg cursor-pointer button border-[1.3px] border-transparent hover:border-current hover:-translate-y-1 transition-all duration-300 ease z-0 ' 
+                                                                                className=' flex justify-center items-center gap-2 px-2 py-1 bg-krono-navy-800/50 max-[485px]:bg-krono-navy-800/65 backdrop-blur-[1px] rounded-lg cursor-pointer button border-[1.3px] border-transparent hover:border-current hover:-translate-y-1 transition-all duration-300 ease z-0 ' 
                                                                            >
                                                                                 <PencilLine size={16} strokeWidth={1.5} className=' fill-current' />
                                                                                 <div className=' text-[16px] ' >
@@ -948,8 +948,8 @@ const page = () => {
                                                                       className=" absolute bottom-2.5 right-21 max-md:right-5 -rotate-10 opacity-65 max-[485px]:opacity-28 group-focus/p_icon:rotate-0 group-hover/p_icon:rotate-0 group-active/p_icon:rotate-0 group-hover/p_icon:border-solid group-focus/p_icon:border-solid border-dashed transition-all duration-300 ease -z-10 " 
                                                                  />
 
-                                                                 <div className=" absolute top-px left-1 w-10 h-26 rounded-full blur-[22px] opacity0 bg-radial from-krono-250/75 to-transparent z-0 " />
-                                                                 <div className=" absolute -bottom-20 -right-16 w-60 h-32 rounded-full blur-[36px] opacity0 bg-radial from-krono-250/90 to-transparent z-0 " />
+                                                                 <div className=" absolute top-px left-1 w-10 h-26 rounded-full blur-[22px] opacity0 bg-radial from-krono-blue-500/75 to-transparent z-0 " />
+                                                                 <div className=" absolute -bottom-20 -right-16 w-60 h-32 rounded-full blur-[36px] opacity0 bg-radial from-krono-blue-500/90 to-transparent z-0 " />
                                                             </div>
 
                                                        </div>
@@ -958,14 +958,14 @@ const page = () => {
 
                                              :(
                                                   <div className=' w-full flex justify-center items-center ' >
-                                                       <Loader2 size={36} strokeWidth={2} className=' text-krono-100/90 animate-spin transition-all duration-300 ease ' />
+                                                       <Loader2 size={36} strokeWidth={2} className=' text-krono-amber-400/90 animate-spin transition-all duration-300 ease ' />
                                                   </div>
                                              )
                                              }
                                         </div>
                                    </div>
 
-                                   <div className=' min-[880px]:col-span-2 w-full flex flex-col justify-start items-start gap-3 p-2 bg-krono-700/50 border-[1.3px] border-krono-700 rounded-lg ' >
+                                   <div className=' min-[880px]:col-span-2 w-full flex flex-col justify-start items-start gap-3 p-2 bg-krono-navy-700/50 border-[1.3px] border-krono-navy-700 rounded-lg ' >
                                         <div className=' w-full flex flex-row justify-center items-center gap-2 text-[16px] ' >
                                              <div>VUE GLOBALE DE VOS ESPACES</div> 
                                              <div className=' font-medium text-[18px] ' >({spaces.length})</div>
@@ -979,10 +979,10 @@ const page = () => {
                                                        const ptf = portfolios.find(p=> p.id === s.portfolio_id);
 
                                                        return (
-                                                       <div key={`${s.id}_${i}`} className=' relative w-full flex flex-col justify-start items-start gap-2 bg-krono-700/50 border-[1.3px] border-krono-700 rounded-lg overflow-hidden ' >                                                            
+                                                       <div key={`${s.id}_${i}`} className=' relative w-full flex flex-col justify-start items-start gap-2 bg-krono-navy-700/50 border-[1.3px] border-krono-navy-700 rounded-lg overflow-hidden ' >                                                            
                                                             <div className=' w-full flex max-md:flex-col justify-between items-center max-md:items-start gap-2 px-2 pt-2 ' >
                                                                  <div className=' flex justify-center items-center gap-2 text-[15px] ' >
-                                                                      <div className=' p-2 bg-krono-200/25 text-krono-200/75 rounded-lg  '>
+                                                                      <div className=' p-2 bg-krono-emerald-500/25 text-krono-emerald-500/75 rounded-lg  '>
                                                                            <Drama size={20} strokeWidth={2} />
                                                                       </div>
                                                                       <div className=' font-medium ' >
@@ -990,7 +990,7 @@ const page = () => {
                                                                       </div>
                                                                  </div>
 
-                                                                 <div className=' flex justify-center items-center gap-3 text-[13px] text-krono-0/60 ' >
+                                                                 <div className=' flex justify-center items-center gap-3 text-[13px] text-krono-white/60 ' >
                                                                       <Calendar size={16} strokeWidth={1.5} className=' text-slate-400' />
                                                                       <div>
                                                                            {formatDate(new Date(s?.created_at), new Date(s?.updated_at))}
@@ -999,7 +999,7 @@ const page = () => {
                                                             </div>
                                                             
                                                             <div className=' w-full flex flex-col justify-start items-center gap-3 px-2 ' >
-                                                                 <div className=' w-full text-[14px] text-krono-600/90 line-clamp-1 ' >
+                                                                 <div className=' w-full text-[14px] text-krono-gray-500/90 line-clamp-1 ' >
                                                                       OBJECTIF: {s.goal}
                                                                  </div>
                                                             </div>
@@ -1007,11 +1007,11 @@ const page = () => {
                                                             <div className=' w-full flex flex-row justify-between items-center gap-3 px-2 ' >
                                                                  <div className=' w-full flex justify-start items-center gap-3 ' >
                                                                       <div className=' flex flex-row justify-start items-center gap-2 text-[14px] ' >
-                                                                           <div className=' p-1 bgkrono-100/25 text-krono-100/75 rounded-lg  '><FileText size={18} strokeWidth={1.5}/></div>
+                                                                           <div className=' p-1 bgkrono-100/25 text-krono-amber-400/75 rounded-lg  '><FileText size={18} strokeWidth={1.5}/></div>
                                                                            <div>CV Principal</div>
                                                                       </div>
 
-                                                                      <div className={` flex justify-center items-center gap-1 ${cv ? cv.is_published ? " text-krono-200" : "text-krono-100/80 line-through " : "text-red-400/70"}`} >
+                                                                      <div className={` flex justify-center items-center gap-1 ${cv ? cv.is_published ? " text-krono-emerald-500" : "text-krono-amber-400/80 line-through " : "text-red-400/70"}`} >
                                                                            {cv ? "publique" : "Aucun cv associé"} 
                                                                            {cv?.is_published 
                                                                            ? cv && (<LockOpen size={16} strokeWidth={1.5} />) 
@@ -1024,11 +1024,11 @@ const page = () => {
                                                             <div className=' w-full flex flex-row justify-between items-center gap-3 px-2 pb-2 ' >
                                                                  <div className=' w-full flex justify-start items-center gap-3 ' >
                                                                       <div className=' flex flex-row justify-start items-center gap-2 text-[14px] ' >
-                                                                           <div className=' p-1 bgkrono-250/25 text-krono-250/75 rounded-lg  '><BriefcaseBusiness size={18} strokeWidth={1.5}/></div>
+                                                                           <div className=' p-1 bgkrono-250/25 text-krono-blue-500/75 rounded-lg  '><BriefcaseBusiness size={18} strokeWidth={1.5}/></div>
                                                                            <div>Portfolio</div>
                                                                       </div>
 
-                                                                      <div className={` flex justify-center items-center gap-1 ${ptf ? ptf.is_published ? " text-krono-200" : "text-krono-100/80 line-through " : "text-red-400/70"}`} >
+                                                                      <div className={` flex justify-center items-center gap-1 ${ptf ? ptf.is_published ? " text-krono-emerald-500" : "text-krono-amber-400/80 line-through " : "text-red-400/70"}`} >
                                                                            {ptf ? "publique" : "Aucun portfolio associé"} 
                                                                            {ptf?.is_published 
                                                                            ? ptf && (<LockOpen size={16} strokeWidth={1.5} />) 
@@ -1038,7 +1038,7 @@ const page = () => {
                                                                  </div>
                                                             </div>
 
-                                                            <Link className=' absolute top-1/2 -translate-y-1/2 -right-5 w-30 flex justify-start items-center gap-1.5 p-2 text-center text-[14px] hover:text-krono-750 font-[450] bg-krono-50/25 hover:bg-slate-400/70 backdrop-blur-[1px] rounded-2xl cursor-pointer hover:-translate-x-1 transition-all duration-300 ease ' 
+                                                            <Link className=' absolute top-1/2 -translate-y-1/2 -right-5 w-30 flex justify-start items-center gap-1.5 p-2 text-center text-[14px] hover:text-krono-navy-800 font-[450] bg-krono-violet-500/25 hover:bg-slate-400/70 backdrop-blur-[1px] rounded-2xl cursor-pointer hover:-translate-x-1 transition-all duration-300 ease ' 
                                                                  href={`/spaces/${s.id}`}
                                                             >
                                                                  <div className=' ' >Rejoindre</div>
@@ -1048,25 +1048,25 @@ const page = () => {
                                                        )
                                                   })
                                                   : (
-                                                       <div className=' min-[485px]:col-span-2 w-full flex justify-center items-center text-[14px] text-center text-krono-600/90 ' >
+                                                       <div className=' min-[485px]:col-span-2 w-full flex justify-center items-center text-[14px] text-center text-krono-gray-500/90 ' >
                                                             Vous n'avez pas encore créé d'espaces. Créez-en un pour commencer à organiser vos identités professionnelles !
                                                        </div>
                                                   )
                                              : <div className=' min-[485px]:col-span-2 w-full h-full flex justify-center items-center ' >
-                                                  <Loader2 size={36} strokeWidth={2} className=' text-krono-100/90 animate-spin transition-all duration-300 ease ' />
+                                                  <Loader2 size={36} strokeWidth={2} className=' text-krono-amber-400/90 animate-spin transition-all duration-300 ease ' />
                                              </div>
                                         }
                                         </div>
                                    </div>        
 
-                                   <div className=' w-full h-full flex flex-col justify-start items-start gap-4 p-3 bg-krono-700/50 border-[1.3px] border-krono-700 rounded-lg ' >
+                                   <div className=' w-full h-full flex flex-col justify-start items-start gap-4 p-3 bg-krono-navy-700/50 border-[1.3px] border-krono-navy-700 rounded-lg ' >
                                    { !loading 
                                         ? (applications && applications.length > 0 
                                              ? (applications.map((app, idx) => {
                                              
                                              return ( 
                                                   <div key={`${app.id}_${idx}`}
-                                                       className=" w-full flex flex-col justify-start items-start gap-3 p2 rounded-xl border-[1.3px] border-krono-700/90 "
+                                                       className=" w-full flex flex-col justify-start items-start gap-3 p2 rounded-xl border-[1.3px] border-krono-navy-700/90 "
                                                   >
                                                        <div className=" w-full flex justify-between items-center gap-3 " >
                                                             <div className=" flex gap-2 justify-center items-center" >
@@ -1074,7 +1074,7 @@ const page = () => {
                                                                       <Feather size={18} strokeWidth={1.5} />
                                                                  </div>
 
-                                                                 <div className=" text-[13px] text-krono-600/90 text-start" >
+                                                                 <div className=" text-[13px] text-krono-gray-500/90 text-start" >
                                                                       {formatDate(app.created_at, app.updated_at)}
                                                                  </div>                                                                           
                                                             </div>
@@ -1088,19 +1088,19 @@ const page = () => {
                                                                  )}
                                                                  {app.status === "applied" && (
                                                                       <div className=" flex gap-1.5 justify-start items-center text-center " >
-                                                                           <div className=" w-3 h-3 rounded-full bg-krono-250 " />
+                                                                           <div className=" w-3 h-3 rounded-full bg-krono-blue-500 " />
                                                                            Enoyée
                                                                       </div>
                                                                  )}
                                                                  {app.status === "interview" && (
                                                                       <div className=" flex gap-1.5 justify-start items-center text-center " >
-                                                                           <div className=" w-3 h-3 rounded-full bg-krono-100/90 " />
+                                                                           <div className=" w-3 h-3 rounded-full bg-krono-amber-400/90 " />
                                                                            Entretien obtenu
                                                                       </div>
                                                                  )}
                                                                  {app.status === "offer" && (
                                                                       <div className=" flex gap-1.5 justify-start items-center text-center " >
-                                                                           <div className=" w-3 h-3 rounded-full bg-krono-200/90 " />
+                                                                           <div className=" w-3 h-3 rounded-full bg-krono-emerald-500/90 " />
                                                                            Retenue
                                                                       </div>
                                                                  )}
@@ -1112,7 +1112,7 @@ const page = () => {
                                                                  )}
                                                                  {app.status === "withdrawn" && (
                                                                       <div className=" flex gap-1.5 justify-start items-center text-center " >
-                                                                           <div className=" w-3 h-3 rounded-full bg-krono-50/90 " />
+                                                                           <div className=" w-3 h-3 rounded-full bg-krono-violet-500/90 " />
                                                                            Retirée
                                                                       </div>
                                                                  )}
@@ -1120,7 +1120,7 @@ const page = () => {
                                                        </div>
                                                                                                                              
                                                        <div className=" w-full flex flex-col gap-1 text-[14px] text-start font-normal hyphens-auto " >
-                                                            <div className=" text-krono-600" >
+                                                            <div className=" text-krono-gray-500" >
                                                                  {app.company || ""}
                                                             </div> 
                                                             <div className=" text-[16px] font-medium " >
@@ -1144,12 +1144,12 @@ const page = () => {
                                              )
                                         )
                                         :    <div className=' w-full h-full flex justify-center items-center ' >
-                                                  <Loader2 size={36} strokeWidth={2} className=' text-krono-100/90 animate-spin transition-all duration-300 ease ' />
+                                                  <Loader2 size={36} strokeWidth={2} className=' text-krono-amber-400/90 animate-spin transition-all duration-300 ease ' />
                                              </div>
                                    } 
                                    </div>
 
-                                   <div className=' w-full flex flex-col justify-between items-center gap-2.5 p-1.5 bg-krono-700/45 border-[1.3px] border-krono-700 rounded-lg ' >
+                                   <div className=' w-full flex flex-col justify-between items-center gap-2.5 p-1.5 bg-krono-navy-700/45 border-[1.3px] border-krono-navy-700 rounded-lg ' >
                                         <div className=' w-full flex flex-row justify-between items-center gap-2 text-[15px] ' >
                                              <div className=' flex items-center gap-2 ' >
                                                   <div className=' p-2 rounded-lg bg-cyan-400/25 text-cyan-400/75 ' >
@@ -1159,7 +1159,7 @@ const page = () => {
                                              </div>              
                                         </div> 
                               
-                                        <div className=' w-full flex flex-col justify-start items-center gap-3 p-1.5 bgkrono-700/50border-[1.3px]border-krono-700 rounded-lg ' >
+                                        <div className=' w-full flex flex-col justify-start items-center gap-3 p-1.5 bgkrono-700/50border-[1.3px]border-krono-navy-700 rounded-lg ' >
                                         {!loading 
                                              ? activities.length > 0 
                                                   ? activities.slice(0, 5).map((act, i) => {
@@ -1169,12 +1169,12 @@ const page = () => {
                                                        const isSpace:boolean = act.type === "space" ? true : false;
                                                        
                                                        return (
-                                                            <div key={`${act?.created_at}_${i}`} className=' w-full flex flex-row justify-between items-center gap-3 p-1 bg-krono-700/50 border-[1.3px] border-krono-700 rounded-lg ' >
+                                                            <div key={`${act?.created_at}_${i}`} className=' w-full flex flex-row justify-between items-center gap-3 p-1 bg-krono-navy-700/50 border-[1.3px] border-krono-navy-700 rounded-lg ' >
                                                                  <div className=' flex flex-row justify-center items-center gap-2 text-[13px] ' >
-                                                                      {isPortfolio && (<div className=' p-2 bg-krono-50/25 text-krono-50/75 rounded-lg  '><BriefcaseBusiness size={20} strokeWidth={2} /></div>)}
+                                                                      {isPortfolio && (<div className=' p-2 bg-krono-violet-500/25 text-krono-violet-500/75 rounded-lg  '><BriefcaseBusiness size={20} strokeWidth={2} /></div>)}
                                                                       {isResume && (<div className=' p-2 bg-amber-400/25 text-amber-400/75 rounded-lg  '><FileText size={20} strokeWidth={2}/></div>)}
                                                                       {isApp && (<div className=" p-2 bg-amber-200/30 text-amber-200/80 rounded-lg cursor-pointer button " ><Feather size={20} strokeWidth={2} /></div>)}
-                                                                      {isSpace && (<div className=' p-2 bg-krono-200/25 text-krono-200/75 rounded-lg  '><Drama size={22} strokeWidth={2} /></div>)}
+                                                                      {isSpace && (<div className=' p-2 bg-krono-emerald-500/25 text-krono-emerald-500/75 rounded-lg  '><Drama size={22} strokeWidth={2} /></div>)}
 
                                                                       <div className=' font-[450] ' >
                                                                            {(isPortfolio || isResume) && act?.title} 
@@ -1186,7 +1186,7 @@ const page = () => {
                                                                       
                                                                  <div className=' flex flex-row justify-center items-center gap-1.5 ' >
                                                                       <Calendar size={16} strokeWidth={1.5} className=' text-slate-400/90' />
-                                                                      <div className=' flex flex-row justify-center items-center gap-1 text-[12px] text-krono-0/60 font-normal ' >
+                                                                      <div className=' flex flex-row justify-center items-center gap-1 text-[12px] text-krono-white/60 font-normal ' >
                                                                            {formatDate(new Date(act?.created_at), new Date(act?.updated_at))}
                                                                       </div>
                                                                  </div>
@@ -1199,7 +1199,7 @@ const page = () => {
                                                        </div>
                                                   
                                              :    <div className=' w-full h-full flex justify-center items-center ' >
-                                                  <Loader2 size={36} strokeWidth={2} className=' text-krono-100/90 animate-spin transition-all duration-300 ease ' />
+                                                  <Loader2 size={36} strokeWidth={2} className=' text-krono-amber-400/90 animate-spin transition-all duration-300 ease ' />
                                                   </div>
                                         }
                                         </div>

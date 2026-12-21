@@ -1,0 +1,108 @@
+/* ============================================================
+   colors.css — palette de l'application Krono
+   ============================================================
+   RÈGLE DE NOMMAGE
+   ---------------
+   krono-<teinte>-<niveau>
+
+     teinte : le nom réel de la couleur (navy, indigo, gray, emerald,
+              blue, amber, orange, violet, red, rose...). On lit la
+              couleur dans le nom, sans ouvrir le fichier.
+     niveau : comme Tailwind : 50 = très clair, 500 = moyen,
+              900/1000 = très foncé.
+              Pour les neutres : gray-200 = gris clair, gray-500 = gris moyen,
+              navy-700..1000 = du plus clair au plus sombre.
+
+   Les anciens noms numériques (krono-navy-700, krono-emerald-500, ...) sont
+   remplacés. La table complète ancien → nouveau est dans COULEURS.md.
+
+   Les couleurs des documents (CV / portfolio) sont dans themes.css
+   et NE SONT PAS dans ce fichier : elles s'appellent --doc-color-*.
+   ============================================================ */
+
+
+:root {
+     /* ────────────────────────────────────────────────────────
+        1. NEUTRES — fonds, panneaux, bordures, textes
+        ──────────────────────────────────────────────────────── */
+
+     /* Bleu-noir : fond de la page, sections les plus sombres */
+     --krono-navy-1000: hsl(240, 88%, 6%);   /* ex-krono-navy-1000 + krono-navy-1000 (fusionnés) */
+
+     /* Bleu nuit : surfaces sombres, boutons sombres */
+     --krono-navy-900: hsl(243, 28%, 13%);   /* ex-krono-navy-900 */
+
+     /* Marine profond : champs et zones en creux, texte foncé sur fond clair */
+     --krono-navy-800: hsl(242, 52%, 11%);   /* ex-krono-navy-800 */
+
+     /* Ardoise : panneaux, cartes, bordures (couleur la plus utilisée) */
+     --krono-navy-700: hsl(244, 23%, 24%);   /* ex-krono-navy-700 */
+
+     /* Indigo sombre : cartes du marketplace, texte des formulaires clairs */
+     --krono-indigo-900: hsl(242, 53%, 13%); /* ex-krono-indigo-900 */
+
+     /* Gris moyen : texte secondaire, séparateurs */
+     --krono-gray-500: oklch(0.708 0 0);     /* ex-krono-gray-500 */
+
+     /* Gris clair : texte secondaire, bordures sur fond sombre */
+     --krono-gray-200: oklch(87.917% 0.0001 271.152); /* ex-krono-gray-200 */
+
+     /* Blanc cassé : texte principal, boutons clairs */
+     --krono-white: oklch(96.416% 0.00011 271.152);   /* ex-krono-white */
+
+
+     /* ────────────────────────────────────────────────────────
+        2. ACCENTS — verts, bleus, chauds, violet
+        ──────────────────────────────────────────────────────── */
+
+     /* Vert émeraude : accent principal (logo, succès, actions fortes) */
+     --krono-emerald-500: oklch(0.696 0.17 162.48);       /* ex-krono-emerald-500 */
+
+     /* Vert plus foncé : début des dégradés verts */
+     --krono-emerald-600: oklch(53.648% 0.14899 148.892); /* ex-krono-emerald-600 */
+
+     /* Vert très sombre : fond du dégradé .get-started */
+     --krono-emerald-900: oklch(35.929% 0.0762 162.878);  /* ex-krono-emerald-900 */
+
+     /* Bleu : accent secondaire, dégradés du marketplace */
+     --krono-blue-500: oklch(56.117% 0.1626 254.932);     /* ex-krono-blue-500 */
+
+     /* Bleu indigo : accent au survol, focus, dégradés */
+     --krono-blue-700: oklch(0.488 0.243 264.376);        /* ex-krono-blue-700 */
+
+     /* Ambre : accent chaud, badges, mises en avant */
+     --krono-amber-400: oklch(0.769 0.188 70.08);         /* ex-krono-amber-400 */
+
+     /* Orange : accent au survol */
+     --krono-orange-500: oklch(71.983% 0.1768 53.076);    /* ex-krono-orange-500 */
+
+     /* Violet : accent, icônes portfolio */
+     --krono-violet-500: oklch(60.565% 0.26388 304.366);  /* ex-krono-violet-500 */
+
+     /* Rouge : erreurs, bordures d'erreur, boutons de suppression */
+     --krono-red-500: oklch(0.637 0.237 25.331);          /* ex-krono-red-500 */
+
+     /* Rouge très sombre : fond discret (icône langue, etc.) */
+     --krono-red-900: oklch(0.396 0.141 25.723);          /* ex-krono-red-900 */
+
+     /* Rose-rouge : accent au survol, dégradés */
+     --krono-rose-500: oklch(63.008% 0.22416 13.131);     /* ex-krono-rose-500 */
+
+
+     /* ────────────────────────────────────────────────────────
+        3. COULEURS TECHNIQUES — utilisées uniquement dans globals.css
+           (grille, ombres, scrollbar, dégradé du bouton d'accueil)
+        ──────────────────────────────────────────────────────── */
+
+     --krono-mint-200: #b2d6b3;                     /* fin du dégradé .get-started */
+     --krono-shadow: #00000035;                     /* ombre du bouton */
+     --krono-danger-line: oklch(70.216% 0.18922 22.207 / 0.751); /* texte barré .lineThrough */
+
+     --krono-grid-white: rgb(255 255 255 / 0.114);  /* lignes de .background-grid */
+     --krono-grid-line: #55627034;                  /* cellules des grilles alvéolaires */
+     --krono-grid-dot: #bbbbbb;                     /* points et traits des grilles */
+     --krono-grid-panel: rgb(13 34 93);             /* fond bleu des grilles de démo */
+
+     --krono-scrollbar-thumb: rgb(88 98 112 / 0.5);
+     --krono-scrollbar-thumb-hover: rgb(88 98 112 / 0.8);
+}

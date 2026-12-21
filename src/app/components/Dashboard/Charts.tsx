@@ -73,7 +73,7 @@ const Charts: React.FC<ChartsProps> = ({
                content={({ active, payload }) => {
                     if (!active || !payload || payload.length === 0) return null;
                     return (
-                         <div className='relative isolate bg-gray-400/30 rounded-xl text-gray-50 font-medium border-[1.3px]border-krono-10/85 grid grid-rows-2 gap-1 backdrop-blur-[3px] overflow-hidden '>
+                         <div className='relative isolate bg-gray-400/30 rounded-xl text-gray-50 font-medium border-[1.3px]border-krono-gray-200/85 grid grid-rows-2 gap-1 backdrop-blur-[3px] overflow-hidden '>
                               {/* <div className='w[35%] w-full h-full h[50%] inset-0 absolute top-0 right-0 backdrop-blur-[2px] z-0' /> */}
                               <div className='flex flex-row gap-2 p-2 z-10'>
                                    <span className='text-[8px]'>Date</span>

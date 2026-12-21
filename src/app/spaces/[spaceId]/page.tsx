@@ -177,17 +177,17 @@ const CreateApplicationComponent = ({agId, buttonContent, modal_key, resumes, op
                     setOpenModals(prev => ({...prev, [`${modal_key}`]: isOpen}));
                }}
           >
-               <div className=' w-[65vw] h-[75vh] max-md:w-[93vw] max-md:h-[70vh] flex flex-col justify-start items-center gap-3 p-3 bg-krono-950/10 backdrop-blur-sm text-krono-10 border-[1.5px] border-krono-700/90 rounded-2xl overflow-auto scroll-auto snap-y snap-mandatory'
+               <div className=' w-[65vw] h-[75vh] max-md:w-[93vw] max-md:h-[70vh] flex flex-col justify-start items-center gap-3 p-3 bg-krono-navy-1000/10 backdrop-blur-sm text-krono-gray-200 border-[1.5px] border-krono-navy-700/90 rounded-2xl overflow-auto scroll-auto snap-y snap-mandatory'
                     // style={{scrollbarWidth: "none"}}
                >
                     <div className=' w-full flex justify-start items-start gap-2 '>
-                         <div className=" flex justify-center items-center backdrop-blur-[3px] p-2 rounded-lg border-[1.5px] border-krono-700/90 " >
+                         <div className=" flex justify-center items-center backdrop-blur-[3px] p-2 rounded-lg border-[1.5px] border-krono-navy-700/90 " >
                               <Feather size={20} strokeWidth={1.5} className=" text-amber-200/75 " />
                          </div>
 
                          <div>
                               <div className=" text-[18px] text-start font-normal">Nouvelle candidature</div>
-                              <div className=" text-start text-krono-600/90 text-[16px]" >
+                              <div className=" text-start text-krono-gray-500/90 text-[16px]" >
                                    Préparer votre candidature à partir d'une opportunité
                               </div>
                          </div>
@@ -222,7 +222,7 @@ const CreateApplicationComponent = ({agId, buttonContent, modal_key, resumes, op
                          style={{scrollbarWidth: "none"}}
                     > 
                          <div className=" w-full col-span-1 md:col-span-2 flex justify-start items-center gap-3 " >
-                              <div className=" flex justify-center items-center text-[16px] text-krono-600 text-center font-medium w-7 h-7 p-1 rounded-full bg-krono-700/90 " >
+                              <div className=" flex justify-center items-center text-[16px] text-krono-gray-500 text-center font-medium w-7 h-7 p-1 rounded-full bg-krono-navy-700/90 " >
                                    01
                               </div>
                               <div className=" text-[16px] ">
@@ -231,7 +231,7 @@ const CreateApplicationComponent = ({agId, buttonContent, modal_key, resumes, op
                          </div>
 
                          <DragAndDrop
-                              className=' md:col-span-2 w-full text-[14px] font-medium w[15vw] h-fit h[10.5rem] bg-krono-700/40 p-2 lex flex-col items-center justify-center gap-4 border-[1.5px] border-dashed border-krono-600/10 rounded-xl cursor-pointer hover:border-krono-600/30 transition-all duration-300 ease '
+                              className=' md:col-span-2 w-full text-[14px] font-medium w[15vw] h-fit h[10.5rem] bg-krono-navy-700/40 p-2 lex flex-col items-center justify-center gap-4 border-[1.5px] border-dashed border-krono-gray-500/10 rounded-xl cursor-pointer hover:border-krono-gray-500/30 transition-all duration-300 ease '
                               id='doc'
                               multiple={false}
                               // pdf, doc, docx, 
@@ -248,10 +248,10 @@ const CreateApplicationComponent = ({agId, buttonContent, modal_key, resumes, op
                                              ?(                          
                                              <div className=" w-full flex flex-row flex-wrap justify-center items-center gap-2 ">
                                                   {doc.map((file: File, index: number) => (
-                                                  <div key={`${file.name}_${index}`} className=" flex flex-row justify-center items-center gap-1.5 text-start text-[13px] bg-krono-700/50 border-[1.3px] border-krono-700 rounded-full px-2 py-1 ">
+                                                  <div key={`${file.name}_${index}`} className=" flex flex-row justify-center items-center gap-1.5 text-start text-[13px] bg-krono-navy-700/50 border-[1.3px] border-krono-navy-700 rounded-full px-2 py-1 ">
                                                        <div>{file.name.length > 24 ? `${file.name.slice(0, 16)}...` : file.name}</div>
                                                        
-                                                       <button type='button' className=' text-red-300/90 hover:text-red-400 bg-krono-925/60 red-500/40 rounded-full cursor-pointer hover:scale-108 hover:rotate-90 transition-all duration-250 ease '
+                                                       <button type='button' className=' text-red-300/90 hover:text-red-400 bg-krono-navy-900/60 red-500/40 rounded-full cursor-pointer hover:scale-108 hover:rotate-90 transition-all duration-250 ease '
                                                             onClick={(e)=>{
                                                                  setDoc(prev=> Array.isArray(prev) ? [...prev.filter((doc: File) => doc.name !== file.name)] : [] );
                                                             }} 
@@ -267,7 +267,7 @@ const CreateApplicationComponent = ({agId, buttonContent, modal_key, resumes, op
                                              </div>
                                              )
                                              :(
-                                             <div className=' wfull flex flex-row justify-center items-center textkrono-0/60 textamber-400/75 bg-krono-700/80 rounded-lg p-2 ' >
+                                             <div className=' wfull flex flex-row justify-center items-center textkrono-0/60 textamber-400/75 bg-krono-navy-700/80 rounded-lg p-2 ' >
                                                   <File size={22} strokeWidth={1.5} />
                                              </div>
                                              )
@@ -279,14 +279,14 @@ const CreateApplicationComponent = ({agId, buttonContent, modal_key, resumes, op
                                              </div>
                                         </div>
 
-                                        <div className=" text-[14px] text-krono-600/90 text-center font-medium p-1 " >
+                                        <div className=" text-[14px] text-krono-gray-500/90 text-center font-medium p-1 " >
                                             .pdf, .doc, .docx, ou image • 5 Mb max
                                         </div>
                                    </div>
                               }   
                               disabled={loading}                  
                          />
-                         {/* <div className={` md:col-span-1 md:col-start-2 flex flex-col justify-start items-center gap-2 ${doc?.length > 0 ? "border-krono-700/95" : "border-krono-700/55"} border-[1.3px] bg-krono-700/40 rounded-2xl p-2 `}>
+                         {/* <div className={` md:col-span-1 md:col-start-2 flex flex-col justify-start items-center gap-2 ${doc?.length > 0 ? "border-krono-navy-700/95" : "border-krono-navy-700/55"} border-[1.3px] bg-krono-navy-700/40 rounded-2xl p-2 `}>
                               <div className='w-full flex flex-col gap-3 justify-start items-center ' >
                                    <div className={` w-full text-start ${doc?.length > 0 ? "text-amber-400/90" : "text-amber-400/50"} text-[14px] font-medium uppercase `}>
                                         Offre
@@ -295,10 +295,10 @@ const CreateApplicationComponent = ({agId, buttonContent, modal_key, resumes, op
                                         ?(                          
                                         <div className=" w-full flex flex-row flex-wrap justify-start items-center gap-2 ">
                                              {doc.map((file: File, index: number) => (
-                                             <div key={`${file.name}_${index}`} className=" flex flex-row justify-center items-center gap-1.5 text-start text-[13px] bg-krono-700/50 border-[1.3px] border-krono-700 rounded-full px-2 py-1 ">
+                                             <div key={`${file.name}_${index}`} className=" flex flex-row justify-center items-center gap-1.5 text-start text-[13px] bg-krono-navy-700/50 border-[1.3px] border-krono-navy-700 rounded-full px-2 py-1 ">
                                                   <div>{file.name.length > 24 ? `${file.name.slice(0, 16)}...` : file.name}</div>
                                                   
-                                                  <button type='button' className=' text-red-300/90 hover:text-red-400 bg-krono-925/60 red-500/40 rounded-full cursor-pointer hover:scale-108 hover:rotate-90 transition-all duration-250 ease '
+                                                  <button type='button' className=' text-red-300/90 hover:text-red-400 bg-krono-navy-900/60 red-500/40 rounded-full cursor-pointer hover:scale-108 hover:rotate-90 transition-all duration-250 ease '
                                                        onClick={(e)=>{
                                                             setDoc(prev=> Array.isArray(prev) ? [...prev.filter((doc: File) => doc.name !== file.name)] : [] );
                                                        }} 
@@ -314,7 +314,7 @@ const CreateApplicationComponent = ({agId, buttonContent, modal_key, resumes, op
                                         </div>
                                         )
                                         :(
-                                        <div className=' wfull flex flex-row justify-center items-center textkrono-0/60 textamber-400/75 bg-krono-700/80 rounded-lg p-2 ' >
+                                        <div className=' wfull flex flex-row justify-center items-center textkrono-0/60 textamber-400/75 bg-krono-navy-700/80 rounded-lg p-2 ' >
                                              <File size={22} strokeWidth={1.5} />
                                         </div>
                                         )
@@ -323,19 +323,19 @@ const CreateApplicationComponent = ({agId, buttonContent, modal_key, resumes, op
                          </div> */}
 
                          <div className=" w-full md:col-span-2 flex justify-between items-center gap-2 text-[14px] " >
-                              <div className=" wfull h-[1.3px] bg-krono-600/90 rounded-2xl " />
+                              <div className=" wfull h-[1.3px] bg-krono-gray-500/90 rounded-2xl " />
                               <div className=" w-[60%] text-center " >Vous pouvez aussi renseignez les informations manuellement</div>
-                              <div className=" wfull h-[1.3px] bg-krono-600/90 rounded-2xl " />
+                              <div className=" wfull h-[1.3px] bg-krono-gray-500/90 rounded-2xl " />
                          </div>
 
                          <label htmlFor='company' 
-                              className=' md:col-span-1 h-full w-full flex flex-col justify-between bg-krono-700/40 border-[1.3px] border-krono-700/95 rounded-xl p-2 '>
+                              className=' md:col-span-1 h-full w-full flex flex-col justify-between bg-krono-navy-700/40 border-[1.3px] border-krono-navy-700/95 rounded-xl p-2 '>
                               <div className=' flex pl-1 mb-0.5 text-[14px] tracking-wider '>Entreprise/Structure</div>
                               <input 
                                    type='company' 
                                    id='company' 
                                    placeholder='Stripe'
-                                   className=' w-full focus:border-krono-700/95 focus:outline-0 bg-krono-750/30 border-[1.8px] border-krono-700/60 p-1.5 rounded-xl text-[15px] font-medium placeholder:font-normal '
+                                   className=' w-full focus:border-krono-navy-700/95 focus:outline-0 bg-krono-navy-800/30 border-[1.8px] border-krono-navy-700/60 p-1.5 rounded-xl text-[15px] font-medium placeholder:font-normal '
                                    value={app.name || ""}
                                    onChange={(e) => {
                                         setApp(prev=>({...prev, ["name"]:e.target.value}));
@@ -348,14 +348,14 @@ const CreateApplicationComponent = ({agId, buttonContent, modal_key, resumes, op
                          </label>  
                          
                          <label htmlFor='position' 
-                              className=' md:col-span-1 w-full h-full flex flex-col justify-between gap-4 bg-krono-700/40 border-[1.3px] border-krono-700/95 rounded-xl p-2 '>
+                              className=' md:col-span-1 w-full h-full flex flex-col justify-between gap-4 bg-krono-navy-700/40 border-[1.3px] border-krono-navy-700/95 rounded-xl p-2 '>
                               <div className=' flex pl-1 text-[13px] uppercase tracking-widest '>Poste/Domaine</div>
                               
                               <input 
                                    type='position' 
                                    id='position' 
                                    placeholder='Stagiaire en... | Ingénieur... | Chercheur en... | Dev...'
-                                   className=' w-full text-[15px] bg-krono-750/20 font-medium focus:border-krono-700/95 focus:outline-0 border-[1.8px] border-krono-700/60 p-1.5 rounded-xl placeholder:font-normal placeholder:text-[15px] '
+                                   className=' w-full text-[15px] bg-krono-navy-800/20 font-medium focus:border-krono-navy-700/95 focus:outline-0 border-[1.8px] border-krono-navy-700/60 p-1.5 rounded-xl placeholder:font-normal placeholder:text-[15px] '
                                    required
                                    value={app.position || ""}
                                    onChange={(e) => {
@@ -369,14 +369,14 @@ const CreateApplicationComponent = ({agId, buttonContent, modal_key, resumes, op
                          </label>
                               
                          <label htmlFor='detail' 
-                              className=' md:col-span-2 w-full max-h-[12rem] flex flex-col bg-krono-700/40 border-[1.3px] border-krono-700/95 rounded-xl p-2 ' 
+                              className=' md:col-span-2 w-full max-h-[12rem] flex flex-col bg-krono-navy-700/40 border-[1.3px] border-krono-navy-700/95 rounded-xl p-2 ' 
                          >
                               <div className=' flex pl-1 mb-0.5 text-[13px] uppercase '>Infos supplémentaires</div>
                               <textarea 
                                    // type='detail' 
                                    id='detail'
                                    placeholder='Cette opportunité permettra...'
-                                   className=' w-full focus:border-krono-700/95 focus:outline-0 bg-krono-750/20 border-[1.8px] border-krono-700/60 p-1.5 rounded-xl text-[15px] font-medium placeholder:font-normal '
+                                   className=' w-full focus:border-krono-navy-700/95 focus:outline-0 bg-krono-navy-800/20 border-[1.8px] border-krono-navy-700/60 p-1.5 rounded-xl text-[15px] font-medium placeholder:font-normal '
                                    value={app.detail || ""}
                                    onChange={(e) => {
                                         setApp(prev=>({...prev, ["detail"]:e.target.value}));
@@ -389,7 +389,7 @@ const CreateApplicationComponent = ({agId, buttonContent, modal_key, resumes, op
                          </label> 
 
                          <div className=" w-full col-span-1 md:col-span-2 flex justify-start items-center gap-3 " >
-                              <div className=" flex justify-center items-center text-[16px] text-krono-600 text-center font-medium w-7 h-7 p-1 rounded-full bg-krono-700/90 " >
+                              <div className=" flex justify-center items-center text-[16px] text-krono-gray-500 text-center font-medium w-7 h-7 p-1 rounded-full bg-krono-navy-700/90 " >
                                    02
                               </div>
                               <div className=" text-[16px] ">
@@ -402,7 +402,7 @@ const CreateApplicationComponent = ({agId, buttonContent, modal_key, resumes, op
                               value={(() => {
                               const selected = resumes.find((r) => r.id === resumeId);
                               return selected
-                                   ? `${selected.resume_title} ${selected.is_main_resume ? "principal" : "adapté"}`
+                                   ? `${selected!.resume_title} ${selected!.is_main_resume ? "principal" : "adapté"}`
                                    : "Sélectionner un CV de référence";
                               })()}
                               onSelect={(selected)=>{
@@ -410,12 +410,12 @@ const CreateApplicationComponent = ({agId, buttonContent, modal_key, resumes, op
                               }}
                               dropdownClassName={"w-[18rem]max-md: w-full col-span-1 md:col-span-2 flex flex-row justify-center items-center "}
                               triggerClassName={" w-full flex flex-row justify-between items-center gap-2 text-[15px] bg-amber-200/30 border[1.5px] borderkrono-200/90 p-1.5 rounded-lg cursor-pointer transition duration-300 ease"}
-                              ulClassName={"slide-bottom h-[9rem] top-full w-full flex flex-col gap-1 bg-krono-700/95 rounded-lg shadow-black/35 shadow-[0_5px_12px_-1px] shadowlg p-1 overflow-y-auto scroll-auto scrollbar-thin scrollbar-thumb-krono-600/50 scrollbar-track-krono-700/50 "}
-                              liClassName={" w-full justify-between bg-krono-750/30 p-1.5 text-[12px] hover:bg-amber-200/25 rounded-lg transition duration-300 esae "}
+                              ulClassName={"slide-bottom h-[9rem] top-full w-full flex flex-col gap-1 bg-krono-navy-700/95 rounded-lg shadow-black/35 shadow-[0_5px_12px_-1px] shadowlg p-1 overflow-y-auto scroll-auto scrollbar-thin scrollbar-thumb-krono-gray-500/50 scrollbar-track-krono-navy-700/50 "}
+                              liClassName={" w-full justify-between bg-krono-navy-800/30 p-1.5 text-[12px] hover:bg-amber-200/25 rounded-lg transition duration-300 esae "}
                               liSelectedClassName={" w-full justify-between bg-amber-200/30 p-1.5 text-[13px] rounded-lg transition duration-300 esae "}
                          />
 
-                         <div className=" w-full col-span-1 md:col-span-2 flex flex-col gap-4 p-2 rounded-xl bg-krono-700/40 backdrop-blur-[2px] border-[1.3px] border-krono-700/90 text-krono-600 " >
+                         <div className=" w-full col-span-1 md:col-span-2 flex flex-col gap-4 p-2 rounded-xl bg-krono-navy-700/40 backdrop-blur-[2px] border-[1.3px] border-krono-navy-700/90 text-krono-gray-500 " >
                               <div className=" w-full flex justify-start items-start gap-2.5 text-[16px] font-medium ">
                                    <div className="" ><WandSparkles size={20} strokeWidth={1.5} className=" " /></div>
                                    
@@ -425,7 +425,7 @@ const CreateApplicationComponent = ({agId, buttonContent, modal_key, resumes, op
 
                               
                               {/* Demande de l'accord de l'utilisateur avant d'envoyer ses informations à l'IA */}
-                              <div className=" w-full flex flex-col justify-start items-start gap-2 text-[14px] text-krono-600/90 " >
+                              <div className=" w-full flex flex-col justify-start items-start gap-2 text-[14px] text-krono-gray-500/90 " >
                                    <div className=" textstart text-justify " >
                                         Pour adapter votre CV à cette opportunité, Kröno enverra les informations de l'offre et de votre CV à notre moteur d'IA.
                                         <br />
@@ -438,7 +438,7 @@ const CreateApplicationComponent = ({agId, buttonContent, modal_key, resumes, op
                                    </div>
 
                                    <label htmlFor="ai_data_processing"
-                                        className=" group/agree w-full flex justify-start items-start gap-4 cursor-pointer bg-krono-700/55 rounded-xl p-2 hover:bg-krono-700/80 transition-all duration-300 ease "
+                                        className=" group/agree w-full flex justify-start items-start gap-4 cursor-pointer bg-krono-navy-700/55 rounded-xl p-2 hover:bg-krono-navy-700/80 transition-all duration-300 ease "
                                    >
                                         <input type="checkbox" 
                                              name="ai_data_processing" 
@@ -1671,7 +1671,7 @@ const page = () => {
      if (loading || isLoading) {
           return (
                <div className=' w-full h-[100vh] flex justify-center items-center p-2 ' >
-                    <Loader2 size={36} strokeWidth={2} className=' text-krono-100/90 animate-spin transition-all duration-300 ease ' />
+                    <Loader2 size={36} strokeWidth={2} className=' text-krono-amber-400/90 animate-spin transition-all duration-300 ease ' />
                </div>
           )
      }
@@ -1691,14 +1691,14 @@ const page = () => {
 
                <DotsBackground effect="repel" radius={118} force={8} className=" inset-0 h-full w-full">
                     <div className=' w-full h-screen flex flex-col justify-start items-center gap-8 min-[485px]:max-[960px]:p-4 p-3 text-gray-50/90 textkrono-10 overflow-auto scroll-auto  ' >
-                         <div className=' relative shrink-0 w-full flex flex-col justify-center items-start gap-2.5 p-3 bg-linear-to-br from-krono-925/50 to-krono-200/35 rounded-2xl ' >
-                              <div className=' text-[13px] font-medium text-krono-600 ' >
+                         <div className=' relative shrink-0 w-full flex flex-col justify-center items-start gap-2.5 p-3 bg-linear-to-br from-krono-navy-900/50 to-krono-emerald-500/35 rounded-2xl ' >
+                              <div className=' text-[13px] font-medium text-krono-gray-500 ' >
                                    ESPACE • {space?.name}
                               </div>
 
                               <div className=' relative w-full pl-2 flex flex-col gap-2 text-[14px] '>
                                    <div className=' relative w-fit flex justify-start items-start gap-2 z-10 ' >
-                                        {/* <Orbit size={32} strokeWidth={1.75} className=' text-krono-250/85' />  */}
+                                        {/* <Orbit size={32} strokeWidth={1.75} className=' text-krono-blue-500/85' />  */}
                                         <span className=" text-[28px] font-semibold font-bricolage_grotesque " >{space?.name}</span>
                                         
                                         <div className={` absolute -top-1 -right-4 flex flex-col justify-center items-center gap-2 `} 
@@ -1711,25 +1711,25 @@ const page = () => {
                                                   (e.currentTarget.firstChild as HTMLDivElement).classList.remove("slide-top")
                                              }}
                                         >
-                                             <div className={` hidden absolute top-[-160%] left-1/2 -translatey-1/2 -translate-x-1/2 px-1.5 py-px mb-1 rounded-2xl text-[12px] font-medium border-[1.3px] ${space ? "bg-krono-200/25 border-krono-200/65 text-krono-200/85" : "bg-amber-400/20 border-amber-400/80 text-amber-400/80" } transition-all duration-150 ease-out `} >
+                                             <div className={` hidden absolute top-[-160%] left-1/2 -translatey-1/2 -translate-x-1/2 px-1.5 py-px mb-1 rounded-2xl text-[12px] font-medium border-[1.3px] ${space ? "bg-krono-emerald-500/25 border-krono-emerald-500/65 text-krono-emerald-500/85" : "bg-amber-400/20 border-amber-400/80 text-amber-400/80" } transition-all duration-150 ease-out `} >
                                                   courrant
                                              </div>
-                                             <div className={` w-3 h-3 flex justify-center items-center rounded-full ${space ? "bg-krono-200/80" : "bg-amber-400/80" }`}>
-                                                  {/* <span className={` w-4 h-4 rounded-full transition-all duration-600 ease animate-pulse z-0 ${space ? "bg-krono-200/80" : "bg-amber-400/80" }`} /> */}
-                                                  <span className={` w-3 h-3 rounded-full transition-all duration-600 ease animate-ping z-10 ${space ? "bg-krono-200/80" : "bg-amber-400/80" }`} />
+                                             <div className={` w-3 h-3 flex justify-center items-center rounded-full ${space ? "bg-krono-emerald-500/80" : "bg-amber-400/80" }`}>
+                                                  {/* <span className={` w-4 h-4 rounded-full transition-all duration-600 ease animate-pulse z-0 ${space ? "bg-krono-emerald-500/80" : "bg-amber-400/80" }`} /> */}
+                                                  <span className={` w-3 h-3 rounded-full transition-all duration-600 ease animate-ping z-10 ${space ? "bg-krono-emerald-500/80" : "bg-amber-400/80" }`} />
                                              </div>
                                         </div>
                                    </div>
 
                                    {space.occupation !== "" && (
                                         <div className=' w-full flex items-start gap-2 text-start z-10 ' >
-                                             <Wrench size={18} strokeWidth={1.5} className=' text-krono-100/90' />
+                                             <Wrench size={18} strokeWidth={1.5} className=' text-krono-amber-400/90' />
                                              {space.occupation}
                                         </div>
                                    )}
 
                                    <div className=' w-full flex justify-start items-start gap-2.5 text-start line-clamp-3 z-10 '>
-                                        <Tag size={18} strokeWidth={1.5} className=' text-krono-400/80' />
+                                        <Tag size={18} strokeWidth={1.5} className=' text-krono-red-500/80' />
                                         {space.domains?.map((d:string, idx:number)=>(
                                              <div key={`do_${d}_${idx}`} >{`${d} •`}</div>
                                         ))}
@@ -1743,19 +1743,19 @@ const page = () => {
                                         <span className=" line-clamp-2 ">{space?.goal}</span>
                                    </div>
                                    
-                                   <div className=' text-[13px] font-medium text-krono-600 z-10 ' >
+                                   <div className=' text-[13px] font-medium text-krono-gray-500 z-10 ' >
                                         Dernière mise à jour: {fmtDate(space.updated_at)}
                                    </div>
 
-                                   <div className=' w-fit absolute top-1/2 -translate-y-1/2 right-2 p-2 bgkrono-200/25 text-krono-200/75 rounded-lg z-20 '
+                                   <div className=' w-fit absolute top-1/2 -translate-y-1/2 right-2 p-2 bgkrono-200/25 text-krono-emerald-500/75 rounded-lg z-20 '
                                         
                                    >
                                         <Drama size={150} strokeWidth={0.75} className=" opacity-60 max-md:opacity-40 z-0 transition-all duration-300 ease" />
                                    </div>
                               </div>
 
-                              <div className=' relative flex flex-row flex-wrap justify-start items-center gap-2 p-1 rounded-3xl border-[1.3px]border-krono-700/90 bg-gray-700/70 overflow-hidden isolate ' >
-                                   <button type="button" className={` shrink-0 flex gap-1 justify-center items-center text-[14px] px-2 py-1.5 border[1.3px] bgkrono-700/70 transition-all duration-250 ease active:translate-y-1 ${spaceSection === "overview" ? "shadow-[inset_-1px_1.5px_1px_rgba(255,255,255,0.3),inset_1px_-3px_2px_rgba(0,0,0,0.5)] border-cyan-400/85text-cyan-400/85 bg-slate-700/70" : " bg-krono-200/18 backdrop-blur-lg"} rounded-3xl cursor-pointer z-10 `} 
+                              <div className=' relative flex flex-row flex-wrap justify-start items-center gap-2 p-1 rounded-3xl border-[1.3px]border-krono-navy-700/90 bg-gray-700/70 overflow-hidden isolate ' >
+                                   <button type="button" className={` shrink-0 flex gap-1 justify-center items-center text-[14px] px-2 py-1.5 border[1.3px] bgkrono-700/70 transition-all duration-250 ease active:translate-y-1 ${spaceSection === "overview" ? "shadow-[inset_-1px_1.5px_1px_rgba(255,255,255,0.3),inset_1px_-3px_2px_rgba(0,0,0,0.5)] border-cyan-400/85text-cyan-400/85 bg-slate-700/70" : " bg-krono-emerald-500/18 backdrop-blur-lg"} rounded-3xl cursor-pointer z-10 `} 
                                         onClick={(e)=>{
                                              e.preventDefault();
                                              setSpaceSection("overview");
@@ -1768,7 +1768,7 @@ const page = () => {
                                         <List size={16} strokeWidth={1.5} />
                                         <div>Détails</div> 
                                    </button>
-                                   <button type="button" className={` shrink-0 flex gap-1 justify-center items-center text-[14px] px-2 py-1.5 border[1.3px] bgkrono-700/70 transition-all duration-250 ease active:translate-y-1 ${spaceSection === "creation" ? "shadow-[inset_-1px_1.5px_1px_rgba(255,255,255,0.3),inset_1px_-3px_2px_rgba(0,0,0,0.5)] border-cyan-400/85text-cyan-400/85 bg-slate-700/70" : " bg-krono-200/18 backdrop-blur-lg"} rounded-3xl cursor-pointer z-10 `} 
+                                   <button type="button" className={` shrink-0 flex gap-1 justify-center items-center text-[14px] px-2 py-1.5 border[1.3px] bgkrono-700/70 transition-all duration-250 ease active:translate-y-1 ${spaceSection === "creation" ? "shadow-[inset_-1px_1.5px_1px_rgba(255,255,255,0.3),inset_1px_-3px_2px_rgba(0,0,0,0.5)] border-cyan-400/85text-cyan-400/85 bg-slate-700/70" : " bg-krono-emerald-500/18 backdrop-blur-lg"} rounded-3xl cursor-pointer z-10 `} 
                                         onClick={(e)=>{
                                              e.preventDefault();
                                              setSpaceSection("creation");
@@ -1781,7 +1781,7 @@ const page = () => {
                                         <Briefcase size={16} strokeWidth={1.6} />
                                         <div>Créations</div>
                                    </button>
-                                   <button type="button" className={` shrink-0 flex gap-1 justify-center items-center text-[14px] px-2 py-1.5 border[1.3px] bgkrono-700/70 transition-all duration-250 ease active:translate-y-1 ${spaceSection === "settings" ? "shadow-[inset_-1px_1.5px_1px_rgba(255,255,255,0.3),inset_1px_-3px_2px_rgba(0,0,0,0.5)] border-cyan-400/85text-cyan-400/85 bg-slate-700/70" : " bg-krono-200/18 backdrop-blur-lg"} rounded-3xl cursor-pointer z-10 `} 
+                                   <button type="button" className={` shrink-0 flex gap-1 justify-center items-center text-[14px] px-2 py-1.5 border[1.3px] bgkrono-700/70 transition-all duration-250 ease active:translate-y-1 ${spaceSection === "settings" ? "shadow-[inset_-1px_1.5px_1px_rgba(255,255,255,0.3),inset_1px_-3px_2px_rgba(0,0,0,0.5)] border-cyan-400/85text-cyan-400/85 bg-slate-700/70" : " bg-krono-emerald-500/18 backdrop-blur-lg"} rounded-3xl cursor-pointer z-10 `} 
                                         onClick={(e)=>{
                                              e.preventDefault();
                                              setSpaceSection("settings");
@@ -1796,22 +1796,22 @@ const page = () => {
                                         {/* <div className=' min-[485px]:hidden' >•••</div> */}
                                    </button> 
 
-                                   <div className=" absolute top-px left-1 w-10 h-26 rounded-full blur-[28px] opacity0 bg-radial from-krono-200/80 to-transparent z-0 " />
-                                   <div className=" absolute -bottom-25 -right-18 w-62 h-32 rounded-full blur-[46px] opacity0 bg-radial from-krono-200/85 to-transparent z-0 " />                                           
+                                   <div className=" absolute top-px left-1 w-10 h-26 rounded-full blur-[28px] opacity0 bg-radial from-krono-emerald-500/80 to-transparent z-0 " />
+                                   <div className=" absolute -bottom-25 -right-18 w-62 h-32 rounded-full blur-[46px] opacity0 bg-radial from-krono-emerald-500/85 to-transparent z-0 " />                                           
                               </div>
                          </div>
 
                          {!loading && spaceSection === "overview" && (
-                              <div className=' shrink-0 w-full flex flex-col justify-start items-center gap-4 p-3 max-md:p-2 text-[16px] bg-krono-750/60 border-[1.3px] border-krono-700/90 rounded-2xl ' >
+                              <div className=' shrink-0 w-full flex flex-col justify-start items-center gap-4 p-3 max-md:p-2 text-[16px] bg-krono-navy-800/60 border-[1.3px] border-krono-navy-700/90 rounded-2xl ' >
                                    <div className=' flex gap-2 items-center w-full text-start text-[15px] uppercase tracking-wider ' >
-                                        <div className=" bg-krono-200/30 rounded-lg p-2 " >
-                                             <ChartColumn size={16} strokeWidth={1.5} className=' text-krono-200/85' />
+                                        <div className=" bg-krono-emerald-500/30 rounded-lg p-2 " >
+                                             <ChartColumn size={16} strokeWidth={1.5} className=' text-krono-emerald-500/85' />
                                         </div>
                                         Stats rapides
                                    </div>
 
                                    <div className=' w-full grid md:grid-cols-4 gap-4 min-[485px]:max-md:grid-cols-2 max-[485px]:grid-cols-1 max-[1050px]:md:grid-cols-[2fr_1.5fr] max-[1050px]:md:grid-rows-2 justify-center items-center '>
-                                        <div className=' w[25vw] max-md:min-[485px]w-[47vw] max-[485px]:w-full shrink-0 relative h-[10rem] flex flex-col justify-start items-start gap-2 bg-krono-750/60 backdropblur-md bgkrono-900/35 border-[1.3px]border-krono-700 rounded-2xl p-2 overflow-hidden isolate '>
+                                        <div className=' w[25vw] max-md:min-[485px]w-[47vw] max-[485px]:w-full shrink-0 relative h-[10rem] flex flex-col justify-start items-start gap-2 bg-krono-navy-800/60 backdropblur-md bgkrono-900/35 border-[1.3px]border-krono-navy-700 rounded-2xl p-2 overflow-hidden isolate '>
                                              <div className=' w-full flex flex-row items-center justify-start gap-3 z-10 '>
                                                   <div className='backdrop-blur-xs bg-violet-400/20 bgkrono-700 p-1 rounded-lg z-10'>
                                                        <Eye size={28} strokeWidth={1.5} className='' />
@@ -1828,7 +1828,7 @@ const page = () => {
                                                        </div>
                                    
                                                        <div className=' w-full flex flex-row justify-start items-center gap-2 text-[14px] '>
-                                                            <div className=' font-medium text-krono-200 '>
+                                                            <div className=' font-medium text-krono-emerald-500 '>
                                                                  +2%
                                                             </div>
                                                             <div>
@@ -1858,7 +1858,7 @@ const page = () => {
                                              <div className=" absolute -bottom-20 -right-16 w-62 h-32 rounded-full blur-[46px] opacity0 bg-radial from-violet-500/85 to-transparent z-0 " />
                                         </div>
                               
-                                        <div className=' w[25vw] max-md:min-[485px]w-[47vw] max-[485px]:w-full shrink-0 relative h-[10rem] flex flex-col justify-start items-start gap-2 bg-krono-750/60 bgkrono-900/35 backdropblur-[1px] border-[1.3px]border-krono-700 rounded-2xl p-2 overflow-hidden isolate '>
+                                        <div className=' w[25vw] max-md:min-[485px]w-[47vw] max-[485px]:w-full shrink-0 relative h-[10rem] flex flex-col justify-start items-start gap-2 bg-krono-navy-800/60 bgkrono-900/35 backdropblur-[1px] border-[1.3px]border-krono-navy-700 rounded-2xl p-2 overflow-hidden isolate '>
                                              <div className=' w-full flex flex-row items-center justify-start gap-3 z-10 '>
                                                   <div className='backdrop-blur-xs bg-teal-500/25 bgkrono-700 p-1 rounded-lg z-10 ' >
                                                        <MousePointer size={28} strokeWidth={1.5} className='' />
@@ -1875,7 +1875,7 @@ const page = () => {
                                                        </div>
                                    
                                                        <div className=' w-full flex flex-row justify-start items-center gap-2 text-[14px] '>
-                                                            <div className=' font-medium text-krono-200 '>
+                                                            <div className=' font-medium text-krono-emerald-500 '>
                                                                  +9%
                                                             </div>
                                                             <div>
@@ -1889,7 +1889,7 @@ const page = () => {
                                                             order={45} 
                                                             circleWidth="w-[6rem]"
                                                             orderClassName='text-[14px] absolute inset-0 flex items-center justify-center font-medium'
-                                                            circle1ClassName='stroke-krono-700 stroke-[6px]'
+                                                            circle1ClassName='stroke-krono-navy-700 stroke-[6px]'
                                                             circle2ClassName='stroke-teal-400/65 stroke-[6px] '
                                                        >
                                                        </Circle>
@@ -1900,7 +1900,7 @@ const page = () => {
                                              <div className=" absolute -bottom-20 -right-16 w-62 h-32 rounded-full blur-[46px] opacity0 bg-radial from-teal-500/85 to-transparent z-0 " />
                                         </div>
                                         
-                                        <div className=' w[25vw] max-md:min-[485px]w-[47vw] max-[485px]:w-full shrink-0 relative h-[10rem] flex flex-col justify-start items-start gap-2 bg-krono-750/60 bgkrono-900/35 backdropblur-md border-[1.3px]border-krono-700 rounded-2xl p-2 overflow-hidden isolate '>
+                                        <div className=' w[25vw] max-md:min-[485px]w-[47vw] max-[485px]:w-full shrink-0 relative h-[10rem] flex flex-col justify-start items-start gap-2 bg-krono-navy-800/60 bgkrono-900/35 backdropblur-md border-[1.3px]border-krono-navy-700 rounded-2xl p-2 overflow-hidden isolate '>
                                              <div className=' w-full flex flex-row items-center justify-start gap-3 z-10 '>
                                                   <div className='backdrop-blur-xs bg-amber-400/25 bgkrono-700 p-1 rounded-lg z-10 '>
                                                        <ArrowDownToLine size={28} strokeWidth={1.5} className='' />
@@ -1916,7 +1916,7 @@ const page = () => {
                                                             60
                                                        </div>                         
                                                        <div className=' w-full flex flex-row justify-start items-center gap-2 text-[14px] '>
-                                                            <div className=' font-medium text-krono-200 '>
+                                                            <div className=' font-medium text-krono-emerald-500 '>
                                                                  +9%
                                                             </div>
                                                             <div>
@@ -1947,7 +1947,7 @@ const page = () => {
                                              <div className=" absolute -bottom-20 -right-16 w-62 h-32 rounded-full blur-[46px] opacity0 bg-radial from-amber-400/85 to-transparent z-0 " />
                                         </div>                    
                                         
-                                        <div className=' w[25vw] max-md:min-[485px]w-[47vw] max-[485px]:w-full shrink-0 relative h-[10rem] flex flex-col justify-start items-start gap-2 bg-krono-750/60 bgkrono-900/35 backdropblur-md border-[1.3px]border-krono-700 rounded-2xl p-2 overflow-hidden isolate '>
+                                        <div className=' w[25vw] max-md:min-[485px]w-[47vw] max-[485px]:w-full shrink-0 relative h-[10rem] flex flex-col justify-start items-start gap-2 bg-krono-navy-800/60 bgkrono-900/35 backdropblur-md border-[1.3px]border-krono-navy-700 rounded-2xl p-2 overflow-hidden isolate '>
                                              <div className=' w-full flex flex-row items-center justify-start gap-3 z-10 ' >
                                                   <div className=' p-1 rounded-lg bg-cyan-500/25 text-cyan-400/75 backdrop-blur-xs z-10 '>
                                                        <User size={28} strokeWidth={1.5} className=' fill-cyan-400' />
@@ -1959,7 +1959,7 @@ const page = () => {
                                              
                               
                                              <div className=' w-full text-xl font-bold tracking-wider z-10 '>
-                                                  <Filling value={profilCompletePercentage(existingProfil) ?? 2} metric="percent" duration={2000} className="bg-cyan-400/90" trackClassName="bg-krono-700/80" />
+                                                  <Filling value={profilCompletePercentage(existingProfil) ?? 2} metric="percent" duration={2000} className="bg-cyan-400/90" trackClassName="bg-krono-navy-700/80" />
                                              </div>  
                                              
                                              <div className=" absolute top-px left-1 w-10 h-26 rounded-full blur-[28px] opacity0 bg-radial from-cyan-500/80 to-transparent z-0 " />
@@ -1967,8 +1967,8 @@ const page = () => {
                                         </div>                   
                                    </div>
 
-                                   <div className=' w-full grid grid-cols-2 max-[880px]:grid-cols-1 gap-5 mt-6 justify-center items-start bg-krono-750/83border-[1.3px]border-krono-700/90rounded-2xl ' >                                   
-                                        <div className=' w-full md:max-h-[26rem] max-h-[30rem] flex flex-col justify-between items-center gap-2.5 p-1.5 bg-krono-700/45 border-[1.3px] border-krono-700 rounded-lg ' >
+                                   <div className=' w-full grid grid-cols-2 max-[880px]:grid-cols-1 gap-5 mt-6 justify-center items-start bg-krono-navy-800/83border-[1.3px]border-krono-navy-700/90rounded-2xl ' >                                   
+                                        <div className=' w-full md:max-h-[26rem] max-h-[30rem] flex flex-col justify-between items-center gap-2.5 p-1.5 bg-krono-navy-700/45 border-[1.3px] border-krono-navy-700 rounded-lg ' >
                                              <div className=' w-full flex flex-row justify-between items-center gap-2 text-[15px] ' >
                                                   <div className=' flex items-center gap-2 ' >
                                                        <div className=' p-2 rounded-lg bg-violet-400/25 text-violet-400/75 ' >
@@ -1979,17 +1979,17 @@ const page = () => {
                                              
                                                   <Modal
                                                        buttonContent={
-                                                            <div className=' flex flex-row justify-center items-center gap-1 bg-krono-700/60 hover:bg-krono-700/90 border-[1.3px] border-transparent hover:border-krono-700/90 text-[14px] fontmedium py-1 px-3 rounded-lg cursor-pointer button ' >
+                                                            <div className=' flex flex-row justify-center items-center gap-1 bg-krono-navy-700/60 hover:bg-krono-navy-700/90 border-[1.3px] border-transparent hover:border-krono-navy-700/90 text-[14px] fontmedium py-1 px-3 rounded-lg cursor-pointer button ' >
                                                                  <div>Voir tout</div>
                                                                  <ArrowRight size={16} strokeWidth={2} />
                                                             </div>
                                                        }
-                                                       closeBtnClassName='absolute max-[485px]:top-1 top-3 max-[485px]:right-1 right-3 p-1.5 bg-red-500/15 hover:bg-red-500/20 border-[1.3px] border-transparent hover:border-red-500/75 hover:text-krono-10/90 text-red-400/60 font-semibold rounded-lg cursor-pointer button'
+                                                       closeBtnClassName='absolute max-[485px]:top-1 top-3 max-[485px]:right-1 right-3 p-1.5 bg-red-500/15 hover:bg-red-500/20 border-[1.3px] border-transparent hover:border-red-500/75 hover:text-krono-gray-200/90 text-red-400/60 font-semibold rounded-lg cursor-pointer button'
                                                        closeBtnContent={
                                                             <X size={18} strokeWidth={2} className='  ' />
                                                        }
                                                   >
-                                                       <div className=' w-[60vw] h-[65vh] max-md:w-[90vw] max-mdh-[88vh] flex flex-col justify-start items-center gap-3 max-[485px]:gap-2 max-[485px]:px-2 max-[485px]:pb-2 max-[485px]:pt-4 p-4 bg-krono-950/10 backdrop-blur-sm text-krono-10 border-[1.5px] border-krono-700/90 rounded-2xl overflow-auto snap-y snap-mandatory ' >
+                                                       <div className=' w-[60vw] h-[65vh] max-md:w-[90vw] max-mdh-[88vh] flex flex-col justify-start items-center gap-3 max-[485px]:gap-2 max-[485px]:px-2 max-[485px]:pb-2 max-[485px]:pt-4 p-4 bg-krono-navy-1000/10 backdrop-blur-sm text-krono-gray-200 border-[1.5px] border-krono-navy-700/90 rounded-2xl overflow-auto snap-y snap-mandatory ' >
                                                             <div className=' text-[16px] font-medium text-center ' >Vos activités récentes sont affichées ici.</div>
 
                                                             <div className=' w-full h-full flex flex-col justify-start items-center gap-3 overflow-auto snap-y snap-mandatory '  >
@@ -2011,21 +2011,21 @@ const page = () => {
                                                                            const isRef:boolean = act.type === "reference" ? true : false;
 
                                                                            return (
-                                                                                <div key={`${act?.created_at}_${i}`} className=' w-full flex flex-row justify-between items-center gap-3 p-1.5 bg-krono-700/50 border-[1.3px] border-krono-700 rounded-lg ' >
+                                                                                <div key={`${act?.created_at}_${i}`} className=' w-full flex flex-row justify-between items-center gap-3 p-1.5 bg-krono-navy-700/50 border-[1.3px] border-krono-navy-700 rounded-lg ' >
                                                                                      <div className=' flex flex-row justify-center items-center gap-2 text-[13px] ' >
-                                                                                          {isPortfolio && (<div className=' p-2 bg-krono-50/25 text-krono-50/75 rounded-lg  '><BriefcaseBusiness size={20} strokeWidth={2} /></div> )}
+                                                                                          {isPortfolio && (<div className=' p-2 bg-krono-violet-500/25 text-krono-violet-500/75 rounded-lg  '><BriefcaseBusiness size={20} strokeWidth={2} /></div> )}
                                                                                           {isResume && (<div className=' p-2 bg-amber-400/25 text-amber-400/75 rounded-lg  '><FileText size={20} strokeWidth={2}/></div>)}
                                                                                           {isProfil && (<div className=' p-2 bg-cyan-400/25 text-cyan-400/75 rounded-lg  '><User size={20} strokeWidth={2} /></div>)}
                                                                                           {isXP && (<div className=' p-2 bg-slate-400/25 text-slate-400/75 rounded-lg  '><Briefcase size={20} strokeWidth={2} /></div>)}
-                                                                                          {isEduc && (<div className=' p-2 bg-krono-50/25 textcyan-400/75 rounded-lg  '><GraduationCap size={20} strokeWidth={2} /></div>)}
+                                                                                          {isEduc && (<div className=' p-2 bg-krono-violet-500/25 textcyan-400/75 rounded-lg  '><GraduationCap size={20} strokeWidth={2} /></div>)}
                                                                                           {isSkill && (<div className=' p-2 bg-lime-400/25 text-lime-400/75 rounded-lg  '><Wrench size={20} strokeWidth={2} /></div>)}
                                                                                           {isAw && (<div className=' p-2 bg-amber-400/25 text-amber-400/75 rounded-lg  '><Award size={20} strokeWidth={2} /></div>)}
-                                                                                          {isPrj && (<div className=' p-2 bg-krono-200/25 text-krono-200/75 rounded-lg  '><FolderOpen size={20} strokeWidth={2} /></div>)}
-                                                                                          {isInt && (<div className=' p-2 bg-krono-400/25 rounded-lg  '><Heart size={20} strokeWidth={2} className=' ' /></div>)}
-                                                                                          {isLang && (<div className=' p-2 bg-krono-500/25 text-amber-400/55 rounded-lg  '><Speech size={20} strokeWidth={2} /></div>)}
+                                                                                          {isPrj && (<div className=' p-2 bg-krono-emerald-500/25 text-krono-emerald-500/75 rounded-lg  '><FolderOpen size={20} strokeWidth={2} /></div>)}
+                                                                                          {isInt && (<div className=' p-2 bg-krono-red-500/25 rounded-lg  '><Heart size={20} strokeWidth={2} className=' ' /></div>)}
+                                                                                          {isLang && (<div className=' p-2 bg-krono-red-900/25 text-amber-400/55 rounded-lg  '><Speech size={20} strokeWidth={2} /></div>)}
                                                                                           {isApp && (<div className=" p-2 bg-amber-200/30 text-amber-200/80 rounded-lg cursor-pointer button " ><Feather size={20} strokeWidth={2} /></div>)}
-                                                                                          {isSpace && (<div className=' p-2 bg-krono-200/25 text-krono-200/75 rounded-lg  '><Drama size={22} strokeWidth={2} /></div>)}
-                                                                                          {isEng && (<div className=' p-2 bg-krono-250/25 text-cyan-400/90 rounded-lg  '><Handshake size={22} strokeWidth={2} /></div>)}
+                                                                                          {isSpace && (<div className=' p-2 bg-krono-emerald-500/25 text-krono-emerald-500/75 rounded-lg  '><Drama size={22} strokeWidth={2} /></div>)}
+                                                                                          {isEng && (<div className=' p-2 bg-krono-blue-500/25 text-cyan-400/90 rounded-lg  '><Handshake size={22} strokeWidth={2} /></div>)}
                                                                                           {isRef && (<div className=' p-2 bg-fuchsia-300/25 text-fuchsia-400/90 rounded-lg  '><NetworkGrow size={22} strokeWidth={2} /></div>)}
 
                                                                                           <div className=' font-medium ' >
@@ -2050,7 +2050,7 @@ const page = () => {
                                                                                           
                                                                                      <div className=' flex flex-row justify-center items-center gap-1.5 ' >
                                                                                           {/* <Calendar size={16} strokeWidth={1.5} /> */}
-                                                                                          <div className=' flex flex-row justify-center items-center gap-1 text-[12px] text-krono-0/60 font-normal ' >
+                                                                                          <div className=' flex flex-row justify-center items-center gap-1 text-[12px] text-krono-white/60 font-normal ' >
                                                                                                {isSpace 
                                                                                                     ? formatDate(new Date(act?.updated_at), new Date(act?.last_opening), undefined, undefined, "Visité le : ") 
                                                                                                     : formatDate(new Date(act?.created_at), new Date(act?.updated_at), undefined, "créé le ", "modifié le : ")
@@ -2074,7 +2074,7 @@ const page = () => {
                                                   </Modal>
                                              </div> 
                                         
-                                             <div className=' w-full flex flex-col justify-start items-center gap-3 p-1.5 bgkrono-700/50border-[1.3px]border-krono-700 rounded-lg ' >
+                                             <div className=' w-full flex flex-col justify-start items-center gap-3 p-1.5 bgkrono-700/50border-[1.3px]border-krono-navy-700 rounded-lg ' >
                                                   {!loading && activities.length > 0 
                                                        ? activities.slice(0, 6).map((act, i) => {
                                                             const isPortfolio:boolean = act?.type === "portfolio";
@@ -2093,21 +2093,21 @@ const page = () => {
                                                             const isRef:boolean = act.type === "reference" ? true : false;
                                                             
                                                             return (
-                                                                 <div key={`${act?.created_at}_${i}`} className=' w-full flex flex-row justify-between items-center gap-3 p-1 bg-krono-700/50 border-[1.3px] border-krono-700 rounded-lg ' >
+                                                                 <div key={`${act?.created_at}_${i}`} className=' w-full flex flex-row justify-between items-center gap-3 p-1 bg-krono-navy-700/50 border-[1.3px] border-krono-navy-700 rounded-lg ' >
                                                                       <div className=' flex flex-row justify-center items-center gap-2 text-[13px] ' >
-                                                                           {isPortfolio && (<div className=' p-2 bg-krono-50/25 text-krono-50/75 rounded-lg  '><BriefcaseBusiness size={20} strokeWidth={2} /></div>)}
+                                                                           {isPortfolio && (<div className=' p-2 bg-krono-violet-500/25 text-krono-violet-500/75 rounded-lg  '><BriefcaseBusiness size={20} strokeWidth={2} /></div>)}
                                                                            {isResume && (<div className=' p-2 bg-amber-400/25 text-amber-400/75 rounded-lg  '><FileText size={20} strokeWidth={2}/></div>)}
                                                                            {isProfil && (<div className=' p-2 bg-cyan-400/25 text-cyan-400/75 rounded-lg  '><User size={20} strokeWidth={2} /></div>)}
                                                                            {isXP && (<div className=' p-2 bg-slate-400/25 text-slate-400/75 rounded-lg  '><Briefcase size={20} strokeWidth={2} /></div>)}
-                                                                           {isEduc && (<div className=' p-2 bg-krono-50/20 textcyan-400/75 rounded-lg  '><GraduationCap size={20} strokeWidth={2} /></div>)}
+                                                                           {isEduc && (<div className=' p-2 bg-krono-violet-500/20 textcyan-400/75 rounded-lg  '><GraduationCap size={20} strokeWidth={2} /></div>)}
                                                                            {isSkill && (<div className=' p-2 bg-lime-400/25 text-lime-400/75 rounded-lg  '><Wrench size={20} strokeWidth={2} /></div>)}
                                                                            {isAw && (<div className=' p-2 bg-amber-400/25 text-amber-400/75 rounded-lg  '><Award size={20} strokeWidth={2} /></div>)}
-                                                                           {isPrj && (<div className=' p-2 bg-krono-200/25 text-krono-200/75 rounded-lg  '><FolderOpen size={20} strokeWidth={2} /></div>)}
-                                                                           {isInt && (<div className=' p-2 bg-krono-400/25 rounded-lg  '><Heart size={20} strokeWidth={2} className=' ' /></div>)}
-                                                                           {isLang && (<div className=' p-2 bg-krono-500/25 text-amber-400/55 rounded-lg  '><Speech size={20} strokeWidth={2} /></div>)}
+                                                                           {isPrj && (<div className=' p-2 bg-krono-emerald-500/25 text-krono-emerald-500/75 rounded-lg  '><FolderOpen size={20} strokeWidth={2} /></div>)}
+                                                                           {isInt && (<div className=' p-2 bg-krono-red-500/25 rounded-lg  '><Heart size={20} strokeWidth={2} className=' ' /></div>)}
+                                                                           {isLang && (<div className=' p-2 bg-krono-red-900/25 text-amber-400/55 rounded-lg  '><Speech size={20} strokeWidth={2} /></div>)}
                                                                            {isApp && (<div className=" p-2 bg-amber-200/30 text-amber-200/80 rounded-lg cursor-pointer button " ><Feather size={20} strokeWidth={2} /></div>)}
-                                                                           {isSpace && (<div className=' p-2 bg-krono-200/25 text-krono-200/75 rounded-lg  '><Drama size={22} strokeWidth={2} /></div>)}
-                                                                           {isEng && (<div className=' p-2 bg-krono-250/25 text-cyan-400/90 rounded-lg  '><Handshake size={22} strokeWidth={2} /></div>)}
+                                                                           {isSpace && (<div className=' p-2 bg-krono-emerald-500/25 text-krono-emerald-500/75 rounded-lg  '><Drama size={22} strokeWidth={2} /></div>)}
+                                                                           {isEng && (<div className=' p-2 bg-krono-blue-500/25 text-cyan-400/90 rounded-lg  '><Handshake size={22} strokeWidth={2} /></div>)}
                                                                            {isRef && (<div className=' p-2 bg-fuchsia-300/25 text-fuchsia-400/90 rounded-lg  '><NetworkGrow size={22} strokeWidth={2} /></div>)}
                                                                            
                                                                            <div className=' font-normal ' >
@@ -2132,7 +2132,7 @@ const page = () => {
                                                                            
                                                                       <div className=' flex flex-row justify-center items-center gap-1.5 ' >
                                                                            {/* <Calendar size={16} strokeWidth={1.5} /> */}
-                                                                           <div className=' flex flex-row justify-center items-center gap-1 text-[12px] text-krono-0/60 font-normal ' >
+                                                                           <div className=' flex flex-row justify-center items-center gap-1 text-[12px] text-krono-white/60 font-normal ' >
                                                                                 {isSpace 
                                                                                      ? formatDate(new Date(act?.updated_at), new Date(act?.last_opening), undefined, undefined, "Visité le : ") 
                                                                                      : formatDate(new Date(act?.created_at), new Date(act?.updated_at), undefined, "créé le ", "modifié le : ")
@@ -2151,7 +2151,7 @@ const page = () => {
                                              </div>
                                         </div>
 
-                                        <div className=' w-full hfull md:max-h-[26rem] max-h-[30rem] flex flex-col justify-between items-center gap-2.5 p-1.5 bg-krono-700/50 border-[1.3px] border-krono-700 rounded-lg ' >
+                                        <div className=' w-full hfull md:max-h-[26rem] max-h-[30rem] flex flex-col justify-between items-center gap-2.5 p-1.5 bg-krono-navy-700/50 border-[1.3px] border-krono-navy-700 rounded-lg ' >
                                              <div className=' w-full flex flex-row justify-start items-center gap-2 text-[15px] uppercase tracking-wider ' >
                                                   <div className=' bg-cyan-400/50 text-amber-400 cyan-400 backdrop-blur-[2px] p-2 rounded-lg ' >
                                                        <Sparkles size={18} strokeWidth={1.5} className=" fill-current " />
@@ -2160,7 +2160,7 @@ const page = () => {
                                              </div>
 
                                              <div className=" shrink-0 relative w-full flex flex-wrap gap-2 justify-start items-center backdrop-blur-[2px] overflow-hidden rounded-2xl p-1.75 " >
-                                                  <button type="button" className={` relative rounded-lg text-[14px] p-1 backdrop-blur-[1px] button cursor-pointer border[1.3px] ${recommendationTag === "all" || recommendationTag === "" ? " bg-cyan-400/45 font-semibold " : " bg-krono-700/70 "} `}
+                                                  <button type="button" className={` relative rounded-lg text-[14px] p-1 backdrop-blur-[1px] button cursor-pointer border[1.3px] ${recommendationTag === "all" || recommendationTag === "" ? " bg-cyan-400/45 font-semibold " : " bg-krono-navy-700/70 "} `}
                                                        onClick={()=>{
                                                             setRecommendationTag("all");
                                                             setTagedAiRecommendation(aiRecommendation)
@@ -2172,7 +2172,7 @@ const page = () => {
                                                   >
                                                        Toutes
                                                   </button>                         
-                                                  <button type="button" className={` relative rounded-lg text-[14px] p-1 bgkrono-700/65 backdrop-blur-[1px] button cursor-pointer border[1.3px] ${recommendationTag === "high" ? " bg-cyan-400/45 font-semibold" : "bg-krono-700/70 "} `}
+                                                  <button type="button" className={` relative rounded-lg text-[14px] p-1 bgkrono-700/65 backdrop-blur-[1px] button cursor-pointer border[1.3px] ${recommendationTag === "high" ? " bg-cyan-400/45 font-semibold" : "bg-krono-navy-700/70 "} `}
                                                        onClick={()=>{
                                                             setRecommendationTag("high");
                                                             handleRecommendationsSearch("high")
@@ -2183,11 +2183,11 @@ const page = () => {
                                                        }
                                                   >
                                                        <div className=" text-red-300 " >Urgentes</div>
-                                                       <div className={` absolute -top-2 -right-1 w-6 h-6 flex justify-center items-center rounded-full p-0.5 font-bricolage_grotesque text-[18px] ${recommendationTag === "high" ? "bg-krono-700/70 " : "bg-cyan-400/45"}  `} >
+                                                       <div className={` absolute -top-2 -right-1 w-6 h-6 flex justify-center items-center rounded-full p-0.5 font-bricolage_grotesque text-[18px] ${recommendationTag === "high" ? "bg-krono-navy-700/70 " : "bg-cyan-400/45"}  `} >
                                                             {projects.length}
                                                        </div>
                                                   </button>
-                                                  <button type="button" className={` relative rounded-lg text-[14px] p-1 bgkrono-700/65 backdrop-blur-[1px] button cursor-pointer border[1.3px] ${recommendationTag === "medium" ? " bg-cyan-400/45 font-semibold" : "bg-krono-700/70 "} `}
+                                                  <button type="button" className={` relative rounded-lg text-[14px] p-1 bgkrono-700/65 backdrop-blur-[1px] button cursor-pointer border[1.3px] ${recommendationTag === "medium" ? " bg-cyan-400/45 font-semibold" : "bg-krono-navy-700/70 "} `}
                                                        onClick={()=>{
                                                             setRecommendationTag("medium");
                                                             handleRecommendationsSearch("medium")
@@ -2197,12 +2197,12 @@ const page = () => {
                                                             loading ? {pointerEvents: 'none', opacity: 0.5} : {}
                                                        }
                                                   >
-                                                       <div className=" text-krono-100 " >Moyennes </div>
-                                                       <div className={` absolute -top-2 -right-1 w-6 h-6 flex justify-center items-center rounded-full p-0.5 font-bricolage_grotesque text-[18px] ${recommendationTag === "medium" ? "bg-krono-700/70 " : "bg-cyan-400/45"} `} >
+                                                       <div className=" text-krono-amber-400 " >Moyennes </div>
+                                                       <div className={` absolute -top-2 -right-1 w-6 h-6 flex justify-center items-center rounded-full p-0.5 font-bricolage_grotesque text-[18px] ${recommendationTag === "medium" ? "bg-krono-navy-700/70 " : "bg-cyan-400/45"} `} >
                                                             {existingXPs.length}
                                                        </div>
                                                   </button>
-                                                  <button type="button" className={` relative rounded-lg text-[14px] p-1 bgkrono-700/65 backdrop-blur-[1px] button cursor-pointer border[1.3px] ${recommendationTag === "low" ? " bg-cyan-400/45 font-semibold" : "bg-krono-700/70 "} `}
+                                                  <button type="button" className={` relative rounded-lg text-[14px] p-1 bgkrono-700/65 backdrop-blur-[1px] button cursor-pointer border[1.3px] ${recommendationTag === "low" ? " bg-cyan-400/45 font-semibold" : "bg-krono-navy-700/70 "} `}
                                                        onClick={()=>{
                                                             setRecommendationTag("low");
                                                             handleRecommendationsSearch("low");
@@ -2213,19 +2213,19 @@ const page = () => {
                                                        }
                                                   >
                                                        <div className=" text-green-300/80 " >Éditoriales</div>
-                                                       <div className={` absolute -top-2 -right-1 w-6 h-6 flex justify-center items-center rounded-full p-0.5 font-bricolage_grotesque text-[18px] ${recommendationTag === "low" ? "bg-krono-700/70 " : "bg-cyan-400/45"} `} >
+                                                       <div className={` absolute -top-2 -right-1 w-6 h-6 flex justify-center items-center rounded-full p-0.5 font-bricolage_grotesque text-[18px] ${recommendationTag === "low" ? "bg-krono-navy-700/70 " : "bg-cyan-400/45"} `} >
                                                             {existingXPs.length}
                                                        </div>
                                                   </button>
 
                                                   <div className={` w-full flex justify-between items-center gap-2 text-[15px] text-cyan-400/90 font-normal text-end tracking-wider `} >
-                                                       <Filling value={totalApplied || 2} minValue={1} maxValue={aiRecommendation.length || 5} metric="quotient" duration={2000} className="bg-cyan-400/80" trackClassName="bg-krono-700/80" />
+                                                       <Filling value={totalApplied || 2} minValue={1} maxValue={aiRecommendation.length || 5} metric="quotient" duration={2000} className="bg-cyan-400/80" trackClassName="bg-krono-navy-700/80" />
                                                        <span>accomplies</span>
                                                   </div>
                                              </div>
 
                                              <div className=" w-full md:max-h-[22rem] max-h-[26rem] flex flex-col justify-start items-center gap-3 p-1 overflow-auto scroll-auto snap-y snap-mandatory " >                                             
-                                                  {/* <div className=" shrink-0 group/apply relative w-full flex flex-col justify-start items-center gap-1 p-1.5 rounded-xl bg-krono-700/50 border-[1.3px] border-krono-700 hover:-translate-y-1 transition-all duration-300 ease overflow-hidden isolate " 
+                                                  {/* <div className=" shrink-0 group/apply relative w-full flex flex-col justify-start items-center gap-1 p-1.5 rounded-xl bg-krono-navy-700/50 border-[1.3px] border-krono-navy-700 hover:-translate-y-1 transition-all duration-300 ease overflow-hidden isolate " 
                                                        onMouseEnter={(e)=>{
                                                             const overlay = e.currentTarget.childNodes[4] as HTMLElement;
                                                             overlay?.classList.remove("hidden");
@@ -2261,7 +2261,7 @@ const page = () => {
                                                   >
                                                        <div className=" w-full flex items-center justify-between gap-4 overflow-hidden z-10 " >
                                                             <div className={` wfull flex justify-start items-center gap-2 text-start text-[13px] `}>
-                                                                 <div className={` group-hover/apply:scale-105 p-1 text-krono-100 bg-amber-400/25 rounded-lg transition-all duration-300 ease `}>
+                                                                 <div className={` group-hover/apply:scale-105 p-1 text-krono-amber-400 bg-amber-400/25 rounded-lg transition-all duration-300 ease `}>
                                                                       <TrendingUp size={20} strokeWidth={1.75} className=' ' />
                                                                  </div>
 
@@ -2274,17 +2274,17 @@ const page = () => {
                                                        </div>
 
                                                        <div className=" w-full flex flex-col justify-start items-start z-10 " >
-                                                            <div className={` text-[14px] text-start text-krono-600/80 `} >
+                                                            <div className={` text-[14px] text-start text-krono-gray-500/80 `} >
                                                                  Augmenter la confiance des visiteurs avec une présence multi-canal cohérente.
                                                             </div>
                                                        </div>
                                                        
-                                                       <div className={` hidden absolute top-1 right-4 justify-center items-center gap-2 text-[12px] textnowrap backdrop-blur-[3px] bg-krono-200/40 py-0.5 px-1.5 rounded-2xl shadow-xl z-10 `}>
+                                                       <div className={` hidden absolute top-1 right-4 justify-center items-center gap-2 text-[12px] textnowrap backdrop-blur-[3px] bg-krono-emerald-500/40 py-0.5 px-1.5 rounded-2xl shadow-xl z-10 `}>
                                                             impact +++
                                                        </div>
                                                        
                                                        <button type="button"
-                                                            className={` hidden absolute bottom-0.5 right-4 justify-center items-center gap-2 py-1 px-1.5 backdrop-blur-[3px] rounded-xl text-[14px] text-center hover:text-krono-100 active:text-krono-100 font-medium active:translate-y-1 duration-200 ease cursor-pointer z-10 `}
+                                                            className={` hidden absolute bottom-0.5 right-4 justify-center items-center gap-2 py-1 px-1.5 backdrop-blur-[3px] rounded-xl text-[14px] text-center hover:text-krono-amber-400 active:text-krono-amber-400 font-medium active:translate-y-1 duration-200 ease cursor-pointer z-10 `}
                                                        >
                                                             Appliquer <ArrowRight size={18} strokeWidth={2} />
                                                        </button>
@@ -2312,16 +2312,16 @@ const page = () => {
                                              </div>
                                         </div>
 
-                                        {/* <div className=' w-full flex flex-col justify-between items-center gap-4 p-2 bg-krono-700/45 border-[1.3px] border-krono-700 rounded-lg ' >
+                                        {/* <div className=' w-full flex flex-col justify-between items-center gap-4 p-2 bg-krono-navy-700/45 border-[1.3px] border-krono-navy-700 rounded-lg ' >
                                              <div className='flex flex-row justify-start items-center gap-2 text-[16px] uppercase tracking-wider ' >
-                                                  <div className=' bg-krono-350/25 text-krono-350/75 p-2 rounded-lg ' >
+                                                  <div className=' bg-krono-rose-500/25 text-krono-rose-500/75 p-2 rounded-lg ' >
                                                        <Zap size={18} strokeWidth={2} />
                                                   </div>
                                                   <div>Publication</div> 
                                              </div>
 
                                              <div className=' w-full gridgrid-cols-2 flex flex-row justify-center gap-3 ' >
-                                                  <div className=' w-[40%] flex flex-col gap-2 p-1.5 bg-krono-700/50 border-[1.3px] border-krono-700/90 rounded-lg p-1 ' >
+                                                  <div className=' w-[40%] flex flex-col gap-2 p-1.5 bg-krono-navy-700/50 border-[1.3px] border-krono-navy-700/90 rounded-lg p-1 ' >
                                                        <div className=' w-full flex gap-3 ' >
                                                             <div className=' p-1 bg-transparent backdrop-blur-xs ' >
                                                                  <BriefcaseBusiness size={16} strokeWidth={2} />
@@ -2330,10 +2330,10 @@ const page = () => {
                                                        </div>
                                                        {portfolio?.title 
                                                             ? portfolio?.is_published
-                                                                 ?    <div className={` w-25 flex justify-center items-center gap-3 px-2 pb-0.75 rounded-2xl font-medium bg-krono-200/25 border-krono-200/65 text-krono-200/85 border-[1.3px] `} >
+                                                                 ?    <div className={` w-25 flex justify-center items-center gap-3 px-2 pb-0.75 rounded-2xl font-medium bg-krono-emerald-500/25 border-krono-emerald-500/65 text-krono-emerald-500/85 border-[1.3px] `} >
                                                                            <div className={` isolate relative`}>
-                                                                                <span className={` absolute top-[40%] translate-y-[-40%] left-[40%] translate-x-[-40%] w-1.5 h-1.5 rounded-full transition-all duration-600 ease animate-pulse z-0 bg-krono-200/80`} />
-                                                                                <span className={` absolute top-[40%] translate-y-[-40%] left-[40%] translate-x-[-40%] w-2.5 h-2.5 rounded-full transition-all duration-600 ease animate-ping z-10 bg-krono-200/80`} />
+                                                                                <span className={` absolute top-[40%] translate-y-[-40%] left-[40%] translate-x-[-40%] w-1.5 h-1.5 rounded-full transition-all duration-600 ease animate-pulse z-0 bg-krono-emerald-500/80`} />
+                                                                                <span className={` absolute top-[40%] translate-y-[-40%] left-[40%] translate-x-[-40%] w-2.5 h-2.5 rounded-full transition-all duration-600 ease animate-ping z-10 bg-krono-emerald-500/80`} />
                                                                            </div>
                                                                            <span>Publié</span>
                                                                       </div>
@@ -2354,7 +2354,7 @@ const page = () => {
                                                        }
                                                   </div>
 
-                                                  <div className=' w-[40%] flex flex-col gap-2 p-1.5 bg-krono-700/50 border-[1.3px] border-krono-700/90 rounded-lg p-1 ' >
+                                                  <div className=' w-[40%] flex flex-col gap-2 p-1.5 bg-krono-navy-700/50 border-[1.3px] border-krono-navy-700/90 rounded-lg p-1 ' >
                                                        <div className=' w-full flex gap-3 ' >
                                                             <div className=' p-1 bg-transparent backdrop-blur-xs ' >
                                                                  <FileText size={16} strokeWidth={2} />
@@ -2363,10 +2363,10 @@ const page = () => {
                                                        </div>
                                                        {resume?.title 
                                                             ? resume?.is_published
-                                                                 ?    <div className={` w-25 flex justify-center items-center gap-3 px-2 pb-0.75 rounded-2xl font-medium bg-krono-200/25 border-krono-200/65 text-krono-200/85 border-[1.3px] `} >
+                                                                 ?    <div className={` w-25 flex justify-center items-center gap-3 px-2 pb-0.75 rounded-2xl font-medium bg-krono-emerald-500/25 border-krono-emerald-500/65 text-krono-emerald-500/85 border-[1.3px] `} >
                                                                            <div className={` isolate relative`}>
-                                                                                <span className={` absolute top-[40%] translate-y-[-40%] left-[40%] translate-x-[-40%] w-1.5 h-1.5 rounded-full transition-all duration-600 ease animate-pulse z-0 bg-krono-200/80`} />
-                                                                                <span className={` absolute top-[40%] translate-y-[-40%] left-[40%] translate-x-[-40%] w-2.5 h-2.5 rounded-full transition-all duration-600 ease animate-ping z-10 bg-krono-200/80`} />
+                                                                                <span className={` absolute top-[40%] translate-y-[-40%] left-[40%] translate-x-[-40%] w-1.5 h-1.5 rounded-full transition-all duration-600 ease animate-pulse z-0 bg-krono-emerald-500/80`} />
+                                                                                <span className={` absolute top-[40%] translate-y-[-40%] left-[40%] translate-x-[-40%] w-2.5 h-2.5 rounded-full transition-all duration-600 ease animate-ping z-10 bg-krono-emerald-500/80`} />
                                                                            </div>
                                                                            <span>Publié</span>
                                                                       </div>
@@ -2389,7 +2389,7 @@ const page = () => {
                                              </div>
                                         </div>  */}
 
-                                        <div className=' min-[880px]:col-span-2 w-full flex flex-col justify-start items-start gap-4 p-1.5 bg-krono-700/50 border-[1.3px] border-krono-700 rounded-lg ' >
+                                        <div className=' min-[880px]:col-span-2 w-full flex flex-col justify-start items-start gap-4 p-1.5 bg-krono-navy-700/50 border-[1.3px] border-krono-navy-700 rounded-lg ' >
                                              <div className='flex flex-row justify-start items-center gap-2 text-[14px] uppercase tracking-wider ' >
                                                   <div className=' p-2 rounded-lg bg-teal-400/25 text-teal-500/85 ' >
                                                        <Pencil size={18} strokeWidth={2} />
@@ -2398,7 +2398,7 @@ const page = () => {
                                              </div>
                                              
                                              <div className=' w-full grid grid-cols-1 min-[900px]:grid-cols-3 min-[485px]:max-[900px]:grid-cols-2 justify-start items-start gap-3 p-2 ' >
-                                                  <div className=' w[18vw] max-md:w-full flex flex-row justify-between items-center gap-3 text-[14px] bg-krono-700/50 border-[1.3px] border-krono-700/90 rounded-lg p-1 ' >
+                                                  <div className=' w[18vw] max-md:w-full flex flex-row justify-between items-center gap-3 text-[14px] bg-krono-navy-700/50 border-[1.3px] border-krono-navy-700/90 rounded-lg p-1 ' >
                                                        <div className='flex flex-row justify-start items-center gap-1' >
                                                             <div className=' p-1 bgamber-400/25 text-amber-400/75 rounded-lg  '>
                                                                  <FileText size={18} strokeWidth={1.5}/>
@@ -2408,9 +2408,9 @@ const page = () => {
 
                                                        {resume?.title 
                                                             ? (
-                                                                 <div className={` w-22 flex justify-center items-center gap-3 px-2 py-0.5 rounded-2xl font-medium ${resume?.is_published ? "bg-krono-200/25 border-krono-200/65 text-krono-200/85" : "bg-amber-400/20 border-amber-400/80 text-amber-400/80"} border-[1.3px] `} >
-                                                                      <div className={` w-2.5 h-2.5 flex justify-center items-center isolate relative rounded-full ${resume?.is_published ? "bg-krono-200/80" : "bg-amber-400/80"} transition-all duration-600 `}>
-                                                                           <span className={` w-2.5 h-2.5 rounded-full transition-all duration-600 ease animate-ping z-10 ${resume?.is_published ? "bg-krono-200/80" : "bg-amber-400/80"}`} />
+                                                                 <div className={` w-22 flex justify-center items-center gap-3 px-2 py-0.5 rounded-2xl font-medium ${resume?.is_published ? "bg-krono-emerald-500/25 border-krono-emerald-500/65 text-krono-emerald-500/85" : "bg-amber-400/20 border-amber-400/80 text-amber-400/80"} border-[1.3px] `} >
+                                                                      <div className={` w-2.5 h-2.5 flex justify-center items-center isolate relative rounded-full ${resume?.is_published ? "bg-krono-emerald-500/80" : "bg-amber-400/80"} transition-all duration-600 `}>
+                                                                           <span className={` w-2.5 h-2.5 rounded-full transition-all duration-600 ease animate-ping z-10 ${resume?.is_published ? "bg-krono-emerald-500/80" : "bg-amber-400/80"}`} />
                                                                       </div>
                                                                       <span>{resume?.is_published ? "Publié" : "Brouillon"}</span>
                                                                  </div>
@@ -2427,9 +2427,9 @@ const page = () => {
                                                        {/* <div className=' font-bold text-[16px] ' >{resume?.title !== undefined ? 1 : 0}</div> */}
                                                   </div>
 
-                                                  <div className=' w[18vw] max-md:w-full flex flex-row justify-between items-center gap-3 text-[14px] bg-krono-700/50 border-[1.3px] border-krono-700/90 rounded-lg p-1 ' >
+                                                  <div className=' w[18vw] max-md:w-full flex flex-row justify-between items-center gap-3 text-[14px] bg-krono-navy-700/50 border-[1.3px] border-krono-navy-700/90 rounded-lg p-1 ' >
                                                        <div className='flex flex-row justify-start items-center gap-1' >
-                                                            <div className=' p-1 bgkrono-50/25 text-krono-50/75 rounded-lg  '>
+                                                            <div className=' p-1 bgkrono-50/25 text-krono-violet-500/75 rounded-lg  '>
                                                                  <BriefcaseBusiness size={18} strokeWidth={1.5} />
                                                             </div>
                                                             <div>Portfolios:</div>
@@ -2437,9 +2437,9 @@ const page = () => {
 
                                                        {portfolio?.title 
                                                             ? (
-                                                                 <div className={` w-22 flex justify-center items-center gap-3 px-2 py-0.5 rounded-2xl font-medium ${portfolio?.is_published ? "bg-krono-200/25 border-krono-200/65 text-krono-200/85" : "bg-amber-400/20 border-amber-400/80 text-amber-400/80"} border-[1.3px] `} >
-                                                                      <div className={` w-2.5 h-2.5 flex justify-center items-center isolate relative rounded-full ${portfolio?.is_published ? "bg-krono-200/80" : "bg-amber-400/80"} transition-all duration-600 `}>
-                                                                           <span className={` w-2.5 h-2.5 rounded-full transition-all duration-600 ease animate-ping z-10 ${portfolio?.is_published ? "bg-krono-200/80" : "bg-amber-400/80"}`} />
+                                                                 <div className={` w-22 flex justify-center items-center gap-3 px-2 py-0.5 rounded-2xl font-medium ${portfolio?.is_published ? "bg-krono-emerald-500/25 border-krono-emerald-500/65 text-krono-emerald-500/85" : "bg-amber-400/20 border-amber-400/80 text-amber-400/80"} border-[1.3px] `} >
+                                                                      <div className={` w-2.5 h-2.5 flex justify-center items-center isolate relative rounded-full ${portfolio?.is_published ? "bg-krono-emerald-500/80" : "bg-amber-400/80"} transition-all duration-600 `}>
+                                                                           <span className={` w-2.5 h-2.5 rounded-full transition-all duration-600 ease animate-ping z-10 ${portfolio?.is_published ? "bg-krono-emerald-500/80" : "bg-amber-400/80"}`} />
                                                                       </div>
                                                                       <span>{portfolio?.is_published ? "Publié" : "Brouillon"}</span>
                                                                  </div>
@@ -2456,9 +2456,9 @@ const page = () => {
                                                        {/* <div className=' font-bold text-[16px] ' >{portfolio?.title !== undefined ? 1 : 0}</div> */}
                                                   </div>
 
-                                                  <div className=' w[18vw] max-md:w-full flex flex-row justify-between items-center gap-3 text-[14px] bg-krono-700/50 border-[1.3px] border-krono-700/90 rounded-lg p-1 ' >
+                                                  <div className=' w[18vw] max-md:w-full flex flex-row justify-between items-center gap-3 text-[14px] bg-krono-navy-700/50 border-[1.3px] border-krono-navy-700/90 rounded-lg p-1 ' >
                                                        <div className='flex flex-row justify-start items-center gap-1' >
-                                                            <div className=' p-2 text-krono-200/75  '>
+                                                            <div className=' p-2 text-krono-emerald-500/75  '>
                                                                  <FolderOpen size={16} strokeWidth={2} />
                                                             </div>
                                                             <div>Projets:</div>
@@ -2467,7 +2467,7 @@ const page = () => {
                                                        <div className=' font-medium text-[20px] ' >{projects.length}</div>
                                                   </div>
 
-                                                  <div className=' w[18vw] max-md:w-full flex flex-row justify-between items-center gap-3 text-[14px] bg-krono-700/50 border-[1.3px] border-krono-700/90 rounded-lg p-1 ' >
+                                                  <div className=' w[18vw] max-md:w-full flex flex-row justify-between items-center gap-3 text-[14px] bg-krono-navy-700/50 border-[1.3px] border-krono-navy-700/90 rounded-lg p-1 ' >
                                                        <div className='flex flex-row justify-start items-center gap-1' >
                                                             <div className=' p1 bgblue-500/25 text-lime-400/75 textblue-400/75 rounded-lg  '>
                                                                  <Wrench size={18} strokeWidth={1.5} />
@@ -2478,9 +2478,9 @@ const page = () => {
                                                        <div className=' font-medium text-[20px] ' >{existingSkills.length}</div>
                                                   </div>
 
-                                                  <div className=' w[18vw] max-md:w-full flex flex-row justify-between items-center gap-3 text-[14px] bg-krono-700/50 border-[1.3px] border-krono-700/90 rounded-lg p-1 ' >
+                                                  <div className=' w[18vw] max-md:w-full flex flex-row justify-between items-center gap-3 text-[14px] bg-krono-navy-700/50 border-[1.3px] border-krono-navy-700/90 rounded-lg p-1 ' >
                                                        <div className='flex flex-row justify-start items-center gap-1' >
-                                                            <div className=' p1 text-krono-200/70 bgkrono-200/20 rounded-lg  '>
+                                                            <div className=' p1 text-krono-emerald-500/70 bgkrono-200/20 rounded-lg  '>
                                                                  <Activity size={18} strokeWidth={1.5} />
                                                             </div>
                                                             <div>Experiences:</div>
@@ -2489,7 +2489,7 @@ const page = () => {
                                                        <div className=' font-medium text-[20px] ' >{existingXPs.length}</div>
                                                   </div>
 
-                                                  <div className=' w[18vw] max-md:w-full flex flex-row justify-between items-center gap-3 text-[14px] bg-krono-700/50 border-[1.3px] border-krono-700/90 rounded-lg p-1 ' >
+                                                  <div className=' w[18vw] max-md:w-full flex flex-row justify-between items-center gap-3 text-[14px] bg-krono-navy-700/50 border-[1.3px] border-krono-navy-700/90 rounded-lg p-1 ' >
                                                        <div className='flex flex-row justify-start items-center gap-1' >
                                                             <div className=' p-1 bgcyan-500/25 text-cyan-300 rounded-lg  '>
                                                                  <Award size={18} strokeWidth={1.5} />
@@ -2500,7 +2500,7 @@ const page = () => {
                                                        <div className=' font-medium text-[20px] ' >{existingAwards.length}</div>
                                                   </div>
 
-                                                  <div className=' w[18vw] max-md:w-full flex flex-row justify-between items-center gap-3 text-[14px] bg-krono-700/50 border-[1.3px] border-krono-700/90 rounded-lg p-1 ' >
+                                                  <div className=' w[18vw] max-md:w-full flex flex-row justify-between items-center gap-3 text-[14px] bg-krono-navy-700/50 border-[1.3px] border-krono-navy-700/90 rounded-lg p-1 ' >
                                                        <div className='flex flex-row justify-start items-center gap-1' >
                                                             <div className=' p-1 bgred-500/25 text-amber-300/75 rounded-lg  '>
                                                                  <Speech size={18} strokeWidth={1.5} />
@@ -2511,7 +2511,7 @@ const page = () => {
                                                        <div className=' font-medium text-[20px] ' >{existingLanguages.length || 0}</div>
                                                   </div>
 
-                                                  <div className=' w[18vw] max-md:w-full flex flex-row justify-between items-center gap-3 text-[14px] bg-krono-700/50 border-[1.3px] border-krono-700/90 rounded-lg p-1 ' >
+                                                  <div className=' w[18vw] max-md:w-full flex flex-row justify-between items-center gap-3 text-[14px] bg-krono-navy-700/50 border-[1.3px] border-krono-navy-700/90 rounded-lg p-1 ' >
                                                        <div className='flex flex-row justify-start items-center gap-1' >
                                                             <div className=' p-1 bgred-500/25 text-slate-400/80 rounded-lg  '>
                                                                  <GraduationCap size={18} strokeWidth={1.5} />
@@ -2522,7 +2522,7 @@ const page = () => {
                                                        <div className=' font-medium text-[20px] ' >{existingEducation.length}</div>
                                                   </div>
 
-                                                  <div className=' w[18vw] max-md:w-full flex flex-row justify-between items-center gap-3 text-[14px] bg-krono-700/50 border-[1.3px] border-krono-700/90 rounded-lg p-1 ' >
+                                                  <div className=' w[18vw] max-md:w-full flex flex-row justify-between items-center gap-3 text-[14px] bg-krono-navy-700/50 border-[1.3px] border-krono-navy-700/90 rounded-lg p-1 ' >
                                                        <div className='flex flex-row justify-start items-center gap-1' >
                                                             <div className=' p-1 bgred-500/25 text-amber-200 rounded-lg  '>
                                                                  <Feather size={18} strokeWidth={1.5} />
@@ -2540,172 +2540,19 @@ const page = () => {
                          )}
 
                          {!loading && spaceSection === "creation" && (
-                              <div className=' shrink-0 relative w-full flex flex-col justify-start items-center gap-4 p-3 max-md:p-2 bg-krono-750/60 border-[1.3px] border-krono-700/90 rounded-2xl ' >
+                              <div className=' shrink-0 relative w-full flex flex-col justify-start items-center gap-4 p-3 max-md:p-2 bg-krono-navy-800/60 border-[1.3px] border-krono-navy-700/90 rounded-2xl ' >
                                    <div className=" w-full " >
                                         <div className=" text-[18px] font-medium " >
                                              Création
                                         </div>
-                                        <div className=" text-[14px] text-krono-600/90 " >
+                                        <div className=" text-[14px] text-krono-gray-500/90 " >
                                              Gérer vos documents professionels et vos opportunités
                                         </div>
                                    </div>
                                    
-                                   <div className=' w-full grid grid-cols-2 max-md:grid-cols-1 gap-5 mt-3 text-[14px] ' >
+                                   <div className=' w-full flex flex-col gap-5 mt-3 text-[14px] ' >
                                         
-                                        <div className=' w-full flex flex-col justify-start items-center gap-5 p-1.5 bg-krono-700/50 border-[1.3px] border-krono-700/90 rounded-lg ' >
-                                             <div className=' w-full flex justify-between items-center gap-2 ' >
-                                                  <div className=' flex items-center gap-2 text-[14px] ' >
-                                                       <div className=' p-2 rounded-lg bg-violet-400/25 text-violet-400/75 ' >
-                                                            <BriefcaseBusiness size={20} strokeWidth={1.5} className=' ' />
-                                                       </div>
-                                                       <div className=' uppercase text-start tracking-wider ' >
-                                                            Mon portfolio
-                                                       </div>
-                                                  </div>
-                                             </div>
-                                             
-                                             {portfolio && (JSON.stringify(portfolio) !== JSON.stringify({}) )
-                                                  ?    <div className=' shrink-0 w-82 h-82 max-md:w-full max-md:h-90 max-[960]:md:w-$76 flex flex-col justify-start items-start rounded-xl border-[1.3px]border-krono-700/90 bg-krono-900 overflow-hidden mb-3 ' >
-                                                            <div className=' relative w-full h-[40%] flex flex-col justify-between items-start gap-4 backdrop-blur-sm bg-cyan-400/10 rounded-t-xl p-2 overflow-hidden ' >
-                                                                 <div className={`relative w-full flex justify-end mdleft-[75%] max-mdleft-[73%] `} >
-                                                                      <div className={` flex justify-center items-center gap-1.5 py-1 px-1.5 rounded-2xl text-[14px] border-[1.3px] ${portfolio?.is_published ? "bg-green-500/15 border-green-500/75" : "bg-amber-400/20 border-amber-400/80" } `} >
-                                                                           Public : {portfolio?.is_published 
-                                                                                ? <span className=' text-green-400/85 font-semibold' ><Check size={16} strokeWidth={1.5} /></span> 
-                                                                                : <span className=' text-amber-400/85 font-semibold' ><X size={16} strokeWidth={1.5} /></span>
-                                                                           }
-                                                                      </div>
-                                                                 </div>
-                                                                 
-                                                                 <div className=' border-[1.3px] p-1.5 rounded-lg backdrop-blur-sm border-cyan-400/75 text-cyan-400/75 ' >
-                                                                      <Globe size={18} strokeWidth={2} />
-                                                                 </div>
-                                                                      
-                                                                 <div className="absolute inset-0 h-full w-full bg-[linear-gradient(to_right,#55627034_0.8px,transparent_0.8px),linear-gradient(to_bottom,#55627034_0.8px,transparent_0.8px)] bg-size-[45px_45px] mask[radial-gradient(ellipse_50%_90%_at_50%_50%,#000_88%,transparent_100%)] -z-50"/>
-                                                                 <div className={` absolute -bottom-10 -left-5 w-30 h-30 z-10 rounded-full blur-[15px] opacity0 bg-radial from-cyan-400/28 to-transparent `} />
-                                                                 <div className={` absolute top-1 right-0.5 w-15 h-15 z-10 rounded-full blur-[15px] opacity0 bg-radial from-cyan-400/25 to-transparent `} />
-                                                            </div>
-                    
-                                                            <div className=' w-full flex flex-col justify-start items-start gap-3 p-2 ' >
-                                                                 <div className=' text-[16px] font-medium ' >{portfolio?.title}</div>
-                                                                 <div className=' text-[14px] text-krono-10 ' >{portfolio?.description}</div>
-                    
-                                                                 <div className=' w-full text[14px] flex flex-row flex-wrap gap-2 justify-start items-center ' >
-                                                                      {existingSkills?.length > 0 && existingSkills?.filter(sl => sl?.level ? true : false).slice(0,3).map((s, i)=>(
-                                                                           <div key={`${i}-${s?.id}`}
-                                                                                className=' min-w-8 text-center text-[10px] text-cyan-400/75 p-1.25 rounded-full bg-cyan-400/15 border border-cyan-400/75 '
-                                                                           >
-                                                                                {s?.name}
-                                                                           </div>
-                                                                      ))}
-                                                                      <div className=' minw-8 text-center text-[10px] text-cyan-400/75 p-1.25 rounded-full bg-cyan-400/15 borderborder-cyan-400/75 '>
-                                                                           •••
-                                                                      </div>
-                                                                 </div>
-                    
-                                                                 <div className=' h-[1.3px] w-full bg-krono-700/90 ' />
-                                                            </div>
-
-                                                            <div className=" w-full flex flex-col justify-center items-center gap-4 p-2 " >
-                                                                 <div className=" flex flex-row justify-start items-center gap-3 text-[14px] " >
-                                                                      Complétion: <span className=" text-[16px] font-medium " >{portfolioCompletePercentage(portfolio)}%</span> 
-                                                                      
-                                                                      {portfolioCompletePercentage(portfolio) > 80
-                                                                           ? <span className=" text-krono-200 font-medium " >Excelent! 👍</span>
-                                                                           : portfolioCompletePercentage(portfolio) < 50
-                                                                                ? <span className=" text-amber-400/75 font-medium " >Attention</span>
-                                                                                : <span className=" text-krono-200 font-medium " >C'est bien! </span>
-                                                                      }
-                                                                 </div>
-
-                                                                 <div className=' h-[1.3px] w-full bg-krono-700/90 ' />
-                                                            </div>
-                    
-                                                            <div className=' w-full flex flex-row justify-between items-center gap-4 p-2 ' >
-                                                                 <div className=' flex gap-3 text-krono-10 text-[14px] ' >
-                                                                      <div className=' flex flex-row justify-center items-center gap-2 '>
-                                                                           <Eye size={16} strokeWidth={2} />
-                                                                           <div>{portfolio?.views_count}</div>
-                                                                      </div>
-                                                                      <div className=' flex flex-row justify-center items-center gap-3 '>
-                                                                           <FolderOpen size={16} strokeWidth={2} />
-                                                                           <div>{portfolio.meta_data.projectsId.length}</div>
-                                                                      </div>
-                                                                 </div>
-
-                                                                 <div className=' flex gap-3' >
-                                                                      <button type="button" className=' flex justify-start items-center gap-1 text-[14px] text-center rounded-lg p-1.5 bg-krono-700/35 cursor-pointer hover:border-amber-400/75 border-krono-700/90 border-[1.3px] hover:text-amber-400/75 button disabled:opacity-80 hover:-translate-y-1 transition-all duration-300 '
-                                                                           onClick={()=>{
-                                                                                router.push(`/spaces/${currentSpaceId}/portfolio/${portfolio.id}`)
-                                                                           }}
-                                                                      >
-                                                                           <PencilLine size={18} strokeWidth={1.5} />
-                                                                      </button>
-
-                                                                      <div className=' rounded-lg p-1.5 bg-krono-700/35 border-krono-700/90 border-[1.3px] cursor-pointer hover:-translate-y-1 transition-all duration-300 ease ' >
-                                                                           <ArrowUpRightFromSquare size={18} strokeWidth={1.5} />
-                                                                      </div>
-
-                                                                      <Modal 
-                                                                           buttonClassName=" hover:-translate-y-1 transition-all duration-300 ease"
-                                                                           buttonContent={
-                                                                                <button className=' rounded-lg p-1.5 text-red-400/75 bg-red-400/25 hover:bg-red-400/35 border-[1.3px] border-transparent hover:border-red-400/35 button cursor-pointer '>
-                                                                                     <Trash size={18} strokeWidth={1.5} />
-                                                                                </button>
-                                                                           }
-                                                                           isOpen={openModals[portfolio.id] ?? false}
-                                                                           setIsOpen={(isOpen) => {
-                                                                                setOpenModals(prev => ({...prev, [portfolio.id]: isOpen}));
-                                                                           }}
-                                                                      >
-                                                                           <div className=' w-[40vw] h[75vh] max-md:w-[70vw] max-md:h[60vh] flex flex-col justify-start items-center gap-3 p-4 bg-amber-400/8 bgkrono-950/6 backdrop-blur-sm text-gray-50/90 textkrono-10 border-[1.3px] borderkrono-700/90 border-amber-500/75 rounded-2xl overflow-auto snap-y snap-mandatory'
-                                                                                style={{scrollbarWidth: "none"}}
-                                                                           >
-                                                                                <div className=' text-[18px] text-center '>
-                                                                                     Etes vous sûr de vouloir supprimer votre portfolio<br />
-                                                                                     <span className=' text-amber-400/75 ' > {portfolio.title} </span>?<br />
-                                                                                     {/* <span className=" underlineunderline-offset-2 font-medium " style={{ textDecoration:"underlineoklch(83.275% 0.17151 82.058 / 0.65)", textUnderlineOffset:3 }} >Les projets et compétences liés à ce portfolio seront aussi supprimés.</span><br /> */}
-                                                                                     Cette action est irréversible.
-                                                                                </div>
-                                                       
-                                                                                <div className=' w-full flex flex-row justify-center items-center gap-6 ' >
-                                                                                     <button type='button' className='bg-red-500/15 hover:bg-red-500/20 border-[1.3px] border-transparent hover:border-red-500/75 hover:text-krono-10/90 text-red-400/60 font-semibold p-2 rounded-xl cursor-pointer button '
-                                                                                          onClick={()=>{
-                                                                                               deletePortfolio(portfolio.id);
-                                                                                               // setOpenModals(prev => ({...prev, [portfolio.id]: false}));
-                                                                                          }}
-                                                                                     >
-                                                                                          Oui, supprimer
-                                                                                     </button>
-                                                       
-                                                                                     <button className='bg-amber-500/15 hover:bg-amber-500/25 border-[1.3px] border-transparent hover:border-amber-500/75 text-amber-400/75 hover:text-amber-400/95 font-semibold py-2 px-4 rounded-xl cursor-pointer button '
-                                                                                          onClick={()=>{
-                                                                                               setOpenModals(prev => ({...prev, [portfolio.id]: false}));
-                                                                                          }}
-                                                                                     >
-                                                                                          Non, annuler
-                                                                                     </button>
-                                                                                </div>
-                                                                           </div>                            
-                                                                      </Modal>
-                                                                 </div>
-                                                            </div>
-                                                       </div>
-                                                  
-                                                  :    <div className=" flex flex-col justify-center items-center gap-3 text-[16px] mt-5 " >
-                                                            <span className=" text-3xl font-extralight ">¯\_(ツ)_/¯</span>
-                                                            <span>Rien pour l'instant!</span>
-
-                                                            <Link className=' flex justify-start items-center gap-1 my-3 text-[14px] text-center font-medium bg-krono-50/20 hover:bg-krono-50/25 rounded-lg border border-transparent hover:border-krono-50/85 p-1.5 cursor-pointer button disabled:opacity-80  '
-                                                                 href={`/spaces/${currentSpaceId}/portfolio`}
-                                                                 // disabled={portfolio ? true : false}
-                                                            >
-                                                                 <Plus size={16} strokeWidth={2.5} /> Nouveau
-                                                            </Link>
-                                                       </div>
-                                             }
-                                        </div>
-
-                                        <div className=' w-full flex flex-col justify-start items-center gap-5 p-1.5 bg-krono-700/50 border-[1.3px] border-krono-700/90 rounded-lg ' >
+                                        <div className=' w-full flex flex-col justify-start items-center gap-5 p-1.5 bg-krono-navy-700/50 border-[1.3px] border-krono-navy-700/90 rounded-lg ' >
                                              <div className=' w-full flex justify-between items-center gap-2 ' >
                                                   <div className=' flex items-center gap-2 text-[14px] ' >
                                                        <div className=' p-2 rounded-lg text-cyan-400 bg-cyan-400/25 ' >
@@ -2718,9 +2565,9 @@ const page = () => {
                                              </div>
 
                                              {resume && (JSON.stringify(resume) !== JSON.stringify({}) )
-                                                  ?    <div className=' shrink-0 w-82 h-82 max-md:w-full max-md:h-90 max-[960]:md:w-$76 flex flex-col justify-start items-start rounded-xl bg-krono-900 border-[1.3px]border-krono-700/90 overflow-hidden mb-3 '
+                                                  ?    <div className=' w-full flex flex-col justify-start items-start rounded-xl bg-krono-indigo-900 border-[1.3px] border-krono-navy-700/90 overflow-hidden '
                                                        >
-                                                            <div className=' relative w-full h-[40%] flex flex-col justify-between items-start gap-4 backdrop-blur-sm bg-cyan-400/10 rounded-t-xl p-2 overflow-hidden ' >
+                                                            <div className=' relative w-full h-28 flex flex-col justify-between items-start gap-4 backdrop-blur-sm bg-cyan-400/10 rounded-t-xl p-2 overflow-hidden ' >
                                                                  <div className={`relative w-full flex justify-end mdleft-[75%] max-mdleft-[73%] `} >
                                                                       <div className={` flex justify-center items-center gap-1.5 py-1 px-1.5 rounded-2xl text-[14px] border-[1.3px] ${resume?.is_published ? "bg-green-500/15 border-green-500/75" : "bg-amber-400/20 border-amber-400/80" } `} >
                                                                            Public : {resume?.is_published 
@@ -2741,7 +2588,7 @@ const page = () => {
                     
                                                             <div className=' w-full flex flex-col justify-start items-start gap-3 p-2 ' >
                                                                  <div className=' text-[16px] font-medium ' >{resume?.title}</div>
-                                                                 <div className=' text-[14px] text-krono-10 ' >{resume?.description}</div>
+                                                                 <div className=' text-[14px] text-krono-gray-200 ' >{resume?.description}</div>
                     
                                                                  <div className=' w-full text[14px] flex flex-row flex-wrap gap-2 justify-start items-center ' >
                                                                       {existingSkills?.length > 0 && existingSkills?.slice(0,3).map((s, i)=>(
@@ -2756,7 +2603,7 @@ const page = () => {
                                                                       </div>
                                                                  </div>
                     
-                                                                 <div className=' h-[1.3px] w-full bg-krono-700/90 ' />
+                                                                 <div className=' h-[1.3px] w-full bg-krono-navy-700/90 ' />
                                                             </div>
 
                                                             <div className=" w-full flex flex-col justify-center items-center gap-4 p-2 " >
@@ -2764,18 +2611,18 @@ const page = () => {
                                                                       Complétion: <span className=" text-[16px] font-medium " >{resumeCompletePercentage(resume)}%</span> 
                                                                       
                                                                       {resumeCompletePercentage(resume) > 80
-                                                                           ? <span className=" text-krono-200 font-medium " >Excelent! 👍</span>
+                                                                           ? <span className=" text-krono-emerald-500 font-medium " >Excelent! 👍</span>
                                                                            : resumeCompletePercentage(resume) < 50
                                                                                 ? <span className=" text-amber-400/75 font-medium " >Attention</span>
-                                                                                : <span className=" text-krono-200 font-medium " >C'est bien! </span>
+                                                                                : <span className=" text-krono-emerald-500 font-medium " >C'est bien! </span>
                                                                       }
                                                                  </div>
 
-                                                                 <div className=' h-[1.3px] w-full bg-krono-700/90 ' />
+                                                                 <div className=' h-[1.3px] w-full bg-krono-navy-700/90 ' />
                                                             </div>
                     
                                                             <div className=' w-full flex flex-row justify-between items-center gap-4 p-2 ' >
-                                                                 <div className=' flex gap-3 text-krono-10 text-[14px] ' >
+                                                                 <div className=' flex gap-3 text-krono-gray-200 text-[14px] ' >
                                                                       <div className=' flex flex-row justify-center items-center gap-2 '>
                                                                            <Eye size={16} strokeWidth={2} />
                                                                            <div>{resume?.views_count}</div>
@@ -2787,7 +2634,7 @@ const page = () => {
                                                                  </div>
 
                                                                  <div className=' flex gap-3' >
-                                                                      <button type="button" className=' flex justify-start items-center gap-1 text-[14px] text-center rounded-lg p-1.5 bg-krono-700/35 cursor-pointer hover:border-amber-400/75 border-krono-700/90 border-[1.3px] hover:text-amber-400/75 button disabled:opacity-80 hover:-translate-y-1 transition-all duration-300 ease '
+                                                                      <button type="button" className=' flex justify-start items-center gap-1 text-[14px] text-center rounded-lg p-1.5 bg-krono-navy-700/35 cursor-pointer hover:border-amber-400/75 border-krono-navy-700/90 border-[1.3px] hover:text-amber-400/75 button disabled:opacity-80 hover:-translate-y-1 transition-all duration-300 ease '
                                                                            onClick={()=>{
                                                                                 router.push(`/spaces/${currentSpaceId}/resume/${resume.id}`)
                                                                            }}
@@ -2796,7 +2643,7 @@ const page = () => {
                                                                            <PencilLine size={18} strokeWidth={1.5} />
                                                                       </button>
 
-                                                                      <div className=' rounded-lg p-1.5 bg-krono-700/35 border-krono-700/90 border-[1.3px] cursor-pointer hover:-translate-y-1 transition-all duration-300 ease ' >
+                                                                      <div className=' rounded-lg p-1.5 bg-krono-navy-700/35 border-krono-navy-700/90 border-[1.3px] cursor-pointer hover:-translate-y-1 transition-all duration-300 ease ' >
                                                                            <ArrowUpRightFromSquare size={18} strokeWidth={1.5} />
                                                                       </div>
 
@@ -2825,7 +2672,7 @@ const page = () => {
                                                                                 </div>
 
                                                                                 <div className=' w-full flex flex-row justify-center items-center gap-6 ' >
-                                                                                     <button className='bg-red-500/15 hover:bg-red-500/20 border-[1.3px] border-transparent hover:border-red-500/75 hover:text-krono-10/90 text-red-400/60 font-semibold p-2 rounded-xl cursor-pointer button '
+                                                                                     <button className='bg-red-500/15 hover:bg-red-500/20 border-[1.3px] border-transparent hover:border-red-500/75 hover:text-krono-gray-200/90 text-red-400/60 font-semibold p-2 rounded-xl cursor-pointer button '
                                                                                           onClick={()=>{
                                                                                                deleteResume(resume.id);
                                                                                                // setOpenModals(prev=>({...prev, [resume.id]:false}));
@@ -2853,7 +2700,7 @@ const page = () => {
                                                             <span className=" text-3xl font-extralight ">¯\_(ツ)_/¯</span>
                                                             <span>Rien pour l'instant!</span>
 
-                                                            <Link className=' flex justify-start items-center gap-1 my-3 text-gray-100 text-[14px] text-center font-semibold bg-linear-to-br from-krono-700 to-cyan-400 hover:bg-linear-to-tl hover:from-krono-700 hover:to-cyan-400 rounded-lg p-2 cursor-pointer button disabled:opacity-80  '
+                                                            <Link className=' flex justify-start items-center gap-1 my-3 text-gray-100 text-[14px] text-center font-semibold bg-linear-to-br from-krono-navy-700 to-cyan-400 hover:bg-linear-to-tl hover:from-krono-navy-700 hover:to-cyan-400 rounded-lg p-2 cursor-pointer button disabled:opacity-80  '
                                                                  href={`/spaces/${currentSpaceId}/resume`}
                                                                  // disabled={resume ? true : false}
                                                             >
@@ -2868,12 +2715,12 @@ const page = () => {
                                         colorList={['#f4a658', '#22d3ee']}
                                         auraClassName="flex justify-center items-center rounded-xl p-px"
                                    >
-                                        <div className="card bg-krono-750 p-6 rounded-xl">Contenu</div>
+                                        <div className="card bg-krono-navy-800 p-6 rounded-xl">Contenu</div>
                                    </Aura>  */}
 
                                    {/* // 1 couleur */}
                                    {/* <div className="aura-1" style={{ '--aura-color': '#f4a658' } as React.CSSProperties}>
-                                        <div className="card bg-krono-750 p-6 z-10 ">Contenu 1</div>
+                                        <div className="card bg-krono-navy-800 p-6 z-10 ">Contenu 1</div>
                                    </div> */}
 
                                    {/* // 2 couleurs (traînée bicolore) */}
@@ -2887,12 +2734,12 @@ const page = () => {
                                         "--aura-radius":"10px"
                                         } as React.CSSProperties}
                                    >
-                                        <div className="bg-krono-750 rounded-lg p-6 z-10 ">Contenu 2</div>
+                                        <div className="bg-krono-navy-800 rounded-lg p-6 z-10 ">Contenu 2</div>
                                    </div> */}
 
-                                   <div className=' w-full flex flex-col justify-start items-center gap-5 mt-6 text-[14px] p-1.5 bg-krono-700/35 border-[1.3px] border-krono-700/90 rounded-lg ' >
+                                   <div className=' w-full flex flex-col justify-start items-center gap-5 mt-6 text-[14px] p-1.5 bg-krono-navy-700/35 border-[1.3px] border-krono-navy-700/90 rounded-lg ' >
                                         <div className=' shrink-0 w-full flex flex-row max-[485px]:flex-col justify-start items-center max-[485px]:items-start gap-2 text-[14px] '>
-                                             <div className={` flex items-center justify-between gap-1.5 p-1 border-[1.3px] border-krono-700/90 rounded-l-lg max-[485px]:rounded-lg ${subSection === "applications" ? "bg-krono-700/90" : "bg-krono-700/50"} cursor-pointer button `} 
+                                             <div className={` flex items-center justify-between gap-1.5 p-1 border-[1.3px] border-krono-navy-700/90 rounded-l-lg max-[485px]:rounded-lg ${subSection === "applications" ? "bg-krono-navy-700/90" : "bg-krono-navy-700/50"} cursor-pointer button `} 
                                                   onClick={()=>{
                                                        setSubSection("applications")
                                                   }}
@@ -2913,19 +2760,19 @@ const page = () => {
                                                        }}
                                                        dropdownClassName={" w-[7rem] flex flex-row justify-center items-center "}
                                                        triggerClassName={" w-[7.5rem] flex flex-row justify-between items-center gap-2 text-[13.5px] bg-amber-200/35 p-1.5 rounded-lg cursor-pointer transition duration-300 ease"}
-                                                       ulClassName={"slide-top h[9rem] bottom-full w-full flex flex-col gap-1 bg-krono-700/95 rounded-lg shadow-black/55 shadow-[0_5px_12px_-1px] shadowlg p-1 overflow-y-auto scroll-auto scrollbar-thin scrollbar-thumb-krono-600/50 scrollbar-track-krono-700/50 "}
-                                                       liClassName={" w-full justify-between bg-krono-750/30 p-1.5 text-[12.5px] text-center border-[1.8px] border-transparent hover:bg-amber-200/20 rounded-lg transition duration-300 esae "}
+                                                       ulClassName={"slide-top h[9rem] bottom-full w-full flex flex-col gap-1 bg-krono-navy-700/95 rounded-lg shadow-black/55 shadow-[0_5px_12px_-1px] shadowlg p-1 overflow-y-auto scroll-auto scrollbar-thin scrollbar-thumb-krono-gray-500/50 scrollbar-track-krono-navy-700/50 "}
+                                                       liClassName={" w-full justify-between bg-krono-navy-800/30 p-1.5 text-[12.5px] text-center border-[1.8px] border-transparent hover:bg-amber-200/20 rounded-lg transition duration-300 esae "}
                                                        liSelectedClassName={" w-full justify-between bg-amber-200/25 p-1.5 text-[13px] rounded-lg transition duration-300 esae "}
                                                        scrolling={false}
                                                   />
                                              </div>
 
-                                             <div className={` flex items-center gap-1.5 p-1 border-[1.3px] border-krono-700/90 rounded-r-lg max-[485px]:rounded-lg ${subSection === "projects" ? "bg-krono-700/90" : "bg-krono-700/50"} cursor-pointer button `} 
+                                             <div className={` flex items-center gap-1.5 p-1 border-[1.3px] border-krono-navy-700/90 rounded-r-lg max-[485px]:rounded-lg ${subSection === "projects" ? "bg-krono-navy-700/90" : "bg-krono-navy-700/50"} cursor-pointer button `} 
                                                   onClick={()=>{
                                                        setSubSection("projects")
                                                   }}
                                              >
-                                                  <div className=' p-2 bg-krono-200/25 text-krono-200/75 rounded-lg  '>
+                                                  <div className=' p-2 bg-krono-emerald-500/25 text-krono-emerald-500/75 rounded-lg  '>
                                                        <FolderOpen size={20} strokeWidth={1.5} />
                                                   </div>
                                                   <div className=' uppercase text-start tracking-wider '>Mes Projets {`(${projects.length})`}</div>
@@ -2936,7 +2783,7 @@ const page = () => {
                                              {subSection === "projects"
                                              ? (
                                                   <label htmlFor='projectSearch' 
-                                                       className=' w-[20rem] max-md:w-full flex flex-row justify-start items-center bg-krono-950/60 krono-750/83 p-2 rounded-lg border-[1.3px] border-krono-700/90 gap-3 ' >
+                                                       className=' w-[20rem] max-md:w-full flex flex-row justify-start items-center bg-krono-navy-1000/60 krono-navy-800/83 p-2 rounded-lg border-[1.3px] border-krono-navy-700/90 gap-3 ' >
                                                        <Search size={16} strokeWidth={2} />
                                                        <input 
                                                             type="search" 
@@ -2964,7 +2811,7 @@ const page = () => {
                                              )
                                              :(
                                                   <label htmlFor='applicationSearch' 
-                                                       className=' w-[20rem] max-md:w-full flex flex-row justify-start items-center bg-krono-950/60 krono-750/83 p-2 rounded-lg border-[1.3px] border-krono-700/90 gap-3 ' >
+                                                       className=' w-[20rem] max-md:w-full flex flex-row justify-start items-center bg-krono-navy-1000/60 krono-navy-800/83 p-2 rounded-lg border-[1.3px] border-krono-navy-700/90 gap-3 ' >
                                                        <Search size={16} strokeWidth={2} />
                                                        <input 
                                                             type="search" 
@@ -3004,7 +2851,7 @@ const page = () => {
                                                        // const prjDocsSup = projectAssets.filter((asset) => proj.docsSupId?.includes(asset.id) && asset.role === "documentation");
                                                        
                                                        return (
-                                                            <div key={`${proj.id}_${i}`} className=' shrink-0 group relative isolate w-full h-65 flex flex-col justify-start items-center bg-slate-700/75 border-[1.5px]border-krono-700 rounded-2xl overflow-hidden '>
+                                                            <div key={`${proj.id}_${i}`} className=' shrink-0 group relative isolate w-full h-65 flex flex-col justify-start items-center bg-slate-700/75 border-[1.5px]border-krono-navy-700 rounded-2xl overflow-hidden '>
                                                                  <div className=' relative w-full h-45 max[485px]:h-60 max-[960px]min-[485px]:h-70 overflow-hidden rounded-t-2xl z-10 '>
                                                                       {prjCoverImage && prjCoverImage?.asset_url && (
                                                                            <Image
@@ -3018,7 +2865,7 @@ const page = () => {
                                                                            />
                                                                       )}
 
-                                                                      <div className=' absolute bottom-0 w-full h[80%] top15 h-30 flex flex-col justify-end items-center pb-2 text-[15px] group-hover:text-[18px] group-hover:text-amber-400/75 bg[linear-gradient(transparent_0%,rgba(2,22,70,0.804)_95%)] bg-[linear-gradient(transparent_0%,color-mix(in_srgb,var(--krono-750)_75%,transparent)_75%)] rounded-t-2xl z-20 '>
+                                                                      <div className=' absolute bottom-0 w-full h[80%] top15 h-30 flex flex-col justify-end items-center pb-2 text-[15px] group-hover:text-[18px] group-hover:text-amber-400/75 bg[linear-gradient(transparent_0%,rgba(2,22,70,0.804)_95%)] bg-[linear-gradient(transparent_0%,color-mix(in_srgb,var(--krono-navy-800)_75%,transparent)_75%)] rounded-t-2xl z-20 '>
                                                                            <div>{proj?.title}</div>
                                                                       </div>
                                                                  </div>
@@ -3033,7 +2880,7 @@ const page = () => {
                                                                       </div>
                     
                                                                       <div className=' w-full flex flex-row justify-between items-center gap-3 text-[12px] '>
-                                                                           <div className=' text-[12px] text-krono-600 '>
+                                                                           <div className=' text-[12px] text-krono-gray-500 '>
                                                                                 {proj.created_at >= proj.updated_at ? "créé " : "modifié "}
                                                                                 {new Date(proj.updated_at).toLocaleDateString().split(" ")[0].split(",")[0]}
                                                                            </div>
@@ -3077,7 +2924,7 @@ const page = () => {
                                                                                           </div>
 
                                                                                           <div className=' w-full flex flex-row justify-center items-center gap-6 ' >
-                                                                                               <button type='button' className='bg-red-500/15 hover:bg-red-500/20 border-[1.3px] border-transparent hover:border-red-500/75 hover:text-krono-10/90 text-red-400/60 font-semibold p-2 rounded-xl cursor-pointer button '
+                                                                                               <button type='button' className='bg-red-500/15 hover:bg-red-500/20 border-[1.3px] border-transparent hover:border-red-500/75 hover:text-krono-gray-200/90 text-red-400/60 font-semibold p-2 rounded-xl cursor-pointer button '
                                                                                                     onClick={(e)=>{
                                                                                                          e.preventDefault();
                                                                                                          deleteProject(proj.id);
@@ -3118,7 +2965,7 @@ const page = () => {
                                                        
                                                        return ( 
                                                             <div key={`${app.id}_${idx}`}
-                                                                 className=" w-full h-[10rem] flex flex-col justify-start items-start gap-3 p2 rounded-xl border-[1.3px] border-krono-700/90 "
+                                                                 className=" w-full h-[10rem] flex flex-col justify-start items-start gap-3 p2 rounded-xl border-[1.3px] border-krono-navy-700/90 "
                                                             >
                                                                  <div className=" w-full flex justify-between items-center gap-3 " >
                                                                       <div className=" flex gap-2 justify-center items-center" >
@@ -3126,7 +2973,7 @@ const page = () => {
                                                                                 <Feather size={18} strokeWidth={1.5} />
                                                                            </div>
 
-                                                                           <div className=" text-[13px] text-krono-600/90 text-start" >
+                                                                           <div className=" text-[13px] text-krono-gray-500/90 text-start" >
                                                                                 du {fmtDate(app.created_at)}
                                                                            </div>                                                                           
                                                                       </div>
@@ -3140,19 +2987,19 @@ const page = () => {
                                                                            )}
                                                                            {app.status === "applied" && (
                                                                                 <div className=" flex gap-1.5 justify-start items-center text-center " >
-                                                                                     <div className=" w-3 h-3 rounded-full bg-krono-250 " />
+                                                                                     <div className=" w-3 h-3 rounded-full bg-krono-blue-500 " />
                                                                                      Enoyée
                                                                                 </div>
                                                                            )}
                                                                            {app.status === "interview" && (
                                                                                 <div className=" flex gap-1.5 justify-start items-center text-center " >
-                                                                                     <div className=" w-3 h-3 rounded-full bg-krono-100/90 " />
+                                                                                     <div className=" w-3 h-3 rounded-full bg-krono-amber-400/90 " />
                                                                                      Entretien obtenu
                                                                                 </div>
                                                                            )}
                                                                            {app.status === "offer" && (
                                                                                 <div className=" flex gap-1.5 justify-start items-center text-center " >
-                                                                                     <div className=" w-3 h-3 rounded-full bg-krono-200/90 " />
+                                                                                     <div className=" w-3 h-3 rounded-full bg-krono-emerald-500/90 " />
                                                                                      Retenue
                                                                                 </div>
                                                                            )}
@@ -3164,7 +3011,7 @@ const page = () => {
                                                                            )}
                                                                            {app.status === "withdrawn" && (
                                                                                 <div className=" flex gap-1.5 justify-start items-center text-center " >
-                                                                                     <div className=" w-3 h-3 rounded-full bg-krono-50/90 " />
+                                                                                     <div className=" w-3 h-3 rounded-full bg-krono-violet-500/90 " />
                                                                                      Retirée
                                                                                 </div>
                                                                            )}
@@ -3172,7 +3019,7 @@ const page = () => {
                                                                  </div>
                                                                                                                                   
                                                                  <div className=" w-full flex flex-col gap-1 text-[14px] text-start font-normal hyphens-auto " >
-                                                                      <div className=" text-krono-600" >
+                                                                      <div className=" text-krono-gray-500" >
                                                                            {app.company || ""}
                                                                       </div> 
                                                                       <div className=" text-[16px] font-medium " >
@@ -3186,7 +3033,7 @@ const page = () => {
                                                                       </div>
                                                                       
                                                                       <button type="button"
-                                                                           className=" p-2 bg-amber-400/80 text-krono-750 rounded-lg button "
+                                                                           className=" p-2 bg-amber-400/80 text-krono-navy-800 rounded-lg button "
                                                                            onClick={()=>{}}
                                                                       >
                                                                            <CloudUpload size={20} strokeWidth={1.5} />
@@ -3194,14 +3041,14 @@ const page = () => {
                                                                  </div>
 
                                                                  <div className=" w-full flex flex-col justify-start items-start gap-2 p-1.5 rounded-xl shadow-xl shadow-gray-500/45 animate-bounce hover:animate-none " >
-                                                                      <div className=" w-full flex justify-start items-start text-[14px] text-krono-600/90 text-start" >
+                                                                      <div className=" w-full flex justify-start items-start text-[14px] text-krono-gray-500/90 text-start" >
                                                                            <div className=' p-2 rounded-lg text-cyan-400 bg-cyan-400/25 ' >
                                                                                 <FileText size={20} strokeWidth={1.5} />
                                                                            </div>
                                                                            CV de candidature
                                                                       </div>
 
-                                                                      <div className=" w-full text-[15px] text-krono-600/90 text-start " >
+                                                                      <div className=" w-full text-[15px] text-krono-gray-500/90 text-start " >
                                                                           {templateUsed?.title || ""}
                                                                       </div>
 
@@ -3209,19 +3056,19 @@ const page = () => {
                                                                            Complétion: <span className=" text-[16px] font-medium " >{resumeCompletePercentage(resumeUsed)}%</span> 
                                                                            
                                                                            {resumeCompletePercentage(resumeUsed) > 80
-                                                                                ? <span className=" text-krono-200 font-medium " >Excelent! 👍</span>
+                                                                                ? <span className=" text-krono-emerald-500 font-medium " >Excelent! 👍</span>
                                                                                 : resumeCompletePercentage(resumeUsed) < 50
                                                                                      ? <span className=" text-amber-400/75 font-medium " >Attention</span>
-                                                                                     : <span className=" text-krono-200 font-medium " >C'est bien! </span>
+                                                                                     : <span className=" text-krono-emerald-500 font-medium " >C'est bien! </span>
                                                                            }
                                                                       </div>
 
-                                                                      <div className=" w-full flex gap-1.5 justify-start items-start text-[13px] text-krono-600/90 " >
+                                                                      <div className=" w-full flex gap-1.5 justify-start items-start text-[13px] text-krono-gray-500/90 " >
                                                                            Modèle: {templateUsed?.name || ""} • Style: {themeUsed?.name || ""}
                                                                       </div>
 
                                                                       <div className=' flex gap-3' >
-                                                                           <button type="button" className=' flex justify-start items-center gap-1 text-[14px] text-center rounded-lg p-1.5 bg-krono-700/35 cursor-pointer hover:border-amber-400/75 border-krono-700/90 border-[1.3px] hover:text-amber-400/75 hover:scale-103 button disabled:opacity-80  '
+                                                                           <button type="button" className=' flex justify-start items-center gap-1 text-[14px] text-center rounded-lg p-1.5 bg-krono-navy-700/35 cursor-pointer hover:border-amber-400/75 border-krono-navy-700/90 border-[1.3px] hover:text-amber-400/75 hover:scale-103 button disabled:opacity-80  '
                                                                                 onClick={()=>{
                                                                                      router.push(`/spaces/${currentSpaceId}/resume/${resumeUsed?.id}`)
                                                                                 }}
@@ -3230,7 +3077,7 @@ const page = () => {
                                                                                 <PencilLine size={18} strokeWidth={1.5} />
                                                                            </button>
 
-                                                                           <div className=' rounded-lg p-1.5 bg-krono-700/35 border-krono-700/90 border-[1.3px] cursor-pointer hover:scale-105 ' >
+                                                                           <div className=' rounded-lg p-1.5 bg-krono-navy-700/35 border-krono-navy-700/90 border-[1.3px] cursor-pointer hover:scale-105 ' >
                                                                                 <ArrowUpRightFromSquare size={18} strokeWidth={1.5} />
                                                                            </div>
 
@@ -3260,7 +3107,7 @@ const page = () => {
                                                                                      </div>
 
                                                                                      <div className=' w-full flex flex-row justify-center items-center gap-6 ' >
-                                                                                          <button className='bg-red-500/15 hover:bg-red-500/20 border-[1.3px] border-transparent hover:border-red-500/75 hover:text-krono-10/90 text-red-400/60 font-semibold p-2 rounded-xl cursor-pointer button '
+                                                                                          <button className='bg-red-500/15 hover:bg-red-500/20 border-[1.3px] border-transparent hover:border-red-500/75 hover:text-krono-gray-200/90 text-red-400/60 font-semibold p-2 rounded-xl cursor-pointer button '
                                                                                                onClick={()=>{
                                                                                                     deleteResume(resumeUsed?.id);
                                                                                                     // setOpenModals(prev=>({...prev, [resume.id]:false}));
@@ -3297,16 +3144,16 @@ const page = () => {
 
                                                            
                                                             <CreateApplicationComponent        
-                                                                 agId={agreements.find(a=>a.agreement.type ==="ai_data_processing")?.id!}          
+                                                                 agId={agreements.find(a=>a?.type ==="ai_data_processing")?.id!}          
                                                                  modal_key={"new-applications"}          
                                                                  buttonContent={
-                                                                      <button type="button" className=" w-fit text-[13px] uppercase text-krono-200 bg-krono-200/25 border-[1.3px] border-krono-200 border-dashed rounded-lg p-2 cursor-pointer button " 
+                                                                      <button type="button" className=" w-fit text-[13px] uppercase text-krono-emerald-500 bg-krono-emerald-500/25 border-[1.3px] border-krono-emerald-500 border-dashed rounded-lg p-2 cursor-pointer button " 
                                                                            // onClick={}
                                                                       >
                                                                            Nouvelle candidature 
                                                                       </button>
                                                                  }
-                                                                 aiDataProcessing={agreements.find(a=>a.agreement.type ==="ai_data_processing")?.status || false}
+                                                                 aiDataProcessing={agreements.find(a=>a?.type ==="ai_data_processing")?.status || false}
                                                                  resumes={resumeDetails([resume, tailoredResumes], 
                                                                       [existingProfil], existingAwards, existingSkills, projects,
                                                                       existingInterests, existingEducation, existingXPs                                                       
@@ -3321,7 +3168,7 @@ const page = () => {
                                                   )
                                              )
                                              :    <div className=' w-full flex justify-center items-center ' >
-                                                       <Loader2 size={36} strokeWidth={2} className=' text-krono-100/90 animate-spin transition-all duration-300 ease ' />
+                                                       <Loader2 size={36} strokeWidth={2} className=' text-krono-amber-400/90 animate-spin transition-all duration-300 ease ' />
                                                   </div>
                                         } 
                                         </div>
@@ -3339,7 +3186,7 @@ const page = () => {
                                                   getProjects={getProjects}
                                                   getProjectAssets={getProjectAssets}
                                                   triggerContent={
-                                                       <div className={`p-2 rounded-lg bg-krono-200/50 text-krono-200/75 `} 
+                                                       <div className={`p-2 rounded-lg bg-krono-emerald-500/50 text-krono-emerald-500/75 `} 
                                                             onClick={()=>{
                                                                  // setOpenModals(prev=>({...prev, ["project"]:true}));
                                                             }}
@@ -3351,9 +3198,9 @@ const page = () => {
                                         ), onClick:()=>{}},
                                         {name:"Candidature", content:(
                                              <CreateApplicationComponent 
-                                                  agId={agreements.find(a=>a.agreement.type ==="ai_data_processing")?.id!}
+                                                  agId={agreements.find(a=>a?.type ==="ai_data_processing")?.id!}
                                                   modal_key={"fab-applications"}
-                                                  aiDataProcessing={userAgreements.find(a=>a.agreement.type ==="ai_data_processing")?.status || false}
+                                                  aiDataProcessing={userAgreements.find(a=>a?.agreement?.type ==="ai_data_processing")?.status || false}
                                                   resumes={resumeDetails([resume, tailoredResumes], 
                                                        [existingProfil], existingAwards, existingSkills, projects,
                                                        existingInterests, existingEducation, existingXPs                                                       
@@ -3375,7 +3222,7 @@ const page = () => {
                                    className=" fixed bottom-10 right-5 z-30 "
                                    mainContentContainerClassName=" w-13 h-13 flex items-center justify-center rounded-full bg-cyan-400/25 hover:bg-cyan-400/35 max-md:bg-cyan-400/45 text-amber-400/75 hover:text-amber-400/85 hover:scale-105 p-1 button cursor-pointer transition-transform duration-300 ease"
                                    itemClassName=" w-12 h-12 rounded-full flex items-center justify-center bgkrono-700/63 cursor-pointer button fab-btn-plus-item "
-                                   tooltipClassName="rounded-lg px-2.5 py-1 bg-slate-500/30 text-[12px] font-medium shadow-md shadow-black/30 border border-krono-0/10 backdrop-blur-sm"
+                                   tooltipClassName="rounded-lg px-2.5 py-1 bg-slate-500/30 text-[12px] font-medium shadow-md shadow-black/30 border border-krono-white/10 backdrop-blur-sm"
                                    // radius = {90}
                                    // startAngle = {180}
                                    // endAngle = {260}
@@ -3388,7 +3235,7 @@ const page = () => {
                          )}
 
                          {!loading && spaceSection ==="settings" && (
-                              <div className=' shrink-0 w-full flex flex-col justify-start items-center gap-4 p-3 max-md:p-2 bg-krono-750/60 border-[1.3px] border-krono-700/90 rounded-2xl ' >
+                              <div className=' shrink-0 w-full flex flex-col justify-start items-center gap-4 p-3 max-md:p-2 bg-krono-navy-800/60 border-[1.3px] border-krono-navy-700/90 rounded-2xl ' >
                                    <form 
                                         onSubmit={(e)=>{
                                              e.preventDefault();
@@ -3399,35 +3246,35 @@ const page = () => {
                                                   e.preventDefault();
                                              }
                                         }}
-                                        className=' shrink-0 relative w-full flexflex-col grid grid-cols-1 justify-start items-center gap-2 p-3 rounded-2xl bg-krono-700/50 border-[1.3px]border-krono-700/90 ' 
+                                        className=' shrink-0 relative w-full flexflex-col grid grid-cols-1 justify-start items-center gap-2 p-3 rounded-2xl bg-krono-navy-700/50 border-[1.3px]border-krono-navy-700/90 ' 
                                         style={{scrollbarWidth: "none"}}
                                    >
                                         <div className=' shrink-0 w-full h-full flexflex-col grid grid-cols-2 max-md:grid-cols-1 gap-4 justify-start items-start p-1 ' >
                                              <div className=' w-full flex flex-row md:col-span-2 justify-start items-center gap-1.5 ' >
-                                                  {/* <User size={18} strokeWidth={2} className=' text-krono-50/75 ' /> */}
+                                                  {/* <User size={18} strokeWidth={2} className=' text-krono-violet-500/75 ' /> */}
                                                   <div className=' text-[16px] font-medium '>Général</div>
                                              </div>
 
                                              <label htmlFor='name' 
-                                                  className=' md:col-span-1 h-full w-full flex flex-col justify-between bg-krono-700/40 border-[1.3px] border-krono-700/95 rounded-xl p-2 '>
+                                                  className=' md:col-span-1 h-full w-full flex flex-col justify-between bg-krono-navy-700/40 border-[1.3px] border-krono-navy-700/95 rounded-xl p-2 '>
                                                   <div className=' flex pl-1 mb-0.5 text-[14px] '><span>Nom</span><p className=' text-red-400 font-bold'>&nbsp; *</p></div>
                                                   <input 
                                                        type='text' 
                                                        id='name' 
                                                        placeholder='Stark'
-                                                       className=' w-full focus:border-krono-700/95 focus:outline-0 bg-krono-750/30 border-[1.8px] border-krono-700/60 p-1.5 rounded-xl text-[15px] font-medium placeholder:font-normal '
+                                                       className=' w-full focus:border-krono-navy-700/95 focus:outline-0 bg-krono-navy-800/30 border-[1.8px] border-krono-navy-700/60 p-1.5 rounded-xl text-[15px] font-medium placeholder:font-normal '
                                                        required
                                                        value={infos.name || ""}
                                                        onChange={(e) => {
                                                             setInfos({...infos, ["name"]:e.target.value});
-                                                            e.currentTarget.classList.remove("border-krono-400/65");
-                                                            e.currentTarget.classList.add("border-krono-700/60");
+                                                            e.currentTarget.classList.remove("border-krono-red-500/65");
+                                                            e.currentTarget.classList.add("border-krono-navy-700/60");
                                                        }} 
                                                        onBlur={(e) => {
                                                             if (!infos.name) {
                                                                  toast.error("Veuillez remplir le champs Nom !");
-                                                                 e.currentTarget.classList.add("border-krono-400/65");
-                                                                 e.currentTarget.classList.remove("border-krono-700/60");
+                                                                 e.currentTarget.classList.add("border-krono-red-500/65");
+                                                                 e.currentTarget.classList.remove("border-krono-navy-700/60");
                                                             }
                                                        }}
                                                        disabled={loading}
@@ -3438,14 +3285,14 @@ const page = () => {
                                              </label>  
                                              
                                              <label htmlFor='occupation' 
-                                                  className=' md:col-span-1 w-full h-full flex flex-col justify-between gap-4 bg-krono-700/40 border-[1.3px] border-krono-700/95 rounded-xl p-2 '>
+                                                  className=' md:col-span-1 w-full h-full flex flex-col justify-between gap-4 bg-krono-navy-700/40 border-[1.3px] border-krono-navy-700/95 rounded-xl p-2 '>
                                                   <div className=' flex pl-1 text-[13px] uppercase tracking-widest '><span>Occupation/Job</span></div>
                                                   
                                                   <input 
                                                        type='occupation' 
                                                        id='title' 
                                                        placeholder='Je dev un produit saas scalable | Je même une thèse sur... | Je suis érudiant'
-                                                       className=' w-full text-[15px] bg-krono-750/20 font-medium focus:border-krono-700/95 focus:outline-0 border-[1.8px] border-krono-700/60 p-1.5 rounded-xl placeholder:font-normal placeholder:text-[15px] '
+                                                       className=' w-full text-[15px] bg-krono-navy-800/20 font-medium focus:border-krono-navy-700/95 focus:outline-0 border-[1.8px] border-krono-navy-700/60 p-1.5 rounded-xl placeholder:font-normal placeholder:text-[15px] '
                                                        required
                                                        value={infos.occupation || ""}
                                                        onChange={(e) => {
@@ -3459,14 +3306,14 @@ const page = () => {
                                              </label>
 
                                              <label htmlFor='domains' 
-                                                  className=' md:col-span-1 w-full h-full flex flex-col justify-between gap-4 bg-krono-700/40 border-[1.3px] border-krono-700/95 rounded-xl p-2 '
+                                                  className=' md:col-span-1 w-full h-full flex flex-col justify-between gap-4 bg-krono-navy-700/40 border-[1.3px] border-krono-navy-700/95 rounded-xl p-2 '
                                              >
                                                   <div className=' flex pl-1 text-[13px] uppercase '><span>Domaine(s)</span><p className=' text-red-400 font-bold'>&nbsp; *</p></div>
                                                   
                                                   <div className='w-full flex flex-wrap gap-3.5 ' >
                                                        {infos.domains && infos.domains.map((d:string, idx:number)=>(
                                                             <div key={`space*domains*${d}_${idx}`} 
-                                                                 className=" flex flex-row justify-center items-center gap-1.5 font-medium bg-krono-700/62 border-[1.3px] border-krono-700 rounded-full px-2 py-1 "
+                                                                 className=" flex flex-row justify-center items-center gap-1.5 font-medium bg-krono-navy-700/62 border-[1.3px] border-krono-navy-700 rounded-full px-2 py-1 "
                                                             >
                                                                  <div>{d}</div>                                                                                                                                                                                    
                                                             
@@ -3492,7 +3339,7 @@ const page = () => {
                                                             type='text' 
                                                             id='domains' 
                                                             placeholder='Saas / Optique / Fresque / Cloud'
-                                                            className=' w-full text-[15px] bg-krono-750/20 font-medium focus:border-krono-700/95 focus:outline-0 border-[1.8px] border-krono-700/60 p-1.5 rounded-xl placeholder:font-normal placeholder:text-[15px] '
+                                                            className=' w-full text-[15px] bg-krono-navy-800/20 font-medium focus:border-krono-navy-700/95 focus:outline-0 border-[1.8px] border-krono-navy-700/60 p-1.5 rounded-xl placeholder:font-normal placeholder:text-[15px] '
                                                             value={currentDomain}
                                                             onChange={(e) => {
                                                                  setCurrentDomain(e.currentTarget.value)
@@ -3529,25 +3376,25 @@ const page = () => {
                                              </label>                
                                              
                                              <label htmlFor='goal' 
-                                                  className=' md:col-span-1 w-full h-full flex flex-col justify-between bg-krono-700/40 border-[1.3px] border-krono-700/95 rounded-xl p-2 '>
+                                                  className=' md:col-span-1 w-full h-full flex flex-col justify-between bg-krono-navy-700/40 border-[1.3px] border-krono-navy-700/95 rounded-xl p-2 '>
                                                   <div className=' flex pl-1 mb-0.5 text-[14px] tracking-wider '><span>Objectif</span><p className=' text-red-400 font-bold'>&nbsp; *</p></div>
                                                   <textarea 
                                                        id='goal' 
                                                        placeholder='Ingénieur'
-                                                       className=' w-full h-full focus:border-krono-700/95 focus:outline-0 bg-krono-750/30 border-[1.8px] border-krono-700/60 p-1.5 rounded-xl text-[15px] font-medium placeholder:font-normal '
+                                                       className=' w-full h-full focus:border-krono-navy-700/95 focus:outline-0 bg-krono-navy-800/30 border-[1.8px] border-krono-navy-700/60 p-1.5 rounded-xl text-[15px] font-medium placeholder:font-normal '
                                                        required
                                                        value={infos.goal || ""}
                                                        onChange={(e) => {
                                                             setInfos({...infos, ["goal"]:e.target.value});
-                                                            e.currentTarget.classList.remove("border-krono-400/65");
-                                                            e.currentTarget.classList.add("border-krono-700/60");
+                                                            e.currentTarget.classList.remove("border-krono-red-500/65");
+                                                            e.currentTarget.classList.add("border-krono-navy-700/60");
 
                                                        }} 
                                                        onBlur={(e) => {
                                                             if (!infos.goal) {
                                                                  toast.error("Veuillez remplir le champs Objectif !");
-                                                                 e.currentTarget.classList.add("border-krono-400/65");
-                                                                 e.currentTarget.classList.remove("border-krono-700/60");
+                                                                 e.currentTarget.classList.add("border-krono-red-500/65");
+                                                                 e.currentTarget.classList.remove("border-krono-navy-700/60");
                                                             }
                                                        }}
                                                        // onFocus={()=>{resetBorder(proTitleRef)}}
@@ -3578,7 +3425,7 @@ const page = () => {
                                         </div> 
                                    </form>
                                    
-                                   <div className=" relative w-full flex flex-col justify-start items-center gap-4 p-3 bg-linear-to-tr from-krono-700/45 from-35% to-krono-400/30 text-[14px] overflow-hidden rounded-2xl isolate "  >
+                                   <div className=" relative w-full flex flex-col justify-start items-center gap-4 p-3 bg-linear-to-tr from-krono-navy-700/45 from-35% to-krono-red-500/30 text-[14px] overflow-hidden rounded-2xl isolate "  >
                                         <div className=" text-[16px] textkrono-400/75 z-10 "  >
                                             🚨 Attention zone dangereuse 🚨
                                         </div>
@@ -3609,7 +3456,7 @@ const page = () => {
                                                        </div>
                               
                                                        <div className=' w-full flex flex-row justify-center items-center gap-6 z-10 ' >
-                                                            <button type='button' className='bg-red-500/15 hover:bg-red-500/20 border-[1.3px] border-transparent hover:border-red-500/75 hover:text-krono-10/90 text-red-400/60 font-semibold p-2 rounded-xl cursor-pointer button '
+                                                            <button type='button' className='bg-red-500/15 hover:bg-red-500/20 border-[1.3px] border-transparent hover:border-red-500/75 hover:text-krono-gray-200/90 text-red-400/60 font-semibold p-2 rounded-xl cursor-pointer button '
                                                                  onClick={()=>{
                                                                       deleteSpace(space.id);
                                                                       // setOpenDeleteModal(false);
@@ -3629,13 +3476,13 @@ const page = () => {
                                                        </div>
 
                                                        <div className={` absolute top-38 left-15 w-20 h-20 rounded-full blur-[15px] opacity0 bg-radial from-gray-200/25 to-transparent z-0 `} />
-                                                       <div className={` absolute -bottom-8 -right-8 w-45 h-35 rounded-full blur-[20px] opacity0 bg-radial from-krono-400/25 to-transparent z-0 `} />
+                                                       <div className={` absolute -bottom-8 -right-8 w-45 h-35 rounded-full blur-[20px] opacity0 bg-radial from-krono-red-500/25 to-transparent z-0 `} />
                                                   </div>                            
                                              </Modal>
                                         </div>
 
                                         <div className={` absolute -bottom-12 -left-12 w-20 h-20 rounded-full blur-[15px] opacity0 bg-radial from-gray-200/25 to-transparent z-0 `} />
-                                        {/* <div className={` absolute -bottom-8 -right-8 w-45 h-35 rounded-full blur-[20px] opacity0 bg-radial from-krono-400/25 to-transparent z-0 `} /> */}
+                                        {/* <div className={` absolute -bottom-8 -right-8 w-45 h-35 rounded-full blur-[20px] opacity0 bg-radial from-krono-red-500/25 to-transparent z-0 `} /> */}
                                    </div>
                               </div>
                          )}
